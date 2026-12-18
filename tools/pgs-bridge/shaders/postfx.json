@@ -1,0 +1,16 @@
+{
+	"include": [ "../../parallel-gs/gs/shaders" ],
+	"shaders": [
+		{ "name": "capture", "path": "postfx_capture.comp", "compute": true },
+		{ "name": "stats", "path": "postfx_stats.comp", "compute": true },
+		{ "name": "ao", "path": "postfx_ao.comp", "compute": true },
+		{ "name": "blur", "path": "postfx_blur.comp", "compute": true },
+		{ "name": "shaft_source", "path": "postfx_shaft_source.comp", "compute": true },
+		{ "name": "shafts", "path": "postfx_shafts.comp", "compute": true },
+		{ "name": "shaft_stats", "path": "postfx_shaft_stats.comp", "compute": true },
+		{ "name": "bloom", "path": "postfx_bloom.comp", "compute": true },
+		{ "name": "composite", "path": "postfx_composite.comp", "compute": true },
+		{ "name": "critters", "path": "postfx_critters.comp", "compute": true },
+		{ "name": "fire", "path": "postfx_fire.comp", "compute": true }
+	]
+}

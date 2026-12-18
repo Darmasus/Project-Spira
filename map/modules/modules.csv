@@ -1,0 +1,580 @@
+module,bytes,entries,first_entry,code_lo,code_hi,main_calls,top_calls,scenes,named,used_by
+0,52160,16,0x01b00e60,0x01b00000,0x01b0a000,80,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,event 94 w17e57
+3,318112,9,0x01b02fa0,0x01b02000,0x01b0d000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Cheer [301a]
+4,557312,9,0x01b030c0,0x01b02000,0x01b0e000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Focus [301c]
+5,380800,9,0x01b03160,0x01b02000,0x01b0e000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Reflex [301d]
+6,535632,9,0x01b032f8,0x01b02000,0x01b0e000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Aim [301b]
+7,547152,9,0x01b03150,0x01b02000,0x01b0d000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Luck [301e]
+8,507840,9,0x01b03128,0x01b02000,0x01b0d000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Jinx [301f]
+9,376384,16,0x01b007d8,0x01b00000,0x01b06000,111,sceVu0ScaleVectorXYZ sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceVu0MulMatrix ActorPointGet,,0,Lancet [3020]; Soul Spring [203e]
+10,474432,16,0x01b005b0,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Haste [3036]; Hastega [3037]; Chocobo Feather [2036]; Chocobo Wing [2037]
+14,568960,16,0x01b00718,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Slow [3038]; Slowga [3039]; Silver Hourglass [202e]; Gold Hourglass [202f]; Slowga [40ed]; Slowga [608d]
+18,513472,16,0x01b00638,0x01b00000,0x01b07000,117,sceVu0ScaleVectorXYZ VuRandSigned sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix __extendsfdf2,,0,Spare Change [3024]
+19,513152,16,0x01b00638,0x01b00000,0x01b06000,116,sceVu0ScaleVectorXYZ VuRandSigned sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix __cmpdf2,,0,Spare Change [3024]
+20,468512,10,0x01b0b728,0x01b0a000,0x01b0f000,63,sceVu0Normalize Get5642f0 ActorSet193 sceVu0MulMatrix sceGsSyncPath sceVu0CopyMatrix,,0,Scan [3032]
+21,492816,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Power Break [3010]
+22,476656,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Sleep Attack [3008]
+23,477488,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Sleep Attack [3008]
+24,482688,16,0x01b01128,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Silence Attack [3009]
+25,502176,16,0x01b01218,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Silence Attack [3009]
+26,318688,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dark Attack [300a]
+27,337216,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dark Attack [300a]
+28,357904,16,0x01b01198,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Triple Foul [300f]
+29,377248,16,0x01b01198,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Triple Foul [300f]
+30,388112,16,0x01b011c8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Zombie Attack [300b]
+31,407056,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Zombie Attack [300b]
+32,562432,16,0x01b00718,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Mana Distiller [2011]
+34,612448,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Sleep Buster [300c]; Command 93 [6053]
+35,613728,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Sleep Buster [300c]
+36,618256,16,0x01b010f8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Silence Buster [300d]
+37,637312,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Silence Buster [300d]
+38,454640,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dark Buster [300e]
+39,473472,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dark Buster [300e]
+40,538624,16,0x01b006c8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Power Distiller [2010]
+42,1173120,9,0x01b07e68,0x01b05000,0x01b18000,116,sceVu0CopyVector sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0MulMatrix,,0,event 57 w19e06
+44,455616,15,0x01b00730,0x01b00000,0x01b03000,58,EffObjGet sceVu0ScaleVectorXYZ ActorPointGet op_oef2_texture_load op_oef2_clut_load ActorHeight,,0,
+45,360080,9,0x01b01858,0x01b00000,0x01b03000,42,__extendsfdf2 sceVu0MulMatrix sceVu0CopyVector sceVu0Normalize pppProgStart sceVu0CopyMatrix,op_effect_init s1_hamon2_close s1_hamon2_init s1_hamon_close s1_hamon_init s1_tear2_close s1_tear2_init s1_tear_close,0,event 206 w00e0e
+46,547776,16,0x01b006c8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Speed Distiller [2012]
+48,535040,16,0x01b006c8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,
+50,548288,16,0x01b006c8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Ability Distiller [2013]
+52,46976,16,0x01b002d0,0x01b00000,0x01b06000,107,sceVu0ScaleVectorXYZ sceGsSyncPath ActorPointGet EffObjGet sceDmaSend BtlTargetsByRule,,0,Threaten [3025]
+53,181568,16,0x01b00328,0x01b00000,0x01b06000,107,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2,,0,Provoke [3026]
+54,557504,16,0x01b008d0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Entrust [3027]
+55,271936,16,0x01b007c0,0x01b00000,0x01b06000,110,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet sceVu0UnitMatrix BtlTargetsByRule BtlObjHideLayer2,,0,Bribe [302a]
+64,46784,16,0x01b002d0,0x01b00000,0x01b06000,104,sceVu0ScaleVectorXYZ sceGsSyncPath ActorPointGet EffObjGet sceDmaSend BtlTargetsByRule,,0,Threaten [3025]
+65,181248,16,0x01b00328,0x01b00000,0x01b06000,104,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2,,0,Provoke [3026]
+67,271680,16,0x01b00760,0x01b00000,0x01b06000,110,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet sceVu0UnitMatrix BtlTargetsByRule BtlObjHideLayer2,,0,Bribe [302a]
+69,468432,16,0x01b01588,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Sonic Boom [4016]; Paean of the Heavens [40b2]
+70,1099456,9,0x01b0f3c0,0x01b0b000,0x01b1f000,131,sceVu0ApplyMatrix sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion BtlObjCall5b90,,0,
+71,538544,9,0x01b06818,0x01b05000,0x01b14000,103,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Aerospark [30d3]; Aerospark [4064]; Aerospark [60d8]
+72,516288,16,0x01b00758,0x01b00000,0x01b07000,113,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix VuRandSigned sceVu0MulMatrix EffObjGet sceVu0UnitMatrix,,0,Breath [4025]
+73,722576,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Delay Buster [3007]
+74,293120,16,0x01b005b0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzard [3041]; Blizzard [603a]
+76,373296,9,0x01b01e38,0x01b01000,0x01b0c000,93,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Fire [3042]
+77,372128,9,0x01b01e58,0x01b01000,0x01b0c000,93,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Fire [3042]
+78,595760,9,0x01b01620,0x01b01000,0x01b0c000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thunder [3043]
+79,656480,9,0x01b01620,0x01b01000,0x01b0c000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thunder [3043]
+80,592816,9,0x01b015e0,0x01b00000,0x01b0c000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Water [3044]
+81,433024,9,0x01b01530,0x01b00000,0x01b0b000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Water [3044]
+82,581536,9,0x01b01fe0,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Fira [3045]; Bomb Fragment [201a]; Multi-Fira [60ab]; Command 182 [60ac]
+83,580016,9,0x01b019e8,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Fira [3045]; Bomb Fragment [201a]
+84,581184,16,0x01b00720,0x01b00000,0x01b05000,104,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzara [3046]; Antarctic Wind [2017]; Multi-Blizzara [60ad]; Command 184 [60ae]
+85,538688,16,0x01b006e0,0x01b00000,0x01b05000,104,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzara [3046]; Antarctic Wind [2017]
+86,734048,9,0x01b01b08,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thundara [3047]; Electro Marble [201d]; Multi-Thundara [60af]; Command 186 [60b0]
+87,732048,9,0x01b01bc8,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thundara [3047]; Electro Marble [201d]
+88,766848,9,0x01b019c0,0x01b01000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Watera [3048]; Fish Scale [2020]; Multi-Watera [60b1]; Command 188 [60b2]
+89,580576,9,0x01b01880,0x01b01000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Watera [3048]; Fish Scale [2020]
+90,620000,9,0x01b01870,0x01b01000,0x01b0d000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Firaga [3049]; Bomb Core [201b]
+91,625152,9,0x01b019f0,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Firaga [3049]; Bomb Core [201b]
+92,720768,16,0x01b00800,0x01b00000,0x01b06000,104,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzaga [304a]; Arctic Wind [2018]
+93,654912,16,0x01b007a0,0x01b00000,0x01b05000,104,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzaga [304a]; Arctic Wind [2018]
+94,757504,9,0x01b025b8,0x01b01000,0x01b0f000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Thundaga [304b]; Lightning Marble [201e]
+95,816000,9,0x01b024b0,0x01b01000,0x01b0f000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thundaga [304b]; Lightning Marble [201e]
+96,825136,9,0x01b01b18,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Waterga [304c]; Dragon Scale [2021]
+97,775024,9,0x01b019e8,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Waterga [304c]; Dragon Scale [2021]
+98,572960,10,0x01b025c8,0x01b00000,0x01b05000,90,__extendsfdf2 sceVu0Normalize sceVu0MulMatrix sceVu0CopyVector printf sceVu0ApplyMatrix,,0,Death [304f]; Farplane Shadow [2032]; Death [404b]
+100,348480,16,0x01b006a0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Bio [304d]; Poison Fang [202d]; Biora [6077]
+101,325696,16,0x01b00628,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Bio [304d]; Poison Fang [202d]; Biora [6077]
+102,666304,16,0x01b00950,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Demi [304e]; Nega Burst [30a9]; Black Hole [30aa]; Shadow Gem [2029]
+103,665280,16,0x01b00908,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Demi [304e]; Nega Burst [30a9]; Black Hole [30aa]; Shadow Gem [2029]
+104,709312,16,0x01b00800,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Flare [3052]; Shining Gem [202a]; Flare [6079]
+105,732992,16,0x01b00840,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Flare [3052]; Shining Gem [202a]; Flare [6079]
+106,815296,9,0x01b027e0,0x01b01000,0x01b0e000,102,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Ultima [3053]; Supreme Gem [202c]; Ultima [40f3]; Ultima [60f0]
+108,318272,16,0x01b00600,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Pray [3019]; Cure [302b]; Potion [2000]
+110,323712,16,0x01b00628,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Cura [302c]; Hi-Potion [2001]; Auto-Potion [4010]; Hi-Potion [603e]
+112,477184,16,0x01b006f0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Curaga [302d]; Ultra Potion [30ac]; X-Potion [2002]; Mega-Potion [2003]; Al Bhed Potion [2014]; Healing Water [2015]
+114,528576,16,0x01b00740,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Life [3034]; Auto-Life [311f]; Phoenix Down [2006]
+115,527424,16,0x01b00740,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Life [3034]; Phoenix Down [2006]
+116,634752,16,0x01b007e0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Full-Life [3035]; Mega Phoenix [30af]; Final Phoenix [30b0]; Mega Phoenix [2007]; Full-Life [60f5]
+117,634560,16,0x01b007b8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Full-Life [3035]; Mega Phoenix [30af]; Final Phoenix [30b0]; Mega Phoenix [2007]; Full-Life [60f5]
+118,722624,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Delay Buster [3007]
+119,599632,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Summon [408a]
+120,365952,16,0x01b007e0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Esuna [3033]; Remedy [200f]; Remedy [6040]
+121,279552,16,0x01b007b8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Esuna [3033]; Remedy [200f]; Remedy [6040]
+122,380800,16,0x01b01508,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Regen [303e]; Healing Spring [203b]
+123,366432,16,0x01b010a8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Regen [303e]; Healing Spring [203b]
+124,515376,16,0x01b01138,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dispel [303d]; Purifying Salt [203f]; Mimic2 [40a3]
+125,515376,16,0x01b01138,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Dispel [303d]; Purifying Salt [203f]; Mimic3 [40a4]
+126,383168,16,0x01b00768,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Shell [303a]; Lunar Curtain [2038]; Mimic4 [40a5]
+127,234496,16,0x01b00600,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Shell [303a]; Lunar Curtain [2038]
+128,436096,16,0x01b00678,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Protect [303b]; Light Curtain [2039]
+130,242352,16,0x01b010f8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Reflect [303c]; Star Curtain [203a]; Reflect [605f]
+131,242352,16,0x01b010f8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Reflect [303c]; Star Curtain [203a]
+132,600000,16,0x01b00748,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Drain [3050]; Stamina Spring [203d]; Absorb [606d]; Mortibsorption [60a9]
+133,599104,16,0x01b00748,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Drain [3050]; Stamina Spring [203d]
+134,679808,16,0x01b007c8,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Osmose [3051]; Mana Spring [203c]; Osmose [607a]
+135,677696,16,0x01b007e8,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Osmose [3051]; Mana Spring [203c]; Osmose [607a]
+136,538080,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulFrost [302e]
+137,538080,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulFrost [302e]
+138,556624,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulBlaze [302f]
+139,556624,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulBlaze [302f]
+140,555456,16,0x01b011c8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulShock [3030]
+141,555456,16,0x01b011c8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulShock [3030]
+142,559200,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulTide [3031]
+143,559200,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,NulTide [3031]
+144,568272,9,0x01b02880,0x01b01000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Auto-Life [3040]
+146,527136,9,0x01b02b70,0x01b01000,0x01b0f000,110,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Holy [303f]; Blessed Gem [202b]
+148,1086512,16,0x01b01308,0x01b00000,0x01b0b000,81,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+149,546688,16,0x01b007f0,0x01b00000,0x01b06000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Sonic Wings [30cc]; Sonic Wings [405d]; Sonic Wings [60d3]
+150,1094304,9,0x01b06f20,0x01b04000,0x01b18000,124,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector sceVu0AddVector sceVu0MulMatrix sceVu0ApplyMatrix,,0,Energy Ray [30ce]; Energy Ray [403d]; Energy Ray [60d5]
+151,774128,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Energy Blast [30cd]; Energy Blast [40a6]; Energy Blast [60d4]
+152,1357120,9,0x01b09888,0x01b06000,0x01b1a000,139,sceVu0CopyVector sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 EffObjGet sceVu0SubVector,,0,
+153,641696,9,0x01b09cd8,0x01b09000,0x01b15000,68,__extendsfdf2 sceVu0ScaleVector sceVu0MulMatrix sceVu0CopyVector EffObjGet __truncdfsf2,,0,Pain [30dc]; Pain [40af]; Pain [6052]; Pain [60de]
+154,1393696,16,0x01b01498,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Oblivion [30dd]; Oblivion [40b0]; Oblivion [60df]
+155,966864,9,0x01b0d7f0,0x01b0a000,0x01b1d000,125,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 sceVu0MulMatrix,,0,Thor's Hammer [30d4]; Thor's Hammer [4065]; Thor's Hammer [60d9]
+157,722576,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Delay Attack [3006]
+158,722576,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Delay Attack [3006]
+159,313440,9,0x01b01d70,0x01b01000,0x01b0c000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,
+160,498096,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4075]
+161,499392,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4074]
+162,1104320,16,0x01b01090,0x01b01000,0x01b0d000,139,sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceGsSyncPath VuRandSigned EffObjGet sceVu0MulMatrix,,0,
+163,825664,16,0x01b007d0,0x01b00000,0x01b06000,111,sceVu0ScaleVectorXYZ EffObjGet __cmpdf2 ActorPointGet __extendsfdf2 BtlTargetsByRule,,0,Heavenly Strike [30d6]; Heavenly Strike [4095]; Heavenly Strike [40ac]; Heavenly Strike [60da]
+164,972000,9,0x01b0f148,0x01b0b000,0x01b1e000,123,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 sceVu0MulMatrix,,0,Thor's Hammer [40e7]
+165,1283968,16,0x01b01150,0x01b01000,0x01b0c000,135,VuRandSigned sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix rand,,0,Diamond Dust [30d7]; Diamond Dust [4096]; Diamond Dust [60db]
+166,288064,16,0x01b00700,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,
+167,498016,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4076]
+168,1925312,16,0x01b01400,0x01b01000,0x01b0b000,135,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix ScreenFxSetSlot VuRandSigned,,0,
+169,630752,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Impulse [30d9]; Impulse [40ad]; Impulse [60dc]
+170,1285120,16,0x01b01588,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Mega Flare [30da]; Mega Flare [405f]; Mega Flare [60dd]
+171,695424,16,0x01b00808,0x01b00000,0x01b07000,113,sceVu0ScaleVectorXYZ RngFloat1to2 sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceVu0MulMatrix,,0,Breath [401b]
+172,532736,16,0x01b00778,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Breath [401c]; Breath [40e0]
+173,650432,9,0x01b09ff8,0x01b09000,0x01b16000,96,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Breath [401d]; Breath [40e1]
+174,556736,16,0x01b00778,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet sceVu0UnitMatrix BtlTargetsByRule BtlObjHideLayer2,,0,Breath [401e]; Nothing [40ca]
+175,476672,16,0x01b010f8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,White Wind [60a1]
+176,602496,16,0x01b008f0,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Gaze [400a]; Gaze [4099]; Black Stare [40c3]
+177,539648,16,0x01b00770,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Ultrasonics [400b]; Shockwave [40c4]
+178,471328,9,0x01b026f0,0x01b01000,0x01b10000,94,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Seed Cannon [4003]
+179,360832,9,0x01b04c50,0x01b04000,0x01b0e000,57,__extendsfdf2 sceVu0CopyVector sceVu0ScaleVector __truncdfsf2 atan sceVu0MulMatrix,,0,Seed Burst [4004]
+180,533824,16,0x01b006a8,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceVu0MulMatrix ActorPointGet,,0,Water Spurt [4015]
+182,468864,16,0x01b007b0,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Sonic Boom [400c]; Sonic Boom [601e]
+183,2703680,16,0x01b006d8,0x01b00000,0x01b02000,37,sceVu0ScaleVector sceVu0MulMatrix __extendsfdf2 __muldf3 __truncdfsf2 BtlChrPlayMotion,,0,Swallow [4005]
+184,2797104,16,0x01b008d0,0x01b00000,0x01b02000,45,sceVu0ScaleVector sceVu0MulMatrix __extendsfdf2 __muldf3 __truncdfsf2 sceVu0UnitMatrix,,0,Regurgitate [4006]; Regurgitate [40eb]
+185,2684752,16,0x01b00740,0x01b00000,0x01b02000,43,sceVu0ScaleVector sceVu0MulMatrix __extendsfdf2 SinCosTableA sceVu0ApplyMatrix __truncdfsf2,,0,Earthquake [4008]; Earthquake [4093]
+186,787248,9,0x01b03260,0x01b02000,0x01b11000,94,sceVu0ScaleVector sceVu0CopyVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyMatrix sceVu0SubVector,,0,Blast Punch [4034]
+187,414752,16,0x01b008a8,0x01b00000,0x01b01000,11,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxSoundStop rcfxSoundBusy rcfxObjSetTarget,,0,Rifle [4011]; Rifle [4012]
+188,824544,10,0x01b02030,0x01b00000,0x01b04000,89,sceVu0CopyVector sceVu0Normalize sceVu0MulMatrix ActorModelF20 sceVu0UnitMatrix __extendsfdf2,,0,Doom [306f]; Doom [404c]
+189,557696,16,0x01b00680,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Sonic Wave [4021]
+190,544512,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Maelstrom [402f]
+191,491264,16,0x01b01020,0x01b00000,0x01b02000,14,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxObjSetFlags rcfxCmdWaitFrames,,0,Flame Ball [4046]; Flame Ball [4047]; Salvo [40d0]
+193,619184,16,0x01b01250,0x01b00000,0x01b02000,18,rcfxCmdSet rcfxObjNewWithCmd rand rcfxObjSetFlags rcfxSoundStop rcfxActorPartPosRaw,,0,Bad Breath [4053]; Putrid Breath [40b4]
+194,684032,16,0x01b00b40,0x01b00000,0x01b01000,17,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjSetTarget rcfxActorPartPosRaw rcfxActorBonePosRaw,,0,Gastric Juice [4054]; Mega Gastric Juice [40b5]
+195,645504,16,0x01b00f20,0x01b00000,0x01b02000,14,rcfxCmdSet rcfxObjNewWithCmd rand memset rcfxActorBonePosRaw rcfxCmdPush,,0,Full-Auto [4057]; Gastric Juice Blast [40b7]
+196,531104,16,0x01b00838,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Berserk [400f]
+197,531008,16,0x01b005c0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,event 201 w0ae01
+198,2563232,16,0x01b005f0,0x01b00000,0x01b01000,43,ActorSetCollision EffObjGet BtlChrActor BtlObjCall5b90 BtlChrPlayMotion ActorSetMotionSpeed,,0,Self-Destruct [4009]
+199,636352,16,0x01b00708,0x01b00000,0x01b06000,111,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,GNAW [4052]; GNAW [40a8]
+200,484864,16,0x01b00628,0x01b00000,0x01b06000,111,sceVu0ScaleVectorXYZ EffObjGet VuRandSigned ActorPointGet BtlTargetsByRule BtlObjHideLayer2,,0,Blades [4050]; Blade Shower [40be]
+201,763440,9,0x01b03f78,0x01b02000,0x01b0f000,103,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Heave [4066]; Pop Fly [40ef]
+202,505696,9,0x01b02d28,0x01b02000,0x01b0d000,92,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Tail [406a]
+203,1072576,9,0x01b03d20,0x01b02000,0x01b10000,108,sceVu0CopyVector sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector BtlChrPlayMotion,,0,Meteor [4069]
+205,582656,16,0x01b00818,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet VuRandSigned sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix,,0,
+206,598032,9,0x01b016a8,0x01b00000,0x01b03000,38,rand sceVu0MulMatrix sceVu0Normalize memset sceVu0CopyVector pppProgStart,op_effect_init s1_hit_close s1_hit_init s1_shield_close s1_shield_init s1_smoke_close s1_smoke_init s2_particle_close,0,event 270 w0fe02
+207,461936,9,0x01b03548,0x01b02000,0x01b11000,100,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 BtlChrPlayMotion sceVu0CopyVector sceVu0SubVector,,0,Electrocute [4029]
+208,892912,16,0x01b01738,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,event 83 w1be02
+217,233664,16,0x01b00628,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Ether [2004]
+219,239168,16,0x01b00678,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Turbo Ether [2005]
+221,678336,16,0x01b00768,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Elixir [30b1]; Megalixir [30b2]; Super Elixir [30b3]; Final Elixir [30b4]; Elixir [2008]; Megalixir [2009]
+229,593472,16,0x01b00628,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Antidote [200a]
+231,571456,16,0x01b00678,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Soft [200b]
+233,432256,16,0x01b006f0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Eye Drops [200c]
+235,347872,16,0x01b01008,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Echo Screen [200d]; Magic re-enabled. [6068]
+236,347872,16,0x01b01008,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Echo Screen [200d]
+237,362992,16,0x01b01198,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Holy Water [200e]
+238,362992,16,0x01b01198,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Holy Water [200e]
+241,607744,16,0x01b00730,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Grenade [308b]; Frag Grenade [308c]; Pineapple [308d]; Potato Masher [308e]; Cluster Bomb [308f]; Tallboy [3090]; Blaster Mine [3091]; Hazardous Shell [3092]; Calamity Bomb [3093]; Chaos Grenade [3094]; Grenade [2023]; Frag Grenade [2024]
+242,638912,16,0x01b00768,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Grenade [308b]; Frag Grenade [308c]; Pineapple [308d]; Potato Masher [308e]; Cluster Bomb [308f]; Tallboy [3090]; Blaster Mine [3091]; Hazardous Shell [3092]; Calamity Bomb [3093]; Chaos Grenade [3094]; Grenade [2023]; Frag Grenade [2024]
+243,604352,16,0x01b00848,0x01b00000,0x01b06000,116,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet RngFloat1to2 sceVu0MulMatrix BtlSplineAdd,,0,Bash [601f]; Nautilus Charge [605a]
+244,605376,16,0x01b00a70,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Appear [6003]; event 65 w0fe06
+245,342848,16,0x01b00698,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Toxic Cloud [40f7]; Sigh [6004]; Sigh [6096]
+246,596224,16,0x01b00858,0x01b00000,0x01b06000,109,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet sceVu0UnitMatrix BtlTargetsByRule BtlObjHideLayer2,,0,Toxic Spray [40f8]; Venom [6005]; Venom [6097]
+247,438656,16,0x01b006d8,0x01b00000,0x01b05000,109,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Hundred Thorns [40f9]; Staccato [6006]
+248,523136,16,0x01b00600,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Transform [6007]
+249,746944,16,0x01b00968,0x01b00000,0x01b08000,121,sceVu0ScaleVectorXYZ EffObjGet sceGsSyncPath VuRandSigned sceVu0MulMatrix ActorPointGet,,0,Death [6008]
+250,455616,16,0x01b00708,0x01b00000,0x01b07000,118,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet sceVu0MulMatrix sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Thwack [6010]
+251,592832,16,0x01b00748,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet sceVu0MulMatrix sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Thwack [6011]
+252,535424,16,0x01b00778,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Death [601c]
+253,843968,16,0x01b00970,0x01b00000,0x01b08000,120,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix __cmpdf2 ActorPointGet sceVu0UnitMatrix,,0,Death [601d]
+255,381792,9,0x01b00f58,0x01b00000,0x01b02000,31,sceVu0Normalize sceVu0MulMatrix sceVu0OuterProduct pppProgStart Mask2218Get pppSetView,op_effect_init s1_blur_close s1_blur_init s1_genko_close s1_genko_init s2_genko_close s2_genko_init tt_scene_close,0,event 325 w15e07
+256,550144,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Mimic1 [40a2]
+257,659456,9,0x01b02290,0x01b01000,0x01b0d000,91,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Death [6030]
+259,702336,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Out of breath range. [6065]
+260,363520,16,0x01b00808,0x01b00000,0x01b06000,112,sceVu0ScaleVectorXYZ sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceVu0AddVector ActorPointGet,,0,Spines [600a]
+261,702544,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Poison Breath [6061]
+262,562656,9,0x01b02a68,0x01b01000,0x01b10000,93,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Swallow [602e]
+263,947616,9,0x01b03708,0x01b02000,0x01b11000,95,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Regurgitate [602f]; Regurgitate [6069]; Regurgitate [606a]
+264,775184,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Photon Spray [6063]
+265,672032,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Eraser [40f6]; Stone Gaze [6062]
+266,500672,16,0x01b00748,0x01b00000,0x01b07000,119,sceVu0ScaleVectorXYZ sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceGsSyncPath VuRandSigned,,0,Blender [600b]
+267,643328,16,0x01b009f0,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceGsSyncPath sceVu0RotMatrixX sceDmaSend PacketArea,,0,Death [6014]
+269,559936,16,0x01b005b0,0x01b00000,0x01b06000,115,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet __extendsfdf2 __cmpdf2 sceVu0UnitMatrix,,0,Gatling Gun [6022]
+270,1018752,16,0x01b00be0,0x01b00000,0x01b09000,120,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix sceVu0MulMatrix,,0,Mana Beam [6021]
+271,631616,16,0x01b00768,0x01b00000,0x01b07000,118,sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix EffObjGet sceVu0RotMatrixZ sceVu0MulMatrix,,0,Karma [4060]; Karma [40ff]
+272,745680,9,0x01b02da0,0x01b02000,0x01b0f000,95,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector BtlChrPlayMotion sceVu0SubVector sceVu0CopyVector,,0,Leaping Swing [4028]; Shinryudan [40d5]
+273,805152,9,0x01b04498,0x01b02000,0x01b0f000,101,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Double Reaper [4058]
+274,589440,16,0x01b008b8,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Stone Gaze [4038]; Stone Gaze [40a9]; Cold Stare [40bb]
+275,602176,16,0x01b00958,0x01b00000,0x01b06000,118,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix ActorPointGet sceVu0MulMatrix BtlTargetsByRule,,0,Voodoo [4061]; Voodoo [40ea]
+276,181632,16,0x01b00738,0x01b00000,0x01b06000,112,sceVu0ScaleVectorXYZ EffObjGet sceGsSyncPath rand ActorPointGet BtlTargetsByRule,,0,Sonic Tail [4039]; Space-Time Vorpal [40e2]
+277,710064,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Breath [406b]
+278,543504,16,0x01b01218,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Earthquake [4068]
+279,498752,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4073]
+280,762368,16,0x01b01218,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Emblem of Fate [403a]; Emblem of the Cosmos [40f1]
+281,836064,16,0x01b01498,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Core Energy [4022]; Ethereal Cannon [40d8]
+282,564128,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Shimmering Rain [4023]; Ultra Spark [40d9]
+283,1144416,16,0x01b013f8,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Nova [4067]; Armageddon [40f4]
+284,466112,16,0x01b006a8,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix VuRandSigned ActorPointGet,,0,Blitzball Rush [600c]
+285,671744,16,0x01b00778,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix VuRandSigned ActorPointGet,,0,Doze Ball [600d]
+286,681344,16,0x01b006f8,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix VuRandSigned ActorPointGet,,0,Blind Ball [600e]
+287,677952,16,0x01b00728,0x01b00000,0x01b07000,116,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix VuRandSigned ActorPointGet,,0,Mute Ball [600f]
+288,523008,16,0x01b00688,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Crane [6012]
+289,687104,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Aqua Shooter [6024]
+290,681392,16,0x01b01288,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Depth Charges [6025]
+291,723248,16,0x01b01240,0x01b00000,0x01b08000,63,Vu0MulMatrixB VuRandSigned pppTableGet EffOwnerScale EffMatrixFor EffObjGet,,0,
+292,144368,9,0x01b00a60,0x01b00000,0x01b02000,24,pppProgStart sceVu0MulMatrix pppObjsFreeAll LogicTicksPerFrame Mask2218Get __extendsfdf2,op_effect_init s1_elec_close s1_elec_init tt_scene_close tt_scene_init,0,event 119 w23e0c
+293,238320,9,0x01b007b0,0x01b00000,0x01b01000,22,sceVu0MulMatrix LogicTicksPerFrame Mask2218Get __extendsfdf2 pppProgStart pppSetView,op_effect_init s1_smoke_close tt_scene_close tt_scene_init,0,event 119 w23e0c
+294,771008,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Death [602d]; event 99 w09e01
+295,696528,9,0x01b01b50,0x01b01000,0x01b08000,45,sceVu0CopyVector sceVu0ScaleVector BtlChrPlayMotion sceVu0MulMatrix sceVu0CopyMatrix BtlChrMotionPlaying,,0,Contamination [40fe]; Venom [6031]
+296,671696,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Stone Gaze [604c]
+297,622544,9,0x01b02270,0x01b01000,0x01b0e000,106,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0CopyVector sceVu0CopyMatrix,,0,
+298,811712,16,0x01b00788,0x01b00000,0x01b06000,115,sceVu0ScaleVectorXYZ EffObjGet BtlTargetsByRule __cmpdf2 sceVu0UnitMatrix ActorPointGet,,0,Earthquake [402a]; Earthquake [406f]; Earthquake [604a]
+299,640448,16,0x01b00790,0x01b00000,0x01b06000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Ochu Dance [402b]
+300,624320,16,0x01b00e18,0x01b00000,0x01b01000,14,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjSetTarget rcfxCmdWaitFrames rcfxSoundStop,,0,Single [401f]
+301,591712,16,0x01b01830,0x01b00000,0x01b02000,14,rcfxCmdSet rcfxObjNewWithCmd rand rcfxActorPartMatrix rcfxObjSetTarget rcfxCmdPush,,0,All [4020]
+302,498560,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4079]
+303,601088,16,0x01b00af0,0x01b00000,0x01b08000,118,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0MulMatrix ActorPointGet,,0,
+304,1638400,16,0x01b01b60,0x01b01000,0x01b0b000,126,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0RotMatrixY,,0,
+305,795008,16,0x01b00958,0x01b00000,0x01b07000,112,sceVu0ScaleVectorXYZ VuRandSigned sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix sceVu0MulMatrix,,0,Meteor Strike [30d0]; Meteor Strike [4089]; Meteor Strike [60d6]
+306,772016,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+307,1720000,16,0x01b01500,0x01b01000,0x01b0e000,134,VuRandSigned sceVu0ApplyMatrix sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0MulMatrix sceVu0RotMatrixY,,0,Hellfire [30d1]; Hellfire [405e]; Hellfire [60d7]
+308,298688,16,0x01b00728,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,
+309,73696,16,0x01b010d8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,
+310,239328,9,0x01b01b28,0x01b01000,0x01b0c000,91,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Seymour dismisses Anima! [6051]
+311,425472,16,0x01b00750,0x01b00000,0x01b06000,110,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Self-Destruct [4042]; Self-Destruct [4048]; Self-Destruct [4049]; Self-Destruct [404a]
+312,470784,16,0x01b01290,0x01b00000,0x01b02000,17,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjFollowBone rcfxActorBoneIndex rcfxActorPartMatrixA,,0,Thrust Kick [4014]
+313,651424,16,0x01b00fd0,0x01b00000,0x01b02000,16,rcfxCmdSet rcfxObjNewWithCmd rcfxObjSetFlags rcfxCmdPush rcfxObjSetTarget rcfxActorPartPosRaw,,0,Flamethrower [4013]
+314,738240,16,0x01b00918,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Convergence [40fb]; Mana Breath [6043]
+315,776192,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Shining [40bf]; Photon Spray [604b]
+316,747584,16,0x01b00ac0,0x01b00000,0x01b09000,121,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet VuRandSigned sceVu0MulMatrix,,0,
+317,643664,9,0x01b033d0,0x01b02000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Cross Cleave [6074]
+318,794304,16,0x01b007a0,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Death [6013]
+319,493072,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Magic Break [3011]
+320,443680,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Armor Break [3012]
+321,443072,16,0x01b01328,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Mental Break [3013]
+323,73648,16,0x01b010d8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,
+324,497936,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4077]
+325,779072,16,0x01b00990,0x01b00000,0x01b06000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Death [602c]
+326,492816,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Power Break [3010]
+327,493072,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Magic Break [3011]
+328,443680,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Armor Break [3012]
+329,443072,16,0x01b01328,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Mental Break [3013]
+330,524400,9,0x01b31260,0x01b30000,0x01b3b000,93,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Fire [6039]
+332,616912,9,0x01b0f5c0,0x01b0e000,0x01b1a000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thunder [603b]
+333,588656,9,0x01b0f5b8,0x01b0e000,0x01b1a000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Water [603c]
+334,531104,16,0x01b00838,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Berserk [400f]
+335,534176,16,0x01b007b0,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Lord Ochu falls asleep. [6035]; Sleep [6071]
+336,314832,16,0x01b00680,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Blind [6070]
+337,225888,16,0x01b00728,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Chaos [40b8]; Shremedy [6041]; Confuse [6072]
+338,623424,16,0x01b007c8,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Pharaoh's Curse [4044]; Curse [607b]
+339,298192,16,0x01b00738,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Silence [404f]; Silence [606e]
+340,557328,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,event 209 w19e06
+341,496672,15,0x01b00888,0x01b00000,0x01b02000,22,ActorBonePos Mask2218Get sceVu0MulMatrix ev_ChrWorkerActor pppProgStart pppSetView,,0,event 285 w0ce06
+342,228528,9,0x01b03b00,0x01b03000,0x01b0e000,90,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Elemental Shift [6036]
+343,898816,9,0x01b028d8,0x01b01000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Death [6067]
+344,781872,16,0x01b013c8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60b4]
+345,776192,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Photon Spray [606b]
+346,500352,16,0x01b011e8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Attack [6048]; Attack [6049]
+347,598784,16,0x01b00768,0x01b00000,0x01b07000,118,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Drain Fury [3087]
+348,850560,16,0x01b00a68,0x01b00000,0x01b0a000,130,sceGsSyncPath sceVu0ScaleVectorXYZ sceDmaSend sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix,,0,Metamorphosis [607e]
+349,603904,16,0x01b00a18,0x01b00000,0x01b08000,121,sceVu0ScaleVectorXYZ EffObjGet VuRandSigned sceVu0ApplyMatrix __cmpdf2 ActorPointGet,,0,Hellbiter [6080]
+350,830272,16,0x01b00aa0,0x01b00000,0x01b0a000,131,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix sceVu0UnitMatrix sceGsSyncPath EffObjGet,,0,Metamorphosis [607f]
+351,832384,10,0x01b031d8,0x01b01000,0x01b06000,90,__extendsfdf2 sceVu0MulMatrix sceVu0CopyVector sceVu0UnitMatrix sceVu0Normalize rand,,0,Mega Death [6082]
+352,595264,16,0x01b00978,0x01b00000,0x01b08000,129,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix EffObjGet sceGsSyncPath ActorPointGet sceVu0UnitMatrix,,0,Mind Blast [6081]; Mind Blast [60f6]
+353,590336,16,0x01b00ae0,0x01b00000,0x01b0a000,134,sceGsSyncPath sceVu0ScaleVectorXYZ sceDmaSend EffObjGet sceVu0UnitMatrix VuRandSigned,,0,
+354,687936,16,0x01b00898,0x01b00000,0x01b07000,113,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix,,0,Bulldoze [60a5]
+355,610528,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Guided Missiles [6073]
+356,202992,16,0x01b00c30,0x01b00000,0x01b01000,13,rcfxCmdSet rand rcfxObjNewWithCmd rcfxCmdPush rcfxActorBonePos rcfxActorPointsDist,,0,"1,000 Needles [4031]; 10,000 Needles [40bc]"
+357,204832,16,0x01b00d00,0x01b00000,0x01b01000,15,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxActorBonePos rcfxActorPointsDist,,0,"10,000 Needles [4032]; 99,999 Needles [40f2]"
+358,611680,16,0x01b01238,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Poison Mist [4051]
+359,525392,16,0x01b00df8,0x01b00000,0x01b01000,10,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjSetFlags rcfxObjFollowBone rand,,0,Body Splash [406c]
+360,703968,16,0x01b01238,0x01b00000,0x01b02000,11,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjFollowBone rcfxActorBonePosRaw rand,,0,Mortar [406d]
+361,685872,16,0x01b01b18,0x01b00000,0x01b02000,34,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjSetTarget rcfxObjSetFlags rcfxActorPartPosRaw,,0,Munch [4056]; Chow Time [40b6]
+362,534176,16,0x01b007b0,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Lord Ochu falls asleep. [6035]; Sleep [6071]
+363,314832,16,0x01b00680,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Blind [6070]
+364,225888,16,0x01b00728,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Chaos [40b8]; Shremedy [6041]; Confuse [6072]
+365,615680,16,0x01b00768,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Pharaoh's Curse [4044]; Curse [607b]
+366,298192,16,0x01b00738,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags rcfxSceneEffectStart rcfxSceneEffectFree,,0,Silence [404f]; Silence [606e]
+367,572096,16,0x01b00910,0x01b00000,0x01b08000,122,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix sceVu0MulMatrix,,0,event 63 w1be08
+368,176304,9,0x01b00758,0x01b00000,0x01b01000,22,sceVu0MulMatrix LogicTicksPerFrame Mask2218Get __extendsfdf2 pppProgStart pppSetView,op_effect_init s1_bubble_close tt_scene_close tt_scene_init,0,event 99 w09e01
+369,238272,16,0x01b006a8,0x01b00000,0x01b07000,115,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,event 102 w10e08
+370,269440,9,0x01b018f0,0x01b00000,0x01b03000,36,sceVu0MulMatrix rand pppProgStart pppObjsFreeAll memset Mask2218Get,op_effect_init s1_smoke_close s1_smoke_init s2_pole_close s2_pole_init s2_rock_close s3_blood_close s3_blood_init,0,event 49 w1be07
+371,405936,9,0x01b01700,0x01b00000,0x01b03000,37,sceVu0MulMatrix rand memset __extendsfdf2 ev_ChrWorkerActor pppProgStart,op_effect_close op_effect_init s1_bubble_draw_init s1_landsplash_close s1_landsplash_init s1_splash_close s1_splash_init s1_tidasplash_close,0,event 49 w1be07
+372,250768,9,0x01b00a18,0x01b00000,0x01b02000,23,sceVu0MulMatrix pppProgStart pppSetView pppProgUpdate pppObjsFreeAll ev_ChrWorkerActor,op_effect_init s1_hamon_close s1_splash_close tt_scene_close tt_scene_init,0,event 41 w09e06
+374,799872,9,0x01b045a0,0x01b02000,0x01b0f000,99,__extendsfdf2 BtlObjCall5b90 sceVu0ScaleVector sceVu0CopyVector sceVu0SubVector printf,,0,event 49 w1be06
+375,391952,9,0x01b02ee0,0x01b01000,0x01b04000,36,sceVu0MulMatrix __extendsfdf2 rand pppProgStart pppObjsFreeAll pppSetView,op_effect_init s0_bubble_close s0_bubble_init s0_distortion_close s0_distortion_init s0_tida_bubble_init s1_hamon_close s1_hamon_init,0,event 50 w06e06
+376,588880,9,0x01b03310,0x01b01000,0x01b05000,36,sceVu0MulMatrix pppProgStart rand pppSetView pppProgUpdate pppObjsFreeAll,op_effect_init s0_crash_close s0_crash_init s0_distortion_close s0_distortion_init s0_fallrock_close s0_fallrock_init s0_lake_close,0,event 49 w1be07
+377,279424,16,0x01b00758,0x01b00000,0x01b06000,110,sceVu0ScaleVectorXYZ VuRandSigned EffObjGet sceVu0MulMatrix ActorPointGet BtlTargetsByRule,,0,Pollen [402c]; Pollen [402d]; Pollen [402e]; Goodnight [40d6]
+378,573680,16,0x01b00800,0x01b00000,0x01b01000,7,rcfxCmdSet rcfxObjNewWithCmd rcfxObjFollowBone BtlApplyDamage rcfxSceneEffectStart rcfxSceneEffectFree,,0,Break [604f]
+379,730096,9,0x01b02438,0x01b01000,0x01b0f000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector BtlChrPlayMotion sceVu0SubVector sceVu0CopyVector,,0,Banish [6050]
+380,630144,16,0x01b00858,0x01b00000,0x01b07000,114,sceVu0ScaleVectorXYZ __cmpdf2 sceVu0UnitMatrix EffObjGet sceVu0ApplyMatrix __extendsfdf2,,0,Desperado [605e]
+381,505792,16,0x01b008b0,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,event 208 w17e06
+382,778976,16,0x01b01608,0x01b00000,0x01b02000,17,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxObjSetFlags rcfxObjSetTarget,,0,Megiddo Flame [404e]
+383,414400,16,0x01b007e8,0x01b00000,0x01b07000,115,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,event 102 w1be01
+384,529856,16,0x01b019c0,0x01b00000,0x01b02000,16,rcfxObjNewWithCmd rcfxCmdSet rand rcfxCmdPush rcfxActorPartMatrix rcfxObjSetFlags,,0,Aqua Breath [404d]
+385,521344,16,0x01b00968,0x01b00000,0x01b07000,114,sceVu0ScaleVectorXYZ VuRandSigned sceVu0UnitMatrix sceVu0MulMatrix EffObjGet sceVu0ApplyMatrix,,0,Rainbow [40fa]; Photon Wings [6042]
+386,883008,16,0x01b01418,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Requiem [30e3]
+387,1072432,9,0x01b1e488,0x01b19000,0x01b2e000,118,sceVu0CopyVector sceVu0ScaleVector RngFloat1to2 sceVu0SubVector BtlObjCall5b90 __extendsfdf2,,0,Total Annihilation [6075]
+388,671072,9,0x01b05600,0x01b03000,0x01b10000,94,RngFloat1to2 BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0CopyVector sceVu0ScaleVector,,0,
+389,588672,9,0x01b038e0,0x01b03000,0x01b0f000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,event 248 w0be03
+390,812928,16,0x01b00a70,0x01b00000,0x01b08000,120,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix ActorPointGet sceVu0RotMatrixZ,,0,Spiral Cut [3060]; - [30eb]
+391,456448,16,0x01b00a10,0x01b00000,0x01b0a000,128,__extendsfdf2 sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix,,0,Slice & Dice [3061]; - [30ec]
+392,892672,16,0x01b00c00,0x01b00000,0x01b0a000,127,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix VuRandSigned sceVu0RotMatrixY EffObjGet,,0,Energy Rain [3062]; - [30ed]
+393,1051200,16,0x01b00df0,0x01b00000,0x01b0b000,142,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceVu0ApplyMatrix sceDmaSend sceVu0UnitMatrix,,0,Blitz Ace [3063]; - [30ee]; - [3112]
+394,542592,16,0x01b00860,0x01b00000,0x01b09000,137,sceVu0ScaleVectorXYZ VuRandSigned sceGsSyncPath sceVu0ApplyMatrix sceDmaSend EffObjGet,,0,Shooting Star [3064]; - [310a]; - [310e]
+395,864640,16,0x01b00930,0x01b00000,0x01b09000,136,sceGsSyncPath sceVu0ScaleVectorXYZ sceDmaSend EffObjGet sceVu0ApplyMatrix __cmpdf2,,0,Dragon Fang [3065]; - [310b]; - [310f]
+396,912192,16,0x01b00a70,0x01b00000,0x01b0b000,137,sceVu0ScaleVectorXYZ sceGsSyncPath sceVu0UnitMatrix sceVu0ApplyMatrix sceDmaSend sceVu0MulMatrix,,0,Banishing Blade [3066]; - [310c]; - [3110]
+397,1053440,16,0x01b00a98,0x01b00000,0x01b0a000,140,sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend VuRandSigned sceVu0ApplyMatrix sceVu0UnitMatrix,,0,Tornado [3067]; - [310d]; - [3111]
+398,482592,9,0x01b03100,0x01b02000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,
+399,382016,9,0x01b032e8,0x01b02000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Panacea [30ad]; Ultra Cure [30ae]
+400,469312,9,0x01b030c8,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Hot Spurs [30c9]
+401,469504,9,0x01b030d0,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Eccentrick [30ca]
+402,476896,9,0x01b031c8,0x01b02000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,NulAll [30b5]; Mega NulAll [30b6]; Hyper NulAll [30b7]; Ultra NulAll [30b8]; NulAll [312d]; Tetra Elemental [2016]
+404,569392,9,0x01b03320,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Freedom [30c3]; Freedom X [30c4]; Twin Stars [2042]; Three Stars [2045]
+405,491232,9,0x01b02fc0,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Quartet of 9 [30c5]; Trio of 9999 [30c6]
+411,514640,9,0x01b04560,0x01b03000,0x01b0f000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Fira Fury [307c]
+412,680240,9,0x01b03290,0x01b02000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Thundara Fury [307e]
+413,528832,16,0x01b00728,0x01b00000,0x01b06000,105,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzara Fury [307d]
+414,755216,9,0x01b031f0,0x01b02000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Watera Fury [307f]
+415,493712,16,0x01b01078,0x01b00000,0x01b02000,16,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxObjSetFlags rcfxActorBonePosRaw,,0,Fire Breath [3069]
+416,621344,16,0x01b01388,0x01b00000,0x01b02000,19,rcfxCmdSet rcfxObjNewWithCmd rand rcfxObjSetFlags rcfxCmdPush rcfxSoundStop,,0,Bad Breath [3071]
+417,519808,16,0x01b00758,0x01b00000,0x01b07000,113,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet VuRandUnit sceVu0UnitMatrix,,0,Stone Breath [306d]
+418,476672,16,0x01b010f8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,White Wind [3070]; White Wind [405a]
+419,434560,16,0x01b00788,0x01b00000,0x01b07000,117,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Self-Destruct [306b]
+420,474144,9,0x01b02780,0x01b01000,0x01b10000,94,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Seed Cannon [306a]
+421,530864,16,0x01b01990,0x01b00000,0x01b02000,18,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxActorPartMatrix rcfxObjSetFlags,,0,Aqua Breath [306e]
+422,1144416,16,0x01b013f8,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Nova [3073]
+424,697632,9,0x01b02408,0x01b01000,0x01b0d000,105,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Sunburst [30ab]; Dark Matter [2035]
+425,585968,9,0x01b03208,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Firaga Fury [3080]
+426,776128,9,0x01b03c18,0x01b03000,0x01b11000,111,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyVector sceVu0SubVector sceVu0MulMatrix,,0,Vitality [30bd]; Mega Vitality [30be]; Hyper Vitality [30bf]; Stamina Tablet [2040]; Stamina Tonic [2043]
+427,519120,9,0x01b030f0,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Mana [30c0]; Mega Mana [30c1]; Hyper Mana [30c2]; Mana Tablet [2041]; Mana Tonic [2044]
+428,521360,9,0x01b03150,0x01b02000,0x01b0e000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Hero Drink [30c7]; Miracle Drink [30c8]
+429,451328,10,0x01b00ad0,0x01b00000,0x01b02000,38,sceVu0Normalize sceVu0CopyVector sceVu0OuterProduct rand __extendsfdf2 __truncdfsf2,,0,Death [3120]
+430,1059008,16,0x01b011b0,0x01b01000,0x01b0b000,135,sceVu0ScaleVectorXYZ sinf sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet,,0,
+431,594240,16,0x01b00930,0x01b00000,0x01b0a000,132,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0MulMatrix sceVu0UnitMatrix VuRandSigned ActorTexSetImageBase,,0,Kozuka [30df]; Kozuka [4082]; Kozuka [60e0]
+432,730496,16,0x01b00940,0x01b00000,0x01b09000,124,sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix EffObjGet sceVu0MulMatrix ActorPointGet,,0,Wakizashi [30e0]; Wakizashi [30e1]; Wakizashi [4083]; Wakizashi [60e1]
+434,919104,16,0x01b011f0,0x01b01000,0x01b11000,141,VuRandSigned sceGsSyncPath sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0ScaleVectorXYZ sceDmaSend,,0,Zanmato [30e2]; Zanmato [4085]; Zanmato [60e2]
+435,295808,16,0x01b00870,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet sceVu0UnitMatrix BtlTargetsByRule BtlObjHideLayer2,,0,
+436,497968,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [4078]
+437,689664,16,0x01b01328,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Die [407d]
+438,685344,16,0x01b01328,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Die [407e]
+439,630256,9,0x01b04708,0x01b03000,0x01b10000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thundaga Fury [3082]
+440,672128,16,0x01b00808,0x01b00000,0x01b06000,106,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzaga Fury [3081]
+441,759520,9,0x01b03288,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Waterga Fury [3083]
+442,616000,16,0x01b00920,0x01b00000,0x01b05000,104,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Demi Fury [3085]
+443,627168,10,0x01b04898,0x01b03000,0x01b06000,79,sceVu0CopyVector sceVu0MulMatrix sceVu0Normalize pppProgStart pppObjsFreeAll LightSetup,,0,Death Fury [3086]
+444,656576,16,0x01b00808,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Flare Fury [3089]
+445,769920,9,0x01b03d48,0x01b02000,0x01b0f000,103,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector sceVu0CopyVector BtlChrPlayMotion,,0,Ultima Fury [308a]
+446,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Power Shot [30fe]
+447,811200,16,0x01b00a70,0x01b00000,0x01b08000,119,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,Spiral Cut [3060]; - [30eb]
+448,462848,16,0x01b00980,0x01b00000,0x01b09000,127,__extendsfdf2 sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet,,0,Slice & Dice [3061]; - [30ec]
+449,888256,16,0x01b00b90,0x01b00000,0x01b09000,127,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix VuRandSigned sceVu0RotMatrixY sceVu0RotMatrixX,,0,Energy Rain [3062]; - [30ed]
+450,1012608,16,0x01b00df0,0x01b00000,0x01b0b000,141,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceVu0ApplyMatrix sceDmaSend sceVu0UnitMatrix,,0,Blitz Ace [3063]; - [30ee]; - [3112]
+459,295440,9,0x01b03208,0x01b02000,0x01b0e000,98,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Panacea [30ad]; Ultra Cure [30ae]
+469,468992,16,0x01b00840,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Gravija [6090]; Gravija [60a6]
+470,579456,16,0x01b007a8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Negation [6091]; Negation [60a7]
+472,285760,16,0x01b005c0,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Enters shell. [609a]
+473,538496,16,0x01b00980,0x01b00000,0x01b09000,126,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix rand ChrLightColorGet,,0,Giga-Graviton [609c]
+474,665024,16,0x01b007f8,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Gaze [609d]; Gaze [609e]; Gaze [609f]; Gaze [60a0]
+475,349056,16,0x01b00828,0x01b00000,0x01b06000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Gravija [6083]; Gravija [6094]
+476,586752,16,0x01b00a08,0x01b00000,0x01b05000,106,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,event 201 w0ae01
+477,387024,9,0x01b19cd0,0x01b18000,0x01b1b000,36,sceVu0MulMatrix rand ProjMatrixCopy ViewMatrixCopy pppProgStart pppSetView,op_effect_init s1_bubble_close s1_bubble_init s2_smallsplash2_close s2_smallsplash2_init s2_smallsplash_close s2_smallsplash_init s2_splash_close,0,event 70 w13e02
+478,409824,9,0x01b02820,0x01b01000,0x01b0e000,99,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Jecht Bomber [6087]; Jecht Bomber [60c8]
+479,549568,16,0x01b008b8,0x01b00000,0x01b07000,115,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,event 63 w1be08
+480,76736,16,0x01b00718,0x01b00000,0x01b07000,118,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix ChrLightColorGet ActorPointGet,,0,event 63 w1be07
+481,852864,15,0x01b031a8,0x01b01000,0x01b05000,47,__extendsfdf2 Mask2218Get pppObjsFreeAll printf sceVu0MulMatrix EffPacketAdd,,0,event 71 w1de0d
+482,486464,9,0x01b02790,0x01b01000,0x01b0f000,103,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0CopyVector sceVu0SubVector BtlChrPlayMotion,,0,Jecht Beam [6084]; Jecht Beam [608a]
+483,205536,15,0x01b00640,0x01b00000,0x01b02000,24,sceVu0MulMatrix pppProgStart ActorBonePos pppSetView pppProgUpdate __adddf3,eff_init,0,event 113 w13e06
+484,71184,9,0x01b00c30,0x01b00000,0x01b02000,29,pppProgStart sceVu0MulMatrix pppObjsFreeAll __extendsfdf2 Mask2218Get LightSetup,op_effect_init s1_flash_close s1_flash_init s1_light_close s1_light_init tt_scene_close tt_scene_init,0,event 113 w13e06
+485,217520,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Tentacles absorb magic! [6009]
+486,247712,9,0x01b01208,0x01b00000,0x01b02000,25,sceVu0MulMatrix pppProgStart ProjMatrixCopy ViewMatrixCopy pppSetView pppProgUpdate,op_effect_init s1_bubble_close s1_bubble_init s2_smallsplash_close s2_smallsplash_init s2_splash_close s2_splash_init tt_scene_close,0,event 129 w16e06
+487,237280,9,0x01b00d10,0x01b00000,0x01b02000,24,sceVu0MulMatrix pppProgStart pppObjsFreeAll Mask2218Get pppSetView pppProgUpdate,op_effect_init s0_heading_close s0_heading_init s1_splash_close s1_splash_init tt_scene_close tt_scene_init,0,event 70 w13e03
+488,114304,9,0x01b00f78,0x01b00000,0x01b02000,33,sceVu0MulMatrix rand memset sceVu0UnitMatrix __extendsfdf2 EffObjGet,op_effect_init s1_saha_bubble_close s1_saha_bubble_init s1_saha_close tt_scene_close tt_scene_init,0,event 125 w0ee01
+489,485872,9,0x01b024c8,0x01b01000,0x01b04000,36,sceVu0MulMatrix rand __extendsfdf2 ActorBonePos Mask2218Get ev_ChrWorkerActor,op_effect_init s0_splash_close s0_splash_init s1_bubble_init s1_smoke_init s2_hit_close s2_hit_init s3_dolphin_close,0,event 282 w0ee06
+490,219712,9,0x01b00738,0x01b00000,0x01b01000,23,sceVu0MulMatrix Mask2218Get __extendsfdf2 pppProgStart pppSetView pppProgUpdate,op_effect_init s1_splash_close tt_scene_close tt_scene_init,0,event 61 w1ae09
+491,678592,16,0x01b007d8,0x01b00000,0x01b07000,118,sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix RngFloat1to2 sceVu0MulMatrix,,0,Osmose Fury [3088]
+492,355200,16,0x01b006b8,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Bio Fury [3084]
+493,350064,9,0x01b06198,0x01b05000,0x01b10000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Fire Fury [3079]
+494,297344,16,0x01b005c8,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Blizzard Fury [3078]
+495,572256,9,0x01b03090,0x01b02000,0x01b0d000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Thunder Fury [307a]
+496,349440,9,0x01b02b80,0x01b02000,0x01b04000,24,sceVu0MulMatrix pppProgStart pppSetView pppProgUpdate pppObjsFreeAll Mask2218Get,op_effect_init s1_hamon_close s1_hamon_init s1_smk_all_close s1_smk_all_init s1_smk_fall_close s1_smk_fall_init s1_smk_vib_close,0,event 46 w15e08
+497,91104,9,0x01b009a0,0x01b00000,0x01b03000,49,__extendsfdf2 printf sceVu0Normalize sceVu0MulMatrix sceVu0OuterProduct rand,op_effect_init s1_flash_close s1_flash_init s1_plight_close s1_plight_init tt_scene_close tt_scene_init,0,event 205 w16e0b
+498,191376,9,0x01b00c18,0x01b00000,0x01b02000,28,sceVu0Normalize sceVu0MulMatrix sceVu0OuterProduct rand sceVu0CopyVector pppProgStart,op_effect_init s1_hamon_close s1_hamon_init s1_nokezori_close s1_nokezori_init tt_scene_close tt_scene_init,0,event 227 w0ce01
+499,151456,15,0x01b00850,0x01b00000,0x01b01000,20,sceVu0MulMatrix sceVu0ScaleVector pppProgUpdate ActorBonePos pppProgStart pppSetView,,0,event 86 w1ae05
+500,561440,9,0x01b03060,0x01b02000,0x01b0d000,92,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Water Fury [307b]
+505,296800,9,0x01b05b60,0x01b05000,0x01b07000,38,rand sceVu0MulMatrix sceVu0Normalize memset sceVu0CopyVector sceVu0UnitMatrix,op_effect_init s1_spinball_close s2_ballup_close s2_bubble_init scene_ballup_init scene_spnball_init tt_scene_close tt_scene_init,1,event 62 w12e33; event 121 w0ee08
+507,547488,15,0x01b005f0,0x01b00000,0x01b01000,5,rcfxCmdSet rcfxSceneEffectStart rcfxObjNewWithCmd rcfxSceneEffectFree rcfxSceneEffectTick,,0,
+508,713088,16,0x01b00860,0x01b00000,0x01b06000,115,sceVu0ScaleVectorXYZ EffObjGet __cmpdf2 ActorPointGet __extendsfdf2 BtlTargetsByRule,,0,Jump [3068]
+510,472320,16,0x01b012e0,0x01b00000,0x01b02000,18,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjFollowBone rcfxActorBoneIndex rcfxActorPartMatrixA,,0,Thrust Kick [306c]
+511,1380544,16,0x01b01560,0x01b01000,0x01b0b000,126,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0MulMatrix,,0,
+512,831824,9,0x01b06038,0x01b03000,0x01b12000,105,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 BtlChrPlayMotion,,0,Razzia [30e7]; Razzia [40da]; Razzia [60e4]
+513,712576,9,0x01b03fd8,0x01b02000,0x01b11000,103,sceVu0CopyVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector BtlChrPlayMotion,,0,Camisade [30e5]; Camisade [40db]; Camisade [60e3]
+514,811328,9,0x01b05680,0x01b03000,0x01b11000,111,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector BtlChrPlayMotion sceVu0CopyVector,,0,Passado [30e9]; Passado [40dc]; Passado [60e5]
+515,2398416,15,0x01b068b8,0x01b01000,0x01b08000,107,__extendsfdf2 EffDebugHook EffObjGet printf sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Delta Attack [30ea]; Delta Attack [40dd]; Delta Attack [60e6]
+516,498704,16,0x01b01148,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Die [407b]; Die [40e5]
+519,2126736,15,0x01b04878,0x01b00000,0x01b06000,74,__extendsfdf2 EffDebugHook sceVu0ApplyMatrix printf Mask2218Get sceVu0MulMatrix,,0,event 325 w15e07
+521,191360,16,0x01b00958,0x01b00000,0x01b01000,9,rcfxCmdSet rcfxObjNewWithCmd rcfxObjSetFlags rcfxObjSetTarget rcfxObjFollowBone rcfxCmdPush,,0,Bingo! [4088]
+522,675504,16,0x01b00d90,0x01b00000,0x01b01000,14,rcfxCmdSet rand rcfxObjNewWithCmd rcfxObjFollowBone rcfxObjSetFlags BtlObjHideLayer2,,0,Wrong! [4087]; Self-Destruct [40e9]
+523,147664,9,0x01b015c0,0x01b00000,0x01b02000,31,rand sceVu0MulMatrix pppProgStart pppObjsFreeAll __extendsfdf2 ActorBonePos,op_effect_init s1_flash_close s1_hit_close tt_scene_close tt_scene_init,0,event 130 w15e06
+525,360624,16,0x01b00d88,0x01b00000,0x01b01000,10,rcfxCmdSet rcfxCmdPush rcfxObjNewWithCmd BtlChrGet2e9 BtlCalcAffinityB rcfxObjFollowBone,,0,Megaton [60be]
+526,497920,16,0x01b00ca8,0x01b00000,0x01b01000,13,rcfxCmdSet rcfxObjNewWithCmd rcfxCmdPush rcfxObjSetFlags rcfxObjSetTarget rcfxActorPartPosRaw,,0,Slime [60bf]
+527,247056,9,0x01b00ab0,0x01b00000,0x01b02000,24,LogicTicksPerFrame sceVu0MulMatrix Mask2218Get __extendsfdf2 pppProgStart ProjMatrixCopy,op_effect_init s1_elec_close s1_elec_init tt_scene_close tt_scene_init,0,event 241 w09e02; event 241 w26e02
+528,509200,16,0x01b00b88,0x01b00000,0x01b01000,13,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush ChrOrWorkerActor ActorPartSetAlpha,,0,Broken shell. [60c0]
+529,710240,16,0x01b01000,0x01b00000,0x01b02000,24,rcfxCmdSet rcfxObjNewWithCmd rand ActorPartSetHide rcfxObjFollowBone sceVu0ScaleVectorXYZ,,0,Death [60c3]
+530,572432,10,0x01b01208,0x01b00000,0x01b03000,57,__extendsfdf2 sceVu0MulMatrix sceVu0Normalize printf sceVu0CopyVector sceVu0OuterProduct,,0,Blaster [4070]
+531,605664,10,0x01b011a8,0x01b00000,0x01b03000,57,__extendsfdf2 sceVu0MulMatrix sceVu0Normalize printf sceVu0CopyVector sceVu0OuterProduct,,0,Blaster [4071]; Hyper Blaster [40b9]
+533,1354048,9,0x01b09158,0x01b05000,0x01b19000,133,sceVu0CopyVector sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 EffObjGet sceVu0SubVector,,0,Summon [4091]; Summon Anima [60b5]
+534,490720,16,0x01b010d0,0x01b00000,0x01b02000,14,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxObjSetFlags rcfxCmdWaitFrames,,0,Fire Breath [60a2]
+535,529424,16,0x01b01960,0x01b00000,0x01b02000,16,rcfxCmdSet rcfxObjNewWithCmd rand rcfxCmdPush rcfxActorPartMatrix rcfxObjSetFlags,,0,Aqua Breath [60a3]
+536,192400,9,0x01b00e48,0x01b00000,0x01b02000,34,sceVu0Normalize rand sceVu0MulMatrix sceVu0OuterProduct sceVu0CopyVector pppProgStart,op_effect_init s0_minigenko_close s0_minigenko_init s0_spinball_close scene_spinball_init tt_scene_close tt_scene_init,0,event 219 w18e02
+537,186144,9,0x01b00bd8,0x01b00000,0x01b02000,26,__extendsfdf2 __truncdfsf2 __muldf3 __adddf3 LogicTicksPerFrame pppProgStart,op_effect_init s1_shitai_close s1_shitai_init tt_scene_close tt_scene_init,0,event 219 w18e02
+539,705312,9,0x01b013b0,0x01b00000,0x01b02000,23,sceVu0MulMatrix Mask2218Get pppProgStart pppSetView pppProgUpdate pppObjsFreeAll,op_effect_init s1_genko_close s1_genko_init s1_storm_close s2_storm_init tt_scene_close tt_scene_init,0,event 209 w19e06
+540,586272,9,0x01b01ad8,0x01b01000,0x01b03000,37,ev_ChrWorkerActor sceVu0MulMatrix sceVu0Normalize pppProgStart pppSetView pppProgUpdate,op_effect_init s1_bghide_close s1_chrfadeout_init s1_dark_close s1_dark_init s1_genko_close s1_genko_init s1_seymour_close,0,event 208 w17e01
+543,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Fire Shot [30ef]; Fire Shot [30f0]
+544,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Ice Shot [30f1]; Ice Shot [30f2]
+545,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Water Shot [30f3]; Water Shot [30f4]
+546,1261056,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Thunder Shot [30f5]; Thunder Shot [30f6]
+551,468992,16,0x01b00840,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Gravija [60b6]; Gravija [60b8]
+553,413680,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,event 317 w0be02
+554,579712,16,0x01b007a8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Negation [60b7]; Negation [60b9]
+555,1261632,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Attack Reels [312e]
+556,1261440,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Havoc Shot [30f7]; Havoc Shot [30f8]
+557,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Time Shot [30f9]; Time Shot [30fa]
+558,1258688,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Break Shot [30fb]; Break Shot [30fc]
+559,1263360,16,0x01b01030,0x01b01000,0x01b0c000,129,VuRandSigned LogicTicksPerFrame sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix,,0,Aurochs Shot [30fd]
+561,58896,9,0x01b00958,0x01b00000,0x01b02000,28,sceVu0Normalize sceVu0OuterProduct rand sceVu0CopyVector pppProgStart sceVu0MulMatrix,op_effect_init s1_flash_close s1_flash_init tt_scene_close tt_scene_init,0,event 121 w14e01
+562,746752,16,0x01b00968,0x01b00000,0x01b08000,121,sceVu0ScaleVectorXYZ EffObjGet sceGsSyncPath VuRandSigned sceVu0MulMatrix ActorPointGet,,0,Death [602a]
+563,1484480,16,0x01b011a0,0x01b01000,0x01b0c000,131,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix sceVu0RotMatrixY,,0,Hellfire [40e6]
+564,235776,16,0x01b006e0,0x01b00000,0x01b05000,103,sceVu0ScaleVectorXYZ EffObjGet BtlChrActor ActorPointGet BtlTargetsByRule BtlObjHideLayer2,,0,
+565,1378240,16,0x01b01350,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,Element Reels [3074]; Attack Reels [3075]; Status Reels [3076]; Aurochs Reels [3077]
+568,1573120,16,0x01b01970,0x01b01000,0x01b0b000,126,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0MulMatrix,,0,Summon [408c]
+569,1086512,16,0x01b01308,0x01b00000,0x01b0b000,81,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Summon [408b]
+570,1066784,9,0x01b0eb50,0x01b0b000,0x01b1e000,122,sceVu0ApplyMatrix sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2,,0,Summon [408e]
+571,549248,16,0x01b00768,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Mighty Guard [405b]; Mighty Guard [60a4]
+572,558912,16,0x01b00768,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Mighty Guard [3072]; Mighty Wall [30b9]; Mighty G [30ba]; Super Mighty G [30bb]; Hyper Mighty G [30bc]; Mighty Guard [40de]
+573,628512,9,0x01b04178,0x01b02000,0x01b10000,96,sceVu0ScaleVector sceVu0CopyVector BtlObjCall5b90 __extendsfdf2 sceVu0MulMatrix BtlChrPlayMotion,,0,Triumphant Grasp [6085]; Triumphant Grasp [60c9]
+577,2042848,9,0x01b09ae0,0x01b05000,0x01b18000,126,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector sceVu0AddVector sceVu0MulMatrix BtlObjCall5b90,,0,Ultimate Jecht Shot [6086]
+578,1167632,9,0x01b0c860,0x01b0a000,0x01b19000,106,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 BtlChrPlayMotion sceVu0SubVector sceVu0CopyVector,,0,Power Wave [608b]
+581,585296,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,event 326 w1ae07
+582,809840,16,0x01b013a8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Command 254 [60f4]
+585,959312,9,0x01b043f8,0x01b02000,0x01b0f000,110,sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 sceVu0AddVector FieldEffectSetActiveB,,0,Draws sword. [6088]
+586,1005504,16,0x01b00e50,0x01b00000,0x01b0c000,136,sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceGsSyncPath EffObjGet sceVu0MulMatrix sceVu0ApplyMatrix,,0,Summon [408d]
+587,1923648,16,0x01b01340,0x01b01000,0x01b0b000,132,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix ScreenFxSetSlot VuRandSigned,,0,Summon [408f]
+588,1031360,16,0x01b00e70,0x01b00000,0x01b0a000,133,sceVu0ScaleVectorXYZ sinf sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0MulMatrix,,0,Summon [4090]
+589,1376704,16,0x01b012a0,0x01b01000,0x01b0b000,126,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet ActorPointGet,,0,Summon [4092]
+590,579456,16,0x01b007a8,0x01b00000,0x01b05000,102,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Negation [60bb]; Negation [60c5]
+591,601216,16,0x01b008f8,0x01b00000,0x01b08000,118,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix VuRandSigned,,0,Hellbiter [60d1]
+592,217456,16,0x01b01178,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,Magic absorbed. [609b]
+593,772016,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+595,1086352,16,0x01b01358,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+596,564608,16,0x01b00ba0,0x01b00000,0x01b09000,124,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet __cmpdf2,,0,
+597,1077968,9,0x01b0cda8,0x01b0b000,0x01b1a000,118,sceVu0ScaleVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Aerospark [60d8]
+598,1012736,16,0x01b00cc0,0x01b00000,0x01b09000,128,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix VuRandSigned sceVu0UnitMatrix sceVu0MulMatrix EffObjGet,,0,
+599,969728,16,0x01b00ee0,0x01b00000,0x01b0a000,132,sceVu0ScaleVectorXYZ sceVu0UnitMatrix sceVu0ApplyMatrix sceVu0MulMatrix ScreenFxSetSlot EffObjGet,,0,
+600,1027520,16,0x01b00da0,0x01b00000,0x01b09000,124,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix EffObjGet sceVu0MulMatrix ScreenFxSetSlot,,0,
+601,1165424,9,0x01b07860,0x01b06000,0x01b16000,132,sceVu0ScaleVector sceVu0CopyVector BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0AddVector,,0,
+602,910976,16,0x01b01080,0x01b01000,0x01b0a000,125,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet ActorPointGet,,0,
+603,1090496,9,0x01b06808,0x01b04000,0x01b18000,123,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector sceVu0MulMatrix sceVu0AddVector sceVu0ApplyMatrix,,0,Energy Ray [30ce]; Energy Ray [60d5]
+604,772016,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Energy Blast [30cd]; Energy Blast [40a6]
+605,671744,16,0x01b00c00,0x01b00000,0x01b0c000,133,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet,,0,Hellfire [30d1]
+606,1136704,16,0x01b00c70,0x01b00000,0x01b0b000,127,VuRandSigned sceVu0ScaleVectorXYZ EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix rand,,0,Diamond Dust [30d7]
+607,1283296,16,0x01b01588,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Mega Flare [30da]
+608,1393888,16,0x01b01498,0x01b00000,0x01b0b000,79,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Oblivion [30dd]
+609,962560,9,0x01b0cd70,0x01b0a000,0x01b1c000,124,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 sceVu0MulMatrix,,0,Thor's Hammer [30d4]; Thor's Hammer [60d9]
+610,904256,16,0x01b00db0,0x01b00000,0x01b0e000,141,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0MulMatrix sceVu0UnitMatrix sceGsSyncPath,,0,Zanmato [30e2]
+611,2398128,15,0x01b068b8,0x01b01000,0x01b08000,106,__extendsfdf2 EffDebugHook EffObjGet printf sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Delta Attack [30ea]
+612,815424,16,0x01b00e60,0x01b00000,0x01b0b000,131,VuRandSigned sceVu0ScaleVectorXYZ sceVu0ApplyMatrix sceVu0UnitMatrix sceVu0MulMatrix EffObjGet,,0,Hellfire [40e6]
+613,961552,9,0x01b0c870,0x01b0a000,0x01b1c000,123,sceVu0CopyVector sceVu0ScaleVector sceVu0SubVector BtlObjCall5b90 __extendsfdf2 sceVu0MulMatrix,,0,Thor's Hammer [40e7]
+615,772016,16,0x01b012d8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+616,513552,9,0x01b008a0,0x01b00000,0x01b02000,29,sceVu0Normalize sceVu0OuterProduct rand sceVu0CopyVector sceVu0MulMatrix LogicTicksPerFrame,op_effect_init s1_trans_close s1_trans_init tt_scene_close tt_scene_init,0,event 270 w0fe02
+617,200480,9,0x01b00a80,0x01b00000,0x01b02000,29,sceVu0Normalize sceVu0OuterProduct rand sceVu0CopyVector pppProgStart sceVu0MulMatrix,op_effect_init s1_dead_close s1_dead_init tt_scene_close tt_scene_init,0,event 270 w0fe03
+618,514032,9,0x01b04408,0x01b03000,0x01b0f000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,
+619,486784,16,0x01b006d0,0x01b00000,0x01b05000,105,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Snow Flurry [309a]; Black Ice [309d]
+620,697328,9,0x01b03230,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,
+621,726224,9,0x01b03138,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,
+622,586528,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60ca]
+623,587520,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60cb]
+624,586304,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60cc]
+625,586208,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60cd]
+626,586416,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60ce]
+627,586192,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60cf]
+628,586688,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60d0]
+629,586832,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Death [60ef]
+630,733568,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60e7]
+631,729616,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60e8]
+632,725280,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60ea]
+633,733696,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60e9]
+634,799312,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60eb]
+635,733728,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60ec]
+636,799104,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60ed]
+637,796096,16,0x01b01378,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,Possessed by Yu Yevon! [60ee]
+638,513344,16,0x01b00840,0x01b00000,0x01b07000,115,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,event 389 w01e06
+640,1002352,16,0x01b01a08,0x01b01000,0x01b0b000,77,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,event 325 w15e07
+641,325264,9,0x01b02080,0x01b01000,0x01b05000,54,__extendsfdf2 rand sceVu0MulMatrix sceVu0Normalize printf Mask2218Get,drawend_winclose drawstart_winclose op_effect_init s1_winclose_close s1_window_close s2_trail_close s2_trail_init tt_scene_close,0,event 94 w16e11; event 302 w1ee06
+644,1346112,16,0x01b01310,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,Element Reels [3074]; Attack Reels [3075]; Status Reels [3076]; Aurochs Reels [3077]
+645,458960,9,0x01b08f30,0x01b07000,0x01b13000,97,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector RngFloat1to2 sceVu0CopyVector,,0,Death [60f2]
+649,1167952,9,0x01b0c898,0x01b0a000,0x01b18000,105,BtlObjCall5b90 __extendsfdf2 sceVu0SubVector sceVu0ScaleVector BtlChrPlayMotion sceVu0CopyVector,,0,Power Wave [60d2]
+650,607744,16,0x01b00730,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Sleeping Powder [2025]; Dream Powder [2026]
+651,638912,16,0x01b00768,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Sleeping Powder [2025]; Dream Powder [2026]
+652,607744,16,0x01b00730,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Silence Grenade [2027]
+653,607744,16,0x01b00730,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Smoke Bomb [2028]
+654,638912,16,0x01b00768,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Silence Grenade [2027]
+655,638912,16,0x01b00768,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Smoke Bomb [2028]
+656,607744,16,0x01b00730,0x01b00000,0x01b05000,108,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Petrify Grenade [2031]
+657,638912,16,0x01b00768,0x01b00000,0x01b06000,114,sceVu0ScaleVectorXYZ EffObjGet sceVu0MulMatrix ActorPointGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,Petrify Grenade [2031]
+658,231488,9,0x01b009b0,0x01b00000,0x01b02000,29,sceVu0Normalize sceVu0OuterProduct rand sceVu0CopyVector sceVu0MulMatrix LogicTicksPerFrame,op_effect_init s1_genko_close s1_genko_init tt_scene_close tt_scene_init,0,event 296 w12e06
+659,437952,16,0x01b006d8,0x01b00000,0x01b05000,109,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Thrashing [6098]
+660,372480,16,0x01b00600,0x01b00000,0x01b05000,107,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 sceVu0RotMatrixX,,0,Exits shell. [6099]
+661,196176,9,0x01b02fd8,0x01b02000,0x01b04000,30,sceVu0MulMatrix sceVu0CopyVector sceVu0Normalize pppProgStart pppSetView pppProgUpdate,op_effect_init s1_fill_flash_close s1_fill_flash_init s1_flash2_close s1_flash2_init s1_flash_close s1_flash_init s1_hikari2_close,0,event 241 w26e09
+662,761440,9,0x01b00a08,0x01b00000,0x01b02000,44,sceVu0Normalize FlushCache sceVu0CopyVector sceVu0OuterProduct sceVu0MulMatrix rand,,0,event 349 w0de02
+664,359104,9,0x01b01c50,0x01b00000,0x01b03000,32,sceVu0MulMatrix pppProgStart pppObjsFreeAll sceVu0Normalize sceVu0CopyVector pppProgUpdate,op_effect_init s1_dive_close s1_dive_init s1_hamon2_close s1_hamon2_init s1_hamon_close s1_hamon_init s1_hamonlight_close,0,event 206 w00e0e
+665,358464,9,0x01b019d0,0x01b00000,0x01b03000,33,sceVu0MulMatrix pppProgStart pppObjsFreeAll sceVu0Normalize sceVu0CopyVector pppProgUpdate,op_effect_init s1_hamon_close s1_hamon_init s1_hamonlight_close s1_hamonlight_init s1_splash_hand_close s1_splash_hand_init s1_splash_head_close,0,event 206 w00e0e
+666,372864,9,0x01b03128,0x01b01000,0x01b05000,48,sceVu0MulMatrix __extendsfdf2 pppProgStart pppObjsFreeAll sceVu0CopyVector pppProgUpdate,op_effect_init s1_hamon_close s1_hamon_init s1_hamon_light_close s1_hamon_light_init s1_splash_dive_close s1_splash_dive_init s1_splash_rise_close,0,event 206 w00e0e
+667,2397040,15,0x01b06630,0x01b01000,0x01b07000,99,__extendsfdf2 EffDebugHook EffObjGet printf sceVu0UnitMatrix sceVu0ApplyMatrix,,0,
+668,2396736,15,0x01b06630,0x01b01000,0x01b07000,101,__extendsfdf2 EffDebugHook EffObjGet printf sceVu0UnitMatrix sceVu0ApplyMatrix,,0,
+669,480608,9,0x01b01fd0,0x01b00000,0x01b05000,53,__extendsfdf2 rand sceVu0MulMatrix sceVu0CopyVector __cmpdf2 sceVu0Normalize,op_effect_init s1_flash_close s1_flash_init s1_path2_close s1_path2_init s1_path_close s1_path_init s1_spirit2_close,0,event 325 w15e07
+670,338816,16,0x01b00fb8,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,
+671,335168,16,0x01b00638,0x01b00000,0x01b07000,121,sceVu0ScaleVectorXYZ sceVu0ApplyMatrix EffObjGet ActorPointGet sceVu0UnitMatrix sceGsSyncPath,,0,
+672,469056,16,0x01b00900,0x01b00000,0x01b08000,129,sceVu0ScaleVectorXYZ VuRandSigned sceGsSyncPath EffObjGet sceVu0UnitMatrix sceVu0ApplyMatrix,,0,
+673,963904,16,0x01b01850,0x01b01000,0x01b0a000,127,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix sceVu0MulMatrix,,0,
+674,514624,9,0x01b04530,0x01b03000,0x01b0f000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Heat Blaster [3095]; Brimstone [3098]
+675,528704,16,0x01b00710,0x01b00000,0x01b06000,105,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Snow Flurry [309a]; Black Ice [309d]
+676,680224,9,0x01b03260,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Thunderbolt [309f]; Electroshock [30a2]
+677,755200,9,0x01b031c0,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Waterfall [30a4]; Aqua Toxin [30a7]
+678,585968,9,0x01b031e0,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Firestorm [3096]; Burning Soul [3097]; Abaddon Flame [3099]; Fire Gem [201c]
+679,585968,9,0x01b031e0,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Firestorm [3096]; Burning Soul [3097]; Abaddon Flame [3099]; Fire Gem [201c]
+680,672000,16,0x01b007f0,0x01b00000,0x01b06000,106,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Icefall [309b]; Winter Storm [309c]; Krysta [309e]; Ice Gem [2019]
+681,601728,16,0x01b00790,0x01b00000,0x01b05000,105,sceVu0ScaleVectorXYZ EffObjGet ActorPointGet BtlTargetsByRule BtlObjHideLayer2 ChrLightColorGet,,0,Icefall [309b]; Winter Storm [309c]; Krysta [309e]; Ice Gem [2019]
+682,630256,9,0x01b046e0,0x01b03000,0x01b10000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Rolling Thunder [30a0]; Lightning Bolt [30a1]; Thunderblast [30a3]; Lightning Gem [201f]
+683,630016,9,0x01b045f8,0x01b03000,0x01b0f000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Rolling Thunder [30a0]; Lightning Bolt [30a1]; Thunderblast [30a3]; Lightning Gem [201f]
+684,759520,9,0x01b03260,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Flash Flood [30a5]; Tidal Wave [30a6]; Dark Rain [30a8]; Water Gem [2022]
+685,759376,9,0x01b031d8,0x01b02000,0x01b0e000,100,BtlObjCall5b90 __extendsfdf2 sceVu0ScaleVector sceVu0SubVector sceVu0CopyVector BtlChrPlayMotion,,0,Flash Flood [30a5]; Tidal Wave [30a6]; Dark Rain [30a8]; Water Gem [2022]
+686,626896,10,0x01b04790,0x01b03000,0x01b06000,77,sceVu0CopyVector sceVu0MulMatrix sceVu0Normalize pppProgStart pppObjsFreeAll LightSetup,,0,Farplane Wind [2033]
+688,517248,16,0x01b00890,0x01b00000,0x01b08000,121,sceVu0ScaleVectorXYZ VuRandSigned sceVu0ApplyMatrix EffObjGet sceVu0UnitMatrix sceVu0MulMatrix,,0,event 389 w01e06
+689,849920,16,0x01b009e0,0x01b00000,0x01b07000,115,sceVu0ScaleVectorXYZ EffObjGet sceVu0ApplyMatrix ActorPointGet sceVu0UnitMatrix BtlTargetsByRule,,0,event 389 w46e08
+690,823840,10,0x01b01f98,0x01b00000,0x01b04000,88,sceVu0CopyVector sceVu0Normalize sceVu0MulMatrix ActorModelF20 sceVu0UnitMatrix __extendsfdf2,,0,Candle of Life [2030]
+691,1378240,16,0x01b01350,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+692,1346112,16,0x01b01310,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+693,1378240,16,0x01b01350,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+694,1346112,16,0x01b01310,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+695,1378240,16,0x01b01350,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+696,1346112,16,0x01b01310,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+697,1378240,16,0x01b01350,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+698,1346112,16,0x01b01310,0x01b01000,0x01b0e000,166,VuRandSigned sceVu0ScaleVectorXYZ sceGsSyncPath sceDmaSend EffObjGet sceVu0UnitMatrix,,0,
+699,471280,16,0x01b012b8,0x01b00000,0x01b0b000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet op_spr_alloc EffMatrixFor,,0,
+700,2703280,16,0x01b00740,0x01b00000,0x01b01000,27,EffObjGet sceVu0MulMatrix BtlChrActor op_oef2_set_w EffTexBind EffSndTrigger,,0,
+701,2703216,16,0x01b00740,0x01b00000,0x01b01000,27,EffObjGet sceVu0MulMatrix BtlChrActor op_oef2_set_w EffTexBind EffSndTrigger,,0,
+702,2703216,16,0x01b00740,0x01b00000,0x01b01000,27,EffObjGet sceVu0MulMatrix BtlChrActor op_oef2_set_w EffTexBind EffSndTrigger,,0,
+703,2703216,16,0x01b00740,0x01b00000,0x01b01000,27,EffObjGet sceVu0MulMatrix BtlChrActor op_oef2_set_w EffTexBind EffSndTrigger,,0,
+704,2507744,16,0x01b00ba0,0x01b00000,0x01b02000,31,BtlChrActor EffObjGet sceVu0MulMatrix EffScreenTintSend SinCosTableA sceVu0ApplyMatrix,,0,
+705,2544960,16,0x01b00e70,0x01b00000,0x01b02000,41,RngFloat1to2 sceVu0ApplyMatrix BtlChrActor SinCosTableA EffObjGet sceVu0MulMatrix,,0,
+706,543216,16,0x01b01268,0x01b00000,0x01b0a000,78,Vu0MulMatrixB VuRandSigned EffOwnerScale pppTableGet EffMatrixFor op_spr_alloc,,0,
+707,2640992,16,0x01b00a18,0x01b00000,0x01b01000,26,RngFloat1to2 sceVu0ApplyMatrix EffObjGet sceVu0MulMatrix SinCosTableA op_oef2_set_w,,0,
+708,3693728,16,0x01b01020,0x01b00000,0x01b02000,53,sceVu0MulMatrix EffObjGet pppMemAlloc RngFloat1to2 sceVu0UnitMatrix sceVu0CopyVector,,0,

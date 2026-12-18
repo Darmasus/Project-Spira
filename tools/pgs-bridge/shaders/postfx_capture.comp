@@ -1,0 +1,48 @@
+#version 450
+// Reads the displayed frame's depth and 2D mask from GS memory (native resolution).
+#extension GL_EXT_shader_8bit_storage : require
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "swizzle_utils.h"
+#include "postfx_common.h"
+
+layout(std430, set = 0, binding = 0) readonly buffer VRAM32 { uint data[]; } vram32;
+layout(std430, set = 0, binding = 1) readonly buffer VRAM16 { uint16_t data[]; } vram16;
+layout(std430, set = 0, binding = 2) readonly buffer Mask { uint8_t data[]; } mask;
+layout(r32f, set = 0, binding = 3) writeonly uniform image2D uDepth;
+layout(r8, set = 0, binding = 4) writeonly uniform image2D uFlat;
+// The 2D mask at the end of the frame (binding 2 may be a copy from before a fade).
+layout(std430, set = 0, binding = 5) readonly buffer MaskNow { uint8_t data[]; } mask_now;
+
+void main()
+{
+	uvec2 p = gl_GlobalInvocationID.xy;
+	if (any(greaterThanEqual(p, params.native.xy)))
+		return;
+
+	uint x = (params.vram2.y + p.x) & 2047u;
+	uint y = (params.vram2.z + p.y) & 2047u;
+	uint vram_mask = params.vram2.w;
+
+	uint zpsm = params.vram2.x;
+	uint zi = swizzle_PS2(x, y, params.vram.w, params.vram.y, zpsm, vram_mask);
+	uint z;
+	if (zpsm == PSMZ16 || zpsm == PSMZ16S)
+		z = uint(vram16.data[zi]) << 8u;
+	else
+		z = vram32.data[zi];
+	if (zpsm == PSMZ24)
+		z &= 0xffffffu;
+
+	// GS depth grows towards the camera; nothing drawn (0) is as far as possible.
+	float depth = params.camera.z / max(float(z), 1.0);
+
+	uint fi = swizzle_PS2(x, y, params.vram.x, params.vram.y, params.vram.z, vram_mask);
+	bool flat_pixel = uint(mask.data[fi]) != 0u || uint(mask_now.data[fi]) != 0u;
+
+	imageStore(uDepth, ivec2(p), vec4(depth));
+	imageStore(uFlat, ivec2(p), vec4(flat_pixel ? 1.0 : 0.0));
+}

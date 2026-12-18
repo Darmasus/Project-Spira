@@ -1,0 +1,28 @@
+diff --git a/application/platforms/CMakeLists.txt b/application/platforms/CMakeLists.txt
+index 446013392b8e8cf8ff31e65befef0aab68193a2b..61fcf6e602ed2fa1be726054e5d003197c3ddc95 100644
+--- a/application/platforms/CMakeLists.txt
++++ b/application/platforms/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ # Must be static due to Granite::application_create() feedback.
+ 
+-if (ANDROID)
++if (ANDROID AND NOT (${GRANITE_PLATFORM} MATCHES "null"))
+     add_granite_internal_static_lib(granite-platform application_android.cpp)
+     find_package(game-activity REQUIRED CONFIG)
+     find_package(games-controller REQUIRED CONFIG)
+diff --git a/vulkan/context.cpp b/vulkan/context.cpp
+index ded8cabc8b05363d23eb3221642acd43bbaab6c7..9f111135a8deeba56d2f3103b719f58390b6d0c4 100644
+--- a/vulkan/context.cpp
++++ b/vulkan/context.cpp
+@@ -1980,6 +1980,11 @@ bool Context::create_device(VkPhysicalDevice gpu_, VkSurfaceKHR surface,
+ 			enabled_features.fillModeNonSolid = VK_TRUE;
+ 		if (pdf2.features.independentBlend)
+ 			enabled_features.independentBlend = VK_TRUE;
++		// PS2Recomp native rasterizer (paraLLEl-GS): scissor clipping and the GS blend factor.
++		if (pdf2.features.shaderClipDistance)
++			enabled_features.shaderClipDistance = VK_TRUE;
++		if (pdf2.features.dualSrcBlend)
++			enabled_features.dualSrcBlend = VK_TRUE;
+ 		if (pdf2.features.sampleRateShading)
+ 			enabled_features.sampleRateShading = VK_TRUE;
+ 		if (pdf2.features.vertexPipelineStoresAndAtomics)

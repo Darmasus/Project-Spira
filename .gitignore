@@ -1,0 +1,28 @@
+# Everything build.py makes from your disc stays out of git: none of it may be shared.
+/build/
+/extracted/
+/Final Fantasy X/
+/tools/PS2Recomp/
+/tools/parallel-gs/
+/tools/sdl3/
+/tools/pgs-bridge/build/
+/tools/pgs-bridge/build-*/
+CMakeFiles/
+/recomp/output/
+/recomp/symbol-names.tsv
+/recomp/*.local.toml
+/recomp/ovl_*/output/
+/recomp/ovl_*/*.elf
+/recomp/ovl_*/config.local.toml
+/recomp/vu1progs/img_*.bin
+/recomp/interp/
+/port/ffx_code_module_*.cpp
+/port/ffx_interp_ops_*.cpp
+/port/ffx_vu1_programs.cpp
+*.iso
+*.elf
+*.ELF
+*.IRX
+*.bin
+*.log
+__pycache__/

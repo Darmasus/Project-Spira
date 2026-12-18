@@ -1,0 +1,234 @@
+offset,size,types,reads,writes,nfunctions,functions,example
+0x0,1/2/4,undefined2:1 int:1 undefined1:1,1,2,2,memset ev_DisposeMotionGroup_finish,"FUN_00104ef0(*(undefined2 *)lVar1,uVar2);"
+0x2,1/2,undefined1:2 ushort:1 char:1,2,2,3,ActorCreate ActorDelete ActorsRefreshBudget,cVar1 = (char)puVar9[1];
+0x4,4,undefined4:11 int:2,11,2,6,ChrAllocVertexBuffers ChrAllocModelWork ActorSetModelData ActorTableCheck ActorClutSetup memset,uVar2 = *(undefined4 *)(iVar14 + 4);
+0x8,4,int:2,1,1,2,ActorsDraw memset,for (; iVar10 != 0; iVar10 = *(int *)(iVar10 + 8)) {
+0xc,4,int:1,0,1,1,memset,*(int *)((int)puVar3 + 0xc) = auVar4._12_4_;
+0x10,4/8,float:11 undefined8:3 undefined4:1,9,7,7,ActorNavUpdate ActorSetPos ActorsNavAndCollide ActorMatrixUpdate ActorsMotionTick ActorsDraw,DAT_70000030 = *(float *)(param_1 + 0x10) + *(float *)(param_1 + 0x70);
+0x14,4,float:16 undefined4:1 int:1,10,8,9,ActorsMotionTick ActorsNavAndCollide ActorMotionTimeStep ActorMatrixUpdate ActorPointsUpdate ActorSetPos,if (*(float *)(iVar4 + 0x14) < DAT_005627d0 + 1.0) {
+0x18,4/8,float:10 undefined8:3 undefined4:1,9,6,7,ActorNavUpdate ActorSetPos ActorsNavAndCollide ActorMatrixUpdate ActorsMotionTick ActorsDraw,DAT_70000038 = *(float *)(param_1 + 0x18) + *(float *)(param_1 + 0x78);
+0x1c,2/4,short:1 int:1,0,2,2,ActorSkinAndDraw memset,param_1[0xe] = 0;
+0x1e,2,short:1,0,1,1,ActorSkinAndDraw,param_1[0xf] = 0x3f80;
+0x20,8,undefined8:2,0,2,2,ActorsMotionTick ActorSetPos,*(undefined8 *)(iVar3 + 0x20) = *(undefined8 *)(iVar3 + 0x10);
+0x24,4,float:1,1,0,1,ActorSkinAndDraw,fVar33 = *(float *)(param_1 + 10) - *(float *)(param_1 + 0x12);
+0x28,8,undefined8:2,0,2,2,ActorsMotionTick ActorSetPos,*(undefined8 *)(iVar3 + 0x28) = *(undefined8 *)(iVar3 + 0x18);
+0x30,8,undefined8:1,0,1,1,ActorsDraw,*(undefined8 *)(iVar10 + 0x30) = *(undefined8 *)(iVar10 + 0x10);
+0x38,8,undefined8:1,0,1,1,ActorsDraw,*(undefined8 *)(iVar10 + 0x38) = *(undefined8 *)(iVar10 + 0x18);
+0x40,4,float:5,4,1,2,NavWalk ActorNavUpdate,(fVar21 - *(float *)(iVar14 + 0x40)) * (float)iVar9 + *(float *)(iVar14 + 0x40) * fVar19)
+0x44,4,float:2,1,1,2,NavWalk ActorNavUpdate,fVar19 < *(float *)(iVar14 + 0x44) - DAT_00564994)))))) {
+0x48,4,float:5,4,1,2,NavWalk ActorNavUpdate,if (((*(float *)(iVar14 + 0x48) - fVar19) * (float)iVar8 +
+0x50,4,float:4 undefined4:2,3,3,3,ActorsMotionTick ActorNavUpdate ActorsNavAndCollide,*(undefined4 *)(iVar3 + 0x50) = 0;
+0x54,4,float:2 undefined4:1,2,1,1,ActorsNavAndCollide,*(float *)(iVar10 + 0x14) = *(float *)(iVar10 + 0x14) + *(float *)(iVar10 + 0x54);
+0x58,4,float:4 undefined4:2,3,3,3,ActorsMotionTick ActorNavUpdate ActorsNavAndCollide,*(undefined4 *)(iVar3 + 0x58) = 0;
+0x60,4,float:3 undefined4:1,3,1,3,ActorMatrixUpdate ActorSetScale ActorsNavAndCollide,DAT_70000000 = *(float *)(param_1 + 0x60) * fVar6;
+0x64,4,float:2 undefined4:1,2,1,2,ActorMatrixUpdate ActorSetScale,DAT_70000014 = *(float *)(param_1 + 100) * fVar6;
+0x68,4,float:3 undefined4:1,3,1,3,ActorMatrixUpdate ActorSetScale ActorsNavAndCollide,DAT_70000028 = *(float *)(param_1 + 0x68) * fVar6;
+0x70,4,float:1 undefined4:1,1,1,2,ActorMatrixUpdate ActorSetOffset,DAT_70000030 = *(float *)(param_1 + 0x10) + *(float *)(param_1 + 0x70);
+0x74,4,float:1 undefined4:1,1,1,2,ActorMatrixUpdate ActorSetOffset,DAT_70000034 = *(float *)(param_1 + 0x14) + *(float *)(param_1 + 0x74);
+0x78,4,float:1 undefined4:1,1,1,2,ActorMatrixUpdate ActorSetOffset,DAT_70000038 = *(float *)(param_1 + 0x18) + *(float *)(param_1 + 0x78);
+0x80,4,undefined4:2,1,1,2,ActorRoundShadowDraw ActorNavUpdate,uStack_14c = *(undefined4 *)(param_1 + 0x40);
+0x84,4,undefined4:2,1,1,2,ActorRoundShadowDraw ActorNavUpdate,uStack_13c = *(undefined4 *)(param_1 + 0x42);
+0x88,4,undefined4:2,1,1,2,ActorRoundShadowDraw ActorNavUpdate,uStack_12c = *(undefined4 *)(param_1 + 0x44);
+0x90,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0x90) = (float)(int)sVar3;
+0x94,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0x94) = (float)(int)sVar15;
+0x98,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0x98) = (float)(int)sVar2;
+0x9c,4,undefined4:1,1,0,1,ev_WorkerActor,return *(undefined4 *)(param_1 + 0x9c);
+0xa0,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xa0) = (float)(int)*psVar10;
+0xa4,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xa4) = (float)(int)psVar10[1];
+0xa8,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xa8) = (float)(int)sVar2;
+0xb0,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xb0) = (float)(int)sVar4;
+0xb4,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xb4) = (float)(int)sVar2;
+0xb8,4,float:1,0,1,1,NavWalk,*(float *)(iVar14 + 0xb8) = (float)(int)sVar1;
+0xc0,4,float:1 undefined4:1,1,1,2,ActorScaledExtent ActorSetC0,*param_2 = *(float *)(param_1 + 0x328) * fVar1 * *(float *)(param_1 + 0xc0);
+0xc4,4,float:1 undefined4:1,1,1,2,ActorScaledExtent ActorSetC0,*param_3 = *(float *)(param_1 + 0x334) * fVar1 * *(float *)(param_1 + 0xc4);
+0xc8,4,float:1 undefined4:1,1,1,2,ActorScaledExtent ActorSetC0,*param_4 = *(float *)(param_1 + 0x340) * fVar1 * *(float *)(param_1 + 200);
+0x110,4,int:1 undefined4:1,1,1,2,ActorMatrixUpdate ActorSet110,if (*(int *)(param_1 + 0x110) == 0) {
+0x114,4,float:1 undefined4:1,1,1,2,ActorMatrixUpdate ActorSetLink114,fVar6 = *(float *)(param_1 + 0x114);
+0x160,4,float:13 undefined4:1,14,0,4,ActorsMotionTick ActorBaseMotion ActorMotionTimeStep ActorGetSpeed,if (*(float *)(iVar5 + 0x17c) < *(float *)(iVar5 + 0x160)) {
+0x164,4,float:7 undefined4:4,9,2,5,ActorBaseMotion ActorMotionTimeStep ActorMatrixUpdate ActorNeckUpdate ActorYaw,fVar8 = *(float *)(iVar5 + 0x164);
+0x168,4,float:2 undefined4:2,1,3,2,ActorSetPitch ActorMatrixUpdate,*(float *)(param_3 + 0x168) = param_1;
+0x16c,4,float:4,2,2,2,ActorSetPitch ActorMatrixUpdate,*(float *)(param_3 + 0x16c) = param_1;
+0x170,4,undefined4:2 float:1,1,2,2,ActorSetPitch ActorMatrixUpdate,*(float *)(param_3 + 0x170) = param_2 / 180.0;
+0x174,4,float:2 undefined4:1,3,0,3,ActorBaseMotion ActorMotionTimeStep ActorsMotionTick,fVar7 = *(float *)(iVar5 + 0x174);
+0x178,4,float:6 undefined4:4,7,3,5,ActorsMotionTick ActorNavUpdate ActorRoundShadowDraw ActorDebugDraw ActorSetGroundHeight,fVar14 = *(float *)(iVar6 + 0x178);
+0x17c,4,float:5 undefined4:2,5,2,4,ActorSetRunThreshold ActorBaseMotion ActorMotionTimeStep ActorsMotionTick,if (*(float *)(iVar5 + 0x17c) < *(float *)(iVar5 + 0x160)) {
+0x180,4,float:3,2,1,2,ActorSetClipZ ActorScreenTest,if (*(float *)(iVar5 + 0x180) < fVar6) {
+0x184,4,float:1,0,1,1,ActorScreenTest,*(float *)(iVar5 + 0x184) = fVar6;
+0x188,4,undefined4:3,2,1,2,ActorRoundShadowDraw ActorSetShadowHeight,*(undefined4 *)(param_2 + 0x188) = param_1;
+0x18c,1,char:11 byte:8,15,4,5,ActorScreenTest ActorsMotionTick ActorsDraw ActorsNavAndCollide ActorsUpdate,"((bVar1 = *(byte *)(iVar3 + 0x18c), *(byte *)(iVar3 + 0x18c) = bVar1 & 0x13,"
+0x18d,1,char:8 undefined1:1,8,1,5,ActorsMotionTick ActorsNavAndCollide ActorsUpdate ActorSetHideCalc ActorIsStill,(bVar1 & 0x13) == 0 || (*(char *)(iVar3 + 0x18d) != '\0')))) {
+0x18e,1,char:1 undefined1:1,1,1,2,ActorsMotionTick ActorSetGravityMode,cVar2 = *(char *)(iVar6 + 0x18e);
+0x18f,1,char:2 undefined1:2,3,1,3,ActorSetShadowMode ActorDrawSetup ActorsDrawPass,lVar6 = (long)*(char *)(iVar7 + 399);
+0x190,1,undefined1:7,7,0,1,ActorMotionEvent,uVar1 = *(undefined1 *)(iVar5 + 400);
+0x191,1,undefined1:2,1,1,2,ActorPlayMotionId_w ActorSetFieldMode,"FUN_001051a0(param_1,*(undefined1 *)(param_1 + 0x191),0);"
+0x192,1,char:6 undefined1:1,6,1,4,ActorsMotionTick ActorsDrawPass ActorSaveD2Value ActorSetMotionType,if (*(char *)(iVar3 + 0x192) == '\0') {
+0x193,1,char:1,1,0,1,ActorsDraw,(*(float *)(iVar9 + 0x34c) != 0.0)) && (*(char *)(iVar9 + 0x193) == DAT_005628f8)))) {
+0x194,1,byte:3 undefined1:2,3,2,4,ActorSetPLightMask ActorLightMatrices ActorSetPLight ActorGetPLight,bVar1 = *(byte *)(param_1 + 0x194);
+0x198,4,undefined4:2,2,0,2,ActorMotionEvent ActorMotionEventsRun,"else if ((uVar3 == 1) && (FUN_001defe8(*(undefined4 *)(iVar5 + 0x198),uVar6), uVar6 == 6)) {"
+0x19c,2/4,undefined4:2 ushort:1,2,1,3,ActorCreate ActorAttachToActor ActorSetAttachedTo,puVar9[0xce] = 0xffff;
+0x19e,2,ushort:1,0,1,1,ActorCreate,puVar9[0xcf] = 0xffff;
+0x1a0,4/8,ulong:133 long:18 uint:3,113,41,46,ActorCreate ActorBaseMotion ActorsDraw ActorsMotionTick ActorsNavAndCollide ActorsUpdate,*(ulong *)(iVar14 + 0x1a0) = *(ulong *)(iVar14 + 0x1a0) | 0x80000000000;
+0x1a4,4,uint:2,2,0,1,ActorsUpdate,uVar1 = *(uint *)(iVar7 + 0x1a4);
+0x1a8,4,int:15,13,2,7,ActorMatrixUpdate ActorMotionTick ActorAttachToActor ActorSetAttachedTo ActorRefreshChildren ActorsUpdate,*(int *)(param_1 + 0x1a8) = (int)param_2;
+0x1ac,4,undefined4:1 int:1,1,1,2,ActorAttachToActor ActorMatrixUpdate,*(undefined4 *)(param_1 + 0x1ac) = param_3;
+0x1b0,4/8,undefined8:2 undefined4:1,2,1,2,ActorMatrixUpdate ActorAttachToActor,*(undefined4 *)(param_1 + 0x1b0) = 0;
+0x1b4,4,undefined4:1,0,1,1,ActorAttachToActor,*(undefined4 *)(param_1 + 0x1b4) = 0;
+0x1b8,4/8,undefined8:2 undefined4:1,2,1,2,ActorMatrixUpdate ActorAttachToActor,*(undefined4 *)(param_1 + 0x1b8) = 0;
+0x1bc,4,undefined4:1,0,1,1,ActorAttachToActor,*(undefined4 *)(param_1 + 0x1bc) = 0x3f800000;
+0x1c0,4,undefined4:1 float:1,1,1,2,ActorSetBindScale ActorMatrixUpdate,*(undefined4 *)(param_2 + 0x1c0) = param_1;
+0x1c4,2/4,undefined4:3 ushort:1,0,4,3,ActorSetAttachedTo ActorCreate ActorAttachToActor,puVar9[0xe2] = 0xffff;
+0x1c6,2,ushort:1,0,1,1,ActorCreate,puVar9[0xe3] = 0xffff;
+0x1c8,4,int:21 undefined4:5,25,1,12,ChrAllocModelWork ActorCullAndMatrices ActorDelete ActorSetModelData ActorHeapCompactStep ChrAllocVertexBuffers,piVar13 = (int *)(*(int *)(iVar14 + 0x1c8) + iVar15 * 0x30);
+0x1cc,4,int:44,43,1,16,ActorCullAndMatrices ActorSkinAndDraw ChrAllocModelWork ActorMotionKeyEval ChrAllocVertexBuffers ActorMatrixUpdate,if (*(short *)(*(int *)(iVar14 + 0x1cc) + 6) != 0) {
+0x1d0,4,int:34,33,1,26,ActorDrawSetup ActorMatrixUpdate ActorMotionKeyEval ActorTextureAlloc ActorCreate ActorDelete,*(int *)(puVar9 + 0xe8) = (int)lVar2;
+0x1e4,4,undefined4:1,0,1,1,ChrAllocModelWork,*(undefined4 *)(iVar24 + 0x1e4) = 0xffffffff;
+0x320,4,int:31 undefined4:6,36,1,15,ActorMotionKeyEval ChrAllocModelWork ActorSkinAndDraw ActorMotionTick ActorDelete ActorCullAndMatrices,*(undefined4 *)(iVar24 + 800) = uVar13;
+0x324,4,undefined4:5 int:2,6,1,3,ChrAllocModelWork ActorSkinAndDraw ActorDelete,*(undefined4 *)(iVar24 + 0x324) = uVar13;
+0x328,4,float:1,1,0,1,ActorScaledExtent,*param_2 = *(float *)(param_1 + 0x328) * fVar1 * *(float *)(param_1 + 0xc0);
+0x334,4,float:1,1,0,1,ActorScaledExtent,*param_3 = *(float *)(param_1 + 0x334) * fVar1 * *(float *)(param_1 + 0xc4);
+0x340,4,float:1,1,0,1,ActorScaledExtent,*param_4 = *(float *)(param_1 + 0x340) * fVar1 * *(float *)(param_1 + 200);
+0x34c,4,float:5 undefined4:1,6,0,4,ActorsDraw ActorRoundShadowDraw ActorDrawSetup ActorIsStill,"FUN_0010af90(uVar2,*(undefined4 *)(param_1 + 0x1a6),uVar3,param_1 + 0x90,param_3);"
+0x358,4,float:2,2,0,1,ActorScaledExtent,fVar1 = *(float *)(param_1 + 0x358);
+0x364,4,float:1,1,0,1,ActorScaledExtent,fVar1 = *(float *)(param_1 + 0x358) * *(float *)(param_1 + 0x364);
+0x370,4,float:1 undefined4:1,1,1,2,ActorDrawSetup ActorSetShadeB,fVar10 = *(float *)(iVar7 + 0x370);
+0x374,4,undefined4:1,0,1,1,ActorSetShadeB,*(undefined4 *)(param_2 + 0x374) = param_1;
+0x378,4,int:1,0,1,1,ActorSetShadeB,*(int *)(param_2 + 0x378) = (int)param_3;
+0x380,4/8,undefined8:1 undefined4:1,1,1,2,ActorLightMatrices ActorLightsGather,uStack_c0 = *(undefined8 *)(param_1 + 0x380);
+0x384,4,undefined4:1,0,1,1,ActorLightsGather,*(undefined4 *)(iVar1 + 900) = 0;
+0x388,4/8,undefined8:1 undefined4:1,1,1,2,ActorLightMatrices ActorLightsGather,uStack_b8 = *(undefined8 *)(param_1 + 0x388);
+0x38c,4,undefined4:1,0,1,1,ActorLightsGather,*(undefined4 *)(iVar1 + 0x38c) = 0x3f800000;
+0x390,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_b0 = *(undefined8 *)(param_1 + 0x390);
+0x398,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_a8 = *(undefined8 *)(param_1 + 0x398);
+0x3a0,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_a0 = *(undefined8 *)(param_1 + 0x3a0);
+0x3a8,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_98 = *(undefined8 *)(param_1 + 0x3a8);
+0x3b0,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_90 = *(undefined8 *)(param_1 + 0x3b0);
+0x3b8,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_88 = *(undefined8 *)(param_1 + 0x3b8);
+0x3c0,4/8,undefined8:1 undefined4:1,1,1,2,ActorLightMatrices ActorLightsGather,uStack_c0 = *(undefined8 *)(param_1 + 0x3c0);
+0x3c4,4,undefined4:1,0,1,1,ActorLightsGather,*(undefined4 *)(iVar1 + 0x3c4) = 0;
+0x3c8,4/8,undefined8:1 undefined4:1,1,1,2,ActorLightMatrices ActorLightsGather,uStack_b8 = *(undefined8 *)(param_1 + 0x3c8);
+0x3cc,4,undefined4:1,0,1,1,ActorLightsGather,*(undefined4 *)(iVar1 + 0x3cc) = 0x3f800000;
+0x3d0,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_b0 = *(undefined8 *)(param_1 + 0x3d0);
+0x3d8,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_a8 = *(undefined8 *)(param_1 + 0x3d8);
+0x3e0,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_a0 = *(undefined8 *)(param_1 + 0x3e0);
+0x3e8,8,undefined8:1,1,0,1,ActorLightMatrices,uStack_98 = *(undefined8 *)(param_1 + 1000);
+0x404,4,undefined4:1,0,1,1,ActorSet404,*(undefined4 *)(param_1 + 0x404) = param_2;
+0x410,1,char:1,0,1,1,ActorNeckSet,*(char *)(param_1 + 0x410) = (char)param_2;
+0x411,1,undefined1:5 char:2,4,3,5,ActorNeckSet ActorNeckFaceActor ActorNeckFacePoint ActorNeckOff ActorNeckUpdate,uVar1 = *(undefined1 *)(param_1 + 0x411);
+0x412,1,char:1 undefined1:1,1,1,1,ActorNeckSet,if (*(char *)(param_1 + 0x412) == *(char *)(param_1 + 0x411)) goto LAB_0010a1c4;
+0x418,4,undefined4:2 float:1,1,2,2,ActorNeckSet ActorNeckUpdate,*(undefined4 *)(param_1 + 0x418) = 0;
+0x41c,4,float:5 undefined4:3,5,3,1,ActorNeckUpdate,fVar10 = *(float *)(iVar8 + 0x41c) +
+0x420,4,float:3 undefined4:2,3,2,2,ActorNeckUpdate ActorNeckInit,*(undefined4 *)(iVar3 + 0x420) = DAT_00560624;
+0x424,4,float:2,1,1,2,ActorSetNeckSpeed ActorNeckUpdate,*(float *)(param_2 + 0x424) = param_1;
+0x428,4,float:1,1,0,1,ActorNeckUpdate,"if ((fVar12 <= fVar10 + -90.0) || (fVar15 = *(float *)(iVar8 + 0x428) + fVar10, fVar15 <= fVar12))"
+0x42c,4,float:1,1,0,1,ActorNeckUpdate,fVar11 = *(float *)(iVar8 + 0x42c);
+0x4c0,4,float:3 undefined4:2,3,2,2,ActorNeckUpdate ActorNeckSet,*(undefined4 *)(param_1 + 0x4c0) = 0x3f800000;
+0x4d0,4/8,undefined4:4 undefined8:2,4,2,3,ActorNeckUpdate ActorNeckFaceActor ActorNeckFacePoint,*(undefined4 *)((int)param_1 + 0x4d0) = param_2;
+0x4d4,4,undefined4:1,1,0,1,ActorNeckUpdate,"FUN_002da270(*(undefined4 *)(iVar8 + 0x4d4),auStack_100,auStack_100);"
+0x4d8,8,undefined8:2,1,1,2,ActorNeckFacePoint ActorNeckUpdate,*(undefined8 *)(iVar1 + 0x4d8) = param_2[1];
+0x4e0,1,undefined1:2 char:1,2,1,3,ActorSetMouthMovement ActorMouthValue ActorBlinkAndMouth,*(undefined1 *)(param_1 + 0x4e0) = param_2;
+0x4e4,4,undefined4:1,0,1,1,ActorMouthInit,*(undefined4 *)(param_1 + 0x4e4) = DAT_005605e0;
+0x4e8,2,short:8 ushort:2 undefined2:1,8,3,1,ActorBlinkAndMouth,sVar7 = *(short *)(iVar11 + 0x4e8);
+0x4ea,2,short:6 undefined2:4 ushort:1,4,7,1,ActorBlinkAndMouth,if (sVar7 == *(short *)(iVar11 + 0x4ea)) {
+0x4ed,1,char:4 byte:1,3,2,1,ActorBlinkAndMouth,cVar10 = *(char *)(iVar11 + 0x4ed);
+0x4ef,1,byte:2 char:1,2,1,1,ActorBlinkAndMouth,*(char *)(iVar11 + 0x4ef) = (char)((iVar6 >> 5 & 0xffU) % 0x14) + '\x01';
+0x4f0,4,float:3 undefined4:3,4,2,4,ActorSetThickness ActorsMotionTick ActorRoundShadowDraw ActorsNavAndCollide,fVar10 = *(float *)(iVar6 + 0x4f0);
+0x4f4,4,undefined4:2 float:1,3,0,2,ActorDebugDraw ActorsNavAndCollide,"FUN_0011e788(*(undefined4 *)(param_1 + 0x4f4),param_1 + 0x6b0);"
+0x4f8,4,float:1 undefined4:1,0,2,1,ActorSetRadius4f8,*(float *)(param_2 + 0x4f8) = param_1;
+0x4fc,4,undefined4:2 float:1,1,2,2,ActorSetHeight4fc ActorHeight,return *(undefined4 *)(param_1 + 0x4fc);
+0x500,4,float:2 undefined4:1,1,2,2,ActorSetHeight500 ActorPointsUpdate,*(float *)(iVar7 + 0x6c4) = *(float *)(iVar7 + 0x6c4) - *(float *)(iVar7 + 0x500);
+0x508,4,float:3,2,1,1,ActorsMotionTick,fVar12 = *(float *)(iVar6 + 0x508) + (fVar10 - *(float *)(iVar6 + 0x508)) / 30.0;
+0x50c,4,undefined4:2,1,1,1,ActorSetWeight,uVar1 = *(undefined4 *)(param_2 + 0x50c);
+0x510,4,float:8 undefined4:7,7,8,2,ActorsMotionTick ActorMotionTimeStep,uVar2 = FUN_002ea0e0(*(undefined4 *)(iVar4 + 0x510));
+0x51c,4,float:1,0,1,1,ActorPointsUpdate,*(float *)(iVar7 + 0x51c) = fVar12;
+0x520,4,float:3,2,1,2,ActorsMotionTick ActorPointsUpdate,*(float *)(iVar7 + 0x520) = fVar11;
+0x524,4,float:1,0,1,1,ActorScreenBounds,*(float *)(iStack_b0 + 0x524) = (float)iVar2;
+0x528,4,float:2 undefined4:1,2,1,2,ActorsNavAndCollide ActorSet528,*(undefined4 *)(param_2 + 0x528) = param_1;
+0x52c,4,float:1,0,1,1,ActorsNavAndCollide,*(float *)(iVar10 + 0x52c) = fVar12;
+0x690,8,undefined8:1,0,1,1,ActorPointsUpdate,*(undefined8 *)(iVar7 + 0x690) = *(undefined8 *)(iVar7 + 0x6a0);
+0x698,8,undefined8:1,0,1,1,ActorPointsUpdate,*(undefined8 *)(iVar7 + 0x698) = *(undefined8 *)(iVar7 + 0x6a8);
+0x6a0,4/8,undefined8:3 ulong:1 undefined4:1,4,1,4,ActorPointsUpdate ActorRoundShadowDraw ActorScreenTest ActorDebugDraw,*(undefined8 *)(iVar7 + 0x690) = *(undefined8 *)(iVar7 + 0x6a0);
+0x6a4,4,float:2,2,0,1,ActorPointsUpdate,fVar12 = *(float *)(iVar7 + 0x6b4) - *(float *)(iVar7 + 0x6a4);
+0x6a8,4/8,undefined8:4 undefined4:1,4,1,4,ActorPointsUpdate ActorRoundShadowDraw ActorScreenTest ActorDebugDraw,*(undefined8 *)(iVar7 + 0x698) = *(undefined8 *)(iVar7 + 0x6a8);
+0x6b0,8,ulong:1,0,1,1,ActorPointsUpdate,"*(ulong *)(iVar7 + 0x6b0) = CONCAT44(fStack_fc,fVar13);"
+0x6b4,4,float:2,2,0,2,ActorPointsUpdate ActorsNavAndCollide,fVar12 = *(float *)(iVar7 + 0x6b4) - *(float *)(iVar7 + 0x6a4);
+0x6b8,8,ulong:1,0,1,1,ActorPointsUpdate,"*(ulong *)(iVar7 + 0x6b8) = CONCAT44(uStack_f4,fVar11);"
+0x6c0,8,ulong:1 undefined8:1,1,1,2,ActorPointsUpdate ev_BonePosCommon,"*(ulong *)(iVar7 + 0x6c0) = CONCAT44(fStack_10c,fStack_110);"
+0x6c4,4,float:2,1,1,1,ActorPointsUpdate,*(float *)(iVar7 + 0x6c4) = *(float *)(iVar7 + 0x6c4) - *(float *)(iVar7 + 0x500);
+0x6c8,8,ulong:1 undefined8:1,1,1,2,ActorPointsUpdate ev_BonePosCommon,"*(ulong *)(iVar7 + 0x6c8) = CONCAT44(uStack_104,fStack_108);"
+0x6d0,4/8,ulong:1 float:1,1,1,2,ActorPointsUpdate ActorLightsGather,"*(ulong *)(iVar7 + 0x6d0) = CONCAT44(fStack_10c - fVar12,fVar13);"
+0x6d4,4,float:1,1,0,1,ActorLightsGather,fVar8 = *(float *)(param_1 + 0x6d4) - pfVar6[1];
+0x6d8,4/8,undefined8:1 float:1,1,1,2,ActorPointsUpdate ActorLightsGather,*(undefined8 *)(iVar7 + 0x6d8) = uVar2;
+0x6e0,4,uint:1 undefined4:1,0,2,2,ActorScreenBounds ActorScreenTest,*(uint *)(iStack_b0 + 0x6e0) = uVar11;
+0x6e4,4,int:2,2,0,1,ActorDrawSetup,if (*(int *)(iVar7 + 0x6e4) != 0) {
+0x6e8,4,int:2 undefined4:1,2,1,3,ActorDelete ActorTexturesSetup ActorTextureAlloc,"FUN_0011d590(*(undefined4 *)(iVar4 + 0x6e8),6);"
+0x6ec,4,int:3,2,1,3,ActorTexUpload ActorTexBind ActorTexturesSetup,DAT_00300728 = *(int *)(param_1 + 0x6ec);
+0x6f0,4,int:4 undefined4:1,4,1,5,ActorTexPagesScan ActorTexUpload ActorTexSetClutBase ActorTexturesSetup ActorTexListApply,((ulong)*(ushort *)((uint)*puVar3 * 0x70 + *(int *)(param_1 + 0x6f0) + 0x6a) & 0x3fff) <<
+0x6f4,2,short:11 undefined2:2 ushort:1,13,1,7,ActorTexListRelocate ActorTexUpload ActorClutSetup ActorTexSetClutBase ActorTexturesSetup ActorTexListApply,sVar5 = *(short *)(param_1 + 0x6f4);
+0x6f6,2,short:1,0,1,1,ActorTexturesSetup,*(short *)(iVar9 + 0x6f6) = sVar10;
+0x6f8,4,int:5 undefined4:2,6,1,7,ActorTexPagesScan ActorTexUpload ActorTexBind ActorTexRec60 ActorTexSetImageBase ActorTexLoadImage,uVar1 = (ulong)*(ushort *)((uint)puVar3[1] * 0x70 + *(int *)(param_1 + 0x6f8) + 0x6a) & 0x3fff
+0x6fc,2,short:8 undefined2:3,10,1,6,ActorTexBind ActorTexUpload ActorTexRec60 ActorTexSetImageBase ActorTexLoadImage ActorTexturesSetup,sVar5 = *(short *)(param_1 + 0x6fc);
+0x6fe,2,short:1,0,1,1,ActorTexturesSetup,*(short *)(iVar9 + 0x6fe) = sVar11;
+0x700,4,int:2 uint:1,2,1,2,ActorTexPagesScan ActorTexturesSetup,"if ((puVar3 != (ushort *)0x0) && (iVar4 = 0, 0 < *(int *)(param_1 + 0x700))) {"
+0x708,4,int:13 undefined4:1,13,1,12,ActorHeapCompactStep ActorBlinkAndMouth ActorDelete ActorMotionEventsRun ChrDataOnLoaded ActorsUpdate,if (*(int *)(iVar4 + 0x708) == 0) {
+0x70c,4,undefined4:13 int:1,13,1,12,ActorHeapCompactStep ActorBlinkAndMouth ActorDelete ActorMotionEventsRun ChrDataOnLoaded TexAnimFind,FUN_00160380(*(undefined4 *)(iVar4 + 0x70c));
+0x710,4,int:11 undefined4:4,13,2,7,ActorHeapCompactStep ActorTexListFree ActorClutSetup ActorTexList8 ActorTexList0 ActorTexList4,iVar4 = *(int *)(iVar6 + 0x710);
+0x714,1,char:2 undefined1:1,2,1,3,ActorHeapCompactStep ActorTexturesSetup ActorTexListApply,"FUN_00117898(iVar6,*(undefined1 *)(iVar6 + 0x714));"
+0x718,4,int:6,5,1,3,ActorSeqStep ActorSequenceFrame ChrRelocateMotionPtrs,(*(int *)(*(int *)(iVar11 + 0x718) + 0xc) +
+0x71c,4,int:5,3,2,4,ChrRelocateMotionPtrs ActorSeqStep ActorSequenceFrame ActorSetMotion,iVar9 = *(int *)(*(int *)(iVar11 + 0x71c) + 0x10) + iVar4 * 0x10;
+0x720,4,int:4 undefined4:2,3,3,4,ChrRelocateMotionPtrs ActorSeqClear ActorSetMotion ActorMotionTick,*(undefined4 *)(param_1 + 0x720) = 0;
+0x724,4,undefined4:2 int:1,2,1,2,ActorMotionStart ActorMotionFrameAdvance,*(undefined4 *)(param_1 + 0x74c) = *(undefined4 *)(param_1 + 0x724);
+0x728,4,int:2 uint:1,2,1,3,ActorMotionFrameAdvance ActorMotionKeysSeek ActorMotionStart,uVar2 = *(uint *)(param_1 + 0x728);
+0x72c,4,int:4,3,1,3,ActorMotionFrameAdvance ActorMotionKeysSeek ActorMotionStart,iVar3 = *(int *)(param_1 + 0x72c);
+0x730,2,short:5 undefined2:2,4,3,3,ActorMotionFrameAdvance ActorMotionStart ActorMotionKeysSeek,if (((int)(uVar2 + 1) >> 8 < iVar4 + sVar1 + 0x1ff >> 8) && (*(short *)(param_1 + 0x730) == 1)) {
+0x732,2,undefined2:3 ushort:1 short:1,2,3,3,ActorMotionStart ActorSetMotion ActorSetMotionLoop,puVar11[0x399] = 0xffff;
+0x734,2,undefined2:4 ushort:3 short:2,2,7,6,ActorSetMotion ActorMotionFrameAdvance ActorSeqStep ActorSeqRun ActorMotionReset ActorMotionStart,if (*(short *)(iVar11 + 0x734) == 0) {
+0x736,2,short:4 ushort:1,2,3,2,ActorSeqStep ActorSetMotion,iVar4 = (int)*(short *)(iVar11 + 0x736);
+0x738,4,uint:4 undefined4:2 int:1,5,2,4,ActorSetMotion ActorSeqClear ActorMotionState ActorSkinAndDraw,*(undefined4 *)(param_1 + 0x738) = 0;
+0x73c,2/4,int:1 ushort:1 undefined4:1,1,2,2,ActorSetMotion ActorMotionReset,if (*(int *)(puVar11 + 0x39e) == 0) {
+0x73e,2,ushort:1,0,1,1,ActorSetMotion,puVar11[0x39f] = 0;
+0x740,1,undefined1:1,0,1,1,ActorSeqRun,*(undefined1 *)(iVar2 + 0x740) = 1;
+0x742,1,undefined1:12 char:8,8,12,10,ActorMotionTimeStep ActorSetMotion ActorBaseMotion ActorSeqRun ActorMotionReset ev_WaitActorAnim_poll,*(undefined1 *)(iVar2 + 0x742) = 0;
+0x743,1,undefined1:2 char:1,1,2,3,ActorSetMotionBranch ActorSeqStep ActorSetMotion,*(undefined1 *)(param_1 + 0x743) = param_2;
+0x744,1,undefined1:1 char:1,1,1,2,ActorSetMotion ChrRelocateMotionPtrs,*(undefined1 *)(puVar11 + 0x3a2) = 0;
+0x746,2,short:3 ushort:2,2,3,3,ActorSetMotion ActorMotionStart ActorSetMotionBlend,puVar11[0x3a3] = 4;
+0x748,2,ushort:4 undefined2:2 short:1,2,5,2,ActorSetMotion ActorSetNextMotionBlend,puVar11[0x3a4] = 1;
+0x74a,1,undefined1:2,0,2,2,ActorSeqStep ActorSetMotion,*(undefined1 *)(iVar11 + 0x74a) = 0;
+0x74c,4,int:11 undefined4:5 uint:4,10,10,5,ActorMotionTick ActorMotionFrameAdvance ActorMotionFrame ActorMotionKeysSeek ActorMotionStart,return *(undefined4 *)(param_1 + 0x74c);
+0x750,4,int:1 uint:1,1,1,2,ActorMotionEventsRun ActorMotionKeysSeek,iVar3 = *(int *)(iVar6 + 0x750);
+0x754,4,undefined4:5 int:2,6,1,4,ChrAllocModelWork ActorDelete ActorMotionBlendSetup ActorMotionKeysApply,*(undefined4 *)(iVar24 + 0x754) = uVar13;
+0x758,4,int:3,2,1,1,ActorMotionRelocate,if (*(int *)(param_1 + 0x758) != 0) {
+0x75c,2,ushort:2 undefined2:1,2,1,2,ActorMotionTick ActorSetMotionSpeed,*(undefined2 *)(param_1 + 0x75c) = param_2;
+0x75e,2,ushort:5 short:1 undefined2:1,3,4,2,ActorMotionTick ActorMotionStart,*(short *)(param_1 + 0x75e) = *(short *)(param_1 + 0x746);
+0x760,2,ushort:4 undefined2:2,4,2,3,ActorMotionTick ActorMotionFrameAdvance ActorMotionStart,*(undefined2 *)(param_1 + 0x760) = 0;
+0x762,2,short:2 ushort:1,2,1,2,ActorMotionFrameAdvance ActorMotionTick,sVar1 = *(short *)(param_1 + 0x762);
+0x764,2/4,int:9 ushort:1,8,2,4,ActorSetMotion ChrDataOnLoaded ActorMotionKeysApply ActorMotionKeyEval,puVar11[0x3b2] = 0;
+0x766,2,ushort:1,0,1,1,ActorSetMotion,puVar11[0x3b3] = 0;
+0x768,4,uint:2,2,0,1,ActorBaseMotion,if ((*(uint *)(iVar5 + 0x768) & 0xffff) < 0x1000) {
+0x76c,4,uint:1,1,0,1,ActorBaseMotion,uVar1 = *(uint *)(iVar5 + 0x76c);
+0x770,4,uint:1,1,0,1,ActorBaseMotion,uVar1 = *(uint *)(iVar5 + 0x770);
+0x7a8,4,uint:1,1,0,1,ActorMotionTimeStep,uVar1 = *(uint *)(iVar4 + 0x7a8);
+0x7b0,4,uint:1,1,0,1,ActorMotionTimeStep,uVar1 = *(uint *)(iVar4 + 0x7b0);
+0x7b4,4,uint:1,1,0,1,ActorMotionTimeStep,uVar1 = *(uint *)(iVar4 + 0x7b4);
+0x7e8,4,int:4 undefined4:1,3,2,2,ActorMotionKeysSeek ActorMotionChannelsLatch,*(undefined4 *)(iVar4 + 0x7e8) = 1;
+0x7ec,4,int:2 undefined4:1,2,1,2,ActorMotionTick ActorMotionStart,*(undefined4 *)(param_1 + 0x7ec) = 0x1e00;
+0x7f0,2,ushort:2,0,2,2,ActorCreate ActorSetMotion,puVar9[0x3f8] = 0xffff;
+0x7f2,2,ushort:2,0,2,2,ActorCreate ActorSetMotion,puVar9[0x3f9] = 0xffff;
+0x7f4,4,int:5 undefined4:1,3,3,5,ChrRelocateMotionPtrs MgrpFree ActorSeqClear ActorSetMotion ChrCacheRelocate,if ((cVar2 != '\0') && (*(int *)(iVar4 + 0x7f4) == iVar3)) {
+0x7f8,1,char:1,1,0,1,ActorMotionKeyEval,cVar1 = *(char *)(param_1 + 0x7f8);
+0x7f9,1,undefined1:2,0,2,1,ActorSetMotion,*(undefined1 *)((int)puVar11 + 0x7f9) = 1;
+0x7fa,1,undefined1:1,0,1,1,ActorSetMotion,*(undefined1 *)(puVar11 + 0x3fd) = 0;
+0x7fc,2,short:6,6,0,1,ActorMotionEventsRun,sVar5 = *(short *)(iVar6 + 0x7fc);
+0x7fe,2,short:2,1,1,1,ActorMotionEventsRun,sVar2 = *(short *)(iVar6 + 0x7fe);
+0x800,4,int:3,2,1,1,ChrRelocateMotionPtrs,iVar1 = *(int *)(param_1 + 0x800);
+0x808,4,undefined4:1,1,0,1,ActorMotionEventsRun,"(*(undefined4 *)(iVar6 + 0x808),*(undefined2 *)(pcVar7 + 6));"
+0x810,4,undefined4:1,1,0,1,ActorSkinAndDraw,"FUN_001201b0(*(undefined4 *)(param_1 + 0x408),*(undefined4 *)(param_1 + 0x40a),auStack_210);"
+0x814,4,undefined4:1,1,0,1,ActorSkinAndDraw,"FUN_001201b0(*(undefined4 *)(param_1 + 0x408),*(undefined4 *)(param_1 + 0x40a),auStack_210);"
+0x818,4,float:1,1,0,1,ActorSkinAndDraw,fVar28 = *(float *)(param_1 + 0x40c);
+0x81c,2,short:3 undefined2:1,2,2,2,ActorSkinAndDraw ActorInitByKind,param_1[0x40e] = 1;
+0x81e,2,undefined2:5 short:3,3,5,2,ActorInitByKind ActorSkinAndDraw,param_1[0x40f] = 10;
+0x820,4,undefined4:1 int:1 float:1,1,2,2,ActorCreate ActorSkinAndDraw,*(undefined4 *)(puVar9 + 0x410) = DAT_002fd64c;
+0x824,4,undefined4:1 int:1 float:1,1,2,2,ActorCreate ActorSkinAndDraw,*(undefined4 *)(puVar9 + 0x412) = DAT_002fd650;
+0x828,4/8,ulong:23 float:4 undefined4:2,18,11,6,ActorSkinAndDraw ActorSetMotion ActorMotionClearPending ActorSetMotionBlend ActorInitByKind ActorSetClothGravity,uVar5 = *(ulong *)(puVar11 + 0x414);
+0x82c,4,uint:1,1,0,1,ActorSkinAndDraw,if ((*(uint *)(param_1 + 0x416) & 1) == 0) {
+0x82e,2,short:9 undefined2:6,9,6,5,ActorNavUpdate ActorSetPos ActorGet82e GuideDataSet NavWalk,*(undefined2 *)(param_4 + 0x82e) = 0xffff;
+0x830,4/8,ulong:18 uint:4 undefined4:4,23,4,8,ActorMotionEvent ActorNavUpdate ActorFloorSoundKind ActorSoundBits ActorFloorColorR ActorFloorColorG,*(ulong *)(iVar5 + 0x830) =

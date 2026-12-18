@@ -1,0 +1,354 @@
+#version 450
+// Fire (fire.hpp) drawn into a frame: each flame a turbulent volume marched through in the
+// game's view space (hidden behind the scene by its depth), a soft glow, embers rising from
+// it, heat shimmer above it and its flickering light on what is around it. Never over
+// menus/HUD.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uInput;   // the frame (output resolution)
+layout(set = 0, binding = 1) uniform sampler2D uDepth;   // native: camera.z / GS Z
+layout(set = 0, binding = 2) uniform sampler2D uFlat;    // native: 2D pixels
+
+struct Flame
+{
+	vec4 base;  // middle of the foot (view space), radius
+	vec4 up;    // world up in view space, height
+	vec4 side;  // world x in view space, seed
+	vec4 look;  // strength
+	vec4 box;   // window pixels reached: x0, y0, x1, y1
+};
+layout(std140, set = 0, binding = 3) uniform Flames
+{
+	uvec4 count;
+	vec4 cam;   // fx, fy, cx - OFX, cy - OFY: window x = cam.z + cam.x * vx / vz
+	vec4 cam2;  // view depth = cam2.x / GS Z; time (s)
+	Flame f[16];
+} fires;
+
+layout(rgba8, set = 0, binding = 7) writeonly uniform image2D uOutput;
+
+float hash13(vec3 p)
+{
+	p = fract(p * 0.1031);
+	p += dot(p, p.zyx + 31.32);
+	return fract((p.x + p.y) * p.z);
+}
+
+float hash11(float x)
+{
+	return fract(sin(x * 127.1) * 43758.5453);
+}
+
+float vnoise(vec3 p)
+{
+	vec3 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash13(i), hash13(i + vec3(1, 0, 0)), f.x),
+	               mix(hash13(i + vec3(0, 1, 0)), hash13(i + vec3(1, 1, 0)), f.x), f.y),
+	           mix(mix(hash13(i + vec3(0, 0, 1)), hash13(i + vec3(1, 0, 1)), f.x),
+	               mix(hash13(i + vec3(0, 1, 1)), hash13(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+float fbm(vec3 p)
+{
+	float s = 0.0, a = 0.5;
+	for (int o = 0; o < 3; o++)
+	{
+		s += a * vnoise(p);
+		p = p * 2.07 + vec3(1.7, 9.2, 3.1);
+		a *= 0.5;
+	}
+	return s / 0.875;
+}
+
+// Density of a flame at p (units of its radius: x across the view, y up from the foot, z along
+// the view; hn = height / radius) and how hot it is there (0..1). The turbulence is a pattern
+// facing the camera (constant along the view, so marching through it keeps it sharp); the
+// outline it pushes in and out is round, so the flame has body from any side.
+float flame_density(vec3 p, float hn, float t, float seed, out float heat)
+{
+	heat = 0.0;
+	float h = p.y / hn;
+	if (h < -0.05 || h > 1.5)
+		return 0.0;
+	// The column leans and sways with a slow draught, more towards the tip.
+	float sway = (vnoise(vec3(t * 0.9, seed, h * 1.2)) - 0.5) * 0.9 * h * h;
+	float x = p.x - sway;
+	// Tongues: turbulence stretched upwards and rising, bent by a slower warp.
+	vec3 np = vec3(x * 2.1, p.y * 0.95 - t * 4.2, seed * 7.0);
+	float warp = vnoise(vec3(x * 0.9, p.y * 0.5 - t * 1.6, seed * 3.0 + 11.0)) - 0.5;
+	float n = fbm(np + vec3(warp * 1.6, warp * 0.8, 0.0));
+	n = smoothstep(0.2, 0.8, n);
+	// Outline: narrower at the very foot (it comes out of the bowl), widest just above, gone at
+	// the tip; the higher, the more the turbulence decides, so tongues lick up and break off.
+	float profile = mix(0.65, 1.0, smoothstep(0.0, 0.15, h)) * (1.0 - smoothstep(0.0, 1.0, h));
+	// (Shallower along the view than across it: where a wall cuts through the flame, less of it
+	// is behind the wall, so the cut shows less.)
+	float edge = profile * mix(1.0, 0.25 + 1.6 * n, smoothstep(0.0, 0.6, h) * 0.8 + 0.2) - length(vec2(x, p.z * 1.8));
+	float d = smoothstep(0.0, 0.12, edge) * smoothstep(-0.05, 0.06, h);
+	// Brighter streaks and darker gaps inside it.
+	float streak = vnoise(vec3(x * 4.5, p.y * 2.2 - t * 6.5, seed * 5.0 + 3.0));
+	heat = clamp(edge * 1.8 + 0.2, 0.0, 1.0) * (1.15 - 0.65 * h) * (0.6 + 0.7 * streak);
+	return d;
+}
+
+// Linear HDR colour of burning gas by heat: deep red edges, an orange body, a yellow core.
+vec3 fire_color(float heat)
+{
+	vec3 c = mix(vec3(0.35, 0.015, 0.0), vec3(1.0, 0.1, 0.004), smoothstep(0.0, 0.4, heat));
+	c = mix(c, vec3(1.0, 0.24, 0.02), smoothstep(0.35, 0.75, heat));
+	c = mix(c, vec3(1.0, 0.5, 0.12), smoothstep(0.75, 1.0, heat));
+	return c * (0.9 + 2.2 * heat);
+}
+
+// The ray from the camera (view space, z = 1 per unit of view depth) through a capped
+// cylinder at foot b along u: view depths in and out.
+bool cylinder(vec3 rd, vec3 b, vec3 u, float r, float h, out float t0, out float t1)
+{
+	t0 = 0.0;
+	t1 = 0.0;
+	vec3 oc = -b;
+	float du = dot(rd, u), ou = dot(oc, u);
+	vec3 dp = rd - u * du, op = oc - u * ou;
+	float a = dot(dp, dp), bb = dot(dp, op), c = dot(op, op) - r * r;
+	float disc = bb * bb - a * c;
+	if (a < 1e-10 || disc <= 0.0)
+		return false;
+	float s = sqrt(disc);
+	t0 = (-bb - s) / a;
+	t1 = (-bb + s) / a;
+	if (abs(du) > 1e-6)
+	{
+		float ta = -ou / du, tb = (h - ou) / du;
+		t0 = max(t0, min(ta, tb));
+		t1 = min(t1, max(ta, tb));
+	}
+	else if (ou < 0.0 || ou > h)
+		return false;
+	t0 = max(t0, 1.0);
+	return t1 > t0;
+}
+
+// The scene at native pixel <q> in view space.
+vec3 view_at(ivec2 q)
+{
+	float vz = fires.cam2.x / max(params.camera.z / max(texelFetch(uDepth, q, 0).x, 1e-6), 1.0);
+	vec2 w = vec2(q) + 0.5 + vec2(params.vram2.yz);
+	return vec3((w.x - fires.cam.z) / fires.cam.x, (w.y - fires.cam.w) / fires.cam.y, 1.0) * vz;
+}
+
+// 1 if the point <P> of a flame (view space) is in sight: the scene where it shows is not more
+// than <R> nearer; 0 if it is hidden or behind the camera. Off the screen nothing is known: 1.
+float flame_seen(vec3 P, float R)
+{
+	if (P.z < 1.0)
+		return 0.0;
+	vec2 w = vec2(fires.cam.z + fires.cam.x * P.x / P.z, fires.cam.w + fires.cam.y * P.y / P.z);
+	ivec2 q = ivec2(floor(w - vec2(params.vram2.yz)));
+	if (any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, ivec2(params.native.xy))))
+		return 1.0;
+	float vz = fires.cam2.x / max(params.camera.z / max(texelFetch(uDepth, q, 0).x, 1e-6), 1.0);
+	return vz > P.z - R ? 1.0 : 0.0;
+}
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = imageSize(uOutput);
+	if (any(greaterThanEqual(p, size)))
+		return;
+	vec3 color = texelFetch(uInput, p, 0).rgb;
+	vec2 native = output_to_native(vec2(p) + 0.5);
+	ivec2 np = ivec2(floor(native));
+	bool inside = all(greaterThanEqual(np, ivec2(0))) && all(lessThan(np, ivec2(params.native.xy)));
+	if (!inside || texelFetch(uFlat, np, 0).x > 0.5)
+	{
+		imageStore(uOutput, p, vec4(color, 1.0));
+		return;
+	}
+	vec2 win = native + vec2(params.vram2.yz);
+	uint n = min(fires.count.x, 16u);
+	bool near_any = false;
+	for (uint i = 0u; i < n; i++)
+	{
+		vec4 b = fires.f[i].box;
+		near_any = near_any || (win.x >= b.x && win.y >= b.y && win.x <= b.z && win.y <= b.w);
+	}
+	if (!near_any)
+	{
+		imageStore(uOutput, p, vec4(color, 1.0));
+		return;
+	}
+
+	float t = fires.cam2.y;
+	// The scene here: view depth and position (ray with z = 1 per unit of view depth).
+	float scene_gz = params.camera.z / max(texelFetch(uDepth, np, 0).x, 1e-6);
+	float scene_vz = fires.cam2.x / max(scene_gz, 1.0);
+	// The four native depths around this pixel with bilinear weights: what hides the flame is
+	// filtered (each tested on its own, then blended) so its edges are smooth at any output
+	// size rather than native-pixel steps.
+	vec4 near_vz, near_w;
+	{
+		vec2 q = native - 0.5;
+		ivec2 q0 = ivec2(floor(q));
+		vec2 f = q - vec2(q0);
+		near_w = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y);
+		ivec2 hi = ivec2(params.native.xy) - 1;
+		ivec2 c0 = clamp(q0, ivec2(0), hi), c1 = clamp(q0 + 1, ivec2(0), hi);
+		vec4 d = vec4(texelFetch(uDepth, c0, 0).x, texelFetch(uDepth, ivec2(c1.x, c0.y), 0).x,
+		              texelFetch(uDepth, ivec2(c0.x, c1.y), 0).x, texelFetch(uDepth, c1, 0).x);
+		near_vz = fires.cam2.x / max(params.camera.z / max(d, vec4(1e-6)), vec4(1.0));
+	}
+	float far_vz = max(max(near_vz.x, near_vz.y), max(near_vz.z, near_vz.w));
+	vec3 rd = vec3((win.x - fires.cam.z) / fires.cam.x, (win.y - fires.cam.w) / fires.cam.y, 1.0);
+	vec3 scene_p = rd * scene_vz;
+	// The scene's surface here faces (view space, towards the camera): from the native depths
+	// beside it, on each axis the side nearer in depth (not across an edge).
+	vec3 scene_n;
+	{
+		ivec2 hi = ivec2(params.native.xy) - 1;
+		vec3 c = view_at(np), l = view_at(clamp(np - ivec2(1, 0), ivec2(0), hi)),
+		     r = view_at(clamp(np + ivec2(1, 0), ivec2(0), hi)), t = view_at(clamp(np - ivec2(0, 1), ivec2(0), hi)),
+		     d = view_at(clamp(np + ivec2(0, 1), ivec2(0), hi));
+		vec3 dx = abs(r.z - c.z) < abs(c.z - l.z) ? r - c : c - l;
+		vec3 dy = abs(d.z - c.z) < abs(c.z - t.z) ? d - c : c - t;
+		scene_n = cross(dx, dy);
+		scene_n = dot(scene_n, scene_n) > 1e-12 ? normalize(scene_n) : -normalize(c);
+		if (dot(scene_n, c) > 0.0)
+			scene_n = -scene_n;
+	}
+	// Output pixels per native pixel (shimmer offsets are worked out in native pixels).
+	float out_per_native = float(params.circuit.z) * params.camera.w / float(params.native.x);
+	float jitter = fract(52.9829189 * fract(0.06711056 * float(p.x) + 0.00583715 * float(p.y)) + fract(t * 7.31));
+
+	vec3 light = vec3(0.0), emit = vec3(0.0);
+	vec4 sparks = vec4(0.0); // embers: colour (display), coverage
+	vec2 shimmer = vec2(0.0);
+	for (uint i = 0u; i < n; i++)
+	{
+		Flame f = fires.f[i];
+		if (win.x < f.box.x || win.y < f.box.y || win.x > f.box.z || win.y > f.box.w)
+			continue;
+		vec3 b = f.base.xyz, u = f.up.xyz, sd = f.side.xyz;
+		vec3 fw = normalize(cross(u, sd));
+		sd = cross(fw, u);
+		// Across the view and along it, for the flame's turbulence.
+		vec3 across_view = cross(u, normalize(b + u * (f.up.w * 0.5)));
+		across_view = dot(across_view, across_view) > 1e-8 ? normalize(across_view) : sd;
+		vec3 along_view = cross(across_view, u);
+		float R = f.base.w, H = f.up.w, seed = f.side.w;
+		float strength = f.look.x;
+		float flicker = 0.78 + 0.16 * vnoise(vec3(t * 8.0, seed, 0.0)) + 0.1 * vnoise(vec3(t * 21.0, seed, 3.0));
+
+		// Its light on what is around: from a third of the way up, fading with distance, on what
+		// faces it (not the near side of a wall with the flame behind it: that lit up as a patch
+		// of glow through the wall, user 2026-12-07).
+		{
+			vec3 dv = scene_p - (b + u * (H * 0.35));
+			float d2 = dot(dv, dv);
+			float reach = H * 1.5;
+			float fall = reach * reach / (d2 + reach * reach) * (1.0 - smoothstep(reach * 1.6, reach * 2.2, sqrt(d2)));
+			fall *= smoothstep(-0.15, 0.25, dot(scene_n, -dv * inversesqrt(max(d2, 1e-8))));
+			light += vec3(1.0, 0.42, 0.12) * (0.75 * strength * flicker * fall);
+		}
+
+		// Heat shimmer: what lies behind the flame and above it wavers.
+		{
+			vec3 q = rd * b.z - b;
+			float along = dot(q, u) / H, across = length(q - u * dot(q, u)) / R;
+			float w = smoothstep(0.15, 0.6, along) * (1.0 - smoothstep(1.5, 2.6, along)) * exp(-across * across * 0.35);
+			if (w > 0.002 && scene_vz > b.z - R)
+			{
+				vec3 sp = vec3(dot(q, sd) / R * 2.2, along * 4.0 - t * 5.0, seed);
+				vec2 wobble = vec2(vnoise(sp) - 0.5, vnoise(sp + vec3(5.2, 1.3, 7.7)) - 0.5);
+				shimmer += wobble * w * strength * (R * fires.cam.x / b.z) * 0.12;
+			}
+		}
+
+		// The flame.
+		float t0, t1;
+		if (cylinder(rd, b, u, R * 1.9, H * 1.45, t0, t1))
+		{
+			// Hidden where the scene is nearer (the bowl's rim, a pillar in front).
+			t1 = min(t1, far_vz);
+			if (t1 > t0)
+			{
+				const int STEPS = 22;
+				float dt = (t1 - t0) / float(STEPS);
+				// Opacity per unit of length (radius units): the same look at any ray length.
+				float k = length(rd) * dt / R;
+				vec3 acc = vec3(0.0);
+				float trans = 1.0;
+				for (int s = 0; s < STEPS; s++)
+				{
+					vec3 q = rd * (t0 + (float(s) + jitter) * dt) - b;
+					vec3 lp = vec3(dot(q, across_view), dot(q, u), dot(q, along_view)) / R;
+					float heat;
+					// Fading into the scene just before it (soft where it meets a wall or the bowl).
+					float d = flame_density(lp, H / R, t, seed, heat) *
+					          dot(near_w, clamp((near_vz - (t0 + (float(s) + jitter) * dt)) / (0.5 * R), 0.0, 1.0));
+					if (d > 0.002)
+					{
+						float a = d * k;
+						acc += trans * fire_color(heat) * a;
+						trans *= exp(-a * 0.3);
+					}
+				}
+				emit += acc * strength * flicker;
+			}
+		}
+
+		// Glow around it (a soft bloom), dimmer where the scene hides the flame, and as much of it
+		// as the flame is in sight: none for a flame wholly behind a wall (it showed through
+		// walls as an orb, user 2026-12-07), a halo over the rim for one in a bowl.
+		{
+			vec3 gc = b + u * (H * 0.4);
+			vec3 rn = normalize(rd);
+			float dd = length(gc - rn * dot(gc, rn)) / H;
+			float g = exp(-dd * dd * 5.0) * 0.035 + exp(-dd * dd * 22.0) * 0.05;
+			float in_sight = (flame_seen(b + u * (H * 0.15), R) + flame_seen(b + u * (H * 0.45), R) +
+			                  flame_seen(b + u * (H * 0.75), R) + flame_seen(gc + sd * (R * 0.6), R) +
+			                  flame_seen(gc - sd * (R * 0.6), R)) * 0.2;
+			g *= in_sight * mix(0.3, 1.0, dot(near_w, step(vec4(gc.z - R), near_vz)));
+			emit += vec3(1.0, 0.45, 0.12) * g * strength * flicker;
+		}
+
+		// Embers: sparks rising from the flame on the draught, fading as they cool.
+		for (int e = 0; e < 16; e++)
+		{
+			float es = seed * 31.7 + float(e) * 7.13;
+			float life = 1.0 + 1.4 * hash11(es);
+			float ph = fract(t / life + hash11(es + 1.0));
+			float rise = H * (0.25 + ph * (1.6 + 1.6 * hash11(es + 4.0)));
+			float sx = (hash11(es + 2.0) - 0.5) * 0.9 + sin(ph * 6.0 + es) * 0.4 * (0.3 + ph * 2.0);
+			float sz = (hash11(es + 3.0) - 0.5) * 0.9 + cos(ph * 5.0 + es * 1.7) * 0.4 * (0.3 + ph * 2.0);
+			vec3 E = b + sd * (sx * R) + fw * (sz * R) + u * rise;
+			float ember_seen = dot(near_w, step(vec4(E.z), near_vz * 1.01));
+			if (E.z < 1.0 || ember_seen <= 0.0)
+				continue;
+			vec2 ew = vec2(fires.cam.z + fires.cam.x * E.x / E.z, fires.cam.w + fires.cam.y * E.y / E.z);
+			float er = max(R * 0.045 * fires.cam.x / E.z, 0.55);
+			vec2 dpx = (win - ew) / er;
+			float g = exp(-dot(dpx, dpx) * 1.4);
+			if (g < 0.003)
+				continue;
+			float bright = smoothstep(0.0, 0.06, ph) * (1.0 - smoothstep(0.45, 1.0, ph)) * (0.4 + hash11(es + 5.0));
+			// Small hot dots covering what is behind them (added light would turn pink over sky).
+			float cover = clamp(g * bright * 1.6 * strength * ember_seen, 0.0, 1.0);
+			vec3 ember = mix(vec3(1.0, 0.55, 0.18), vec3(1.0, 0.82, 0.45), hash11(es + 6.0));
+			sparks.rgb = mix(sparks.rgb, ember, cover / max(sparks.a + cover, 1e-4));
+			sparks.a = max(sparks.a, cover);
+		}
+	}
+
+	if (dot(shimmer, shimmer) > 1e-6)
+		color = textureLod(uInput, (vec2(p) + 0.5 + shimmer * out_per_native) / vec2(size), 0.0).rgb;
+	// Light added like exposure: nothing added leaves the pixel as it was, a lot rolls off
+	// towards white instead of clipping (the core of a flame goes pale yellow, not flat).
+	vec3 lin = to_linear(color);
+	lin = 1.0 - (1.0 - lin) * exp(-(lin * light + emit));
+	vec3 shown = mix(to_display(lin), sparks.rgb, sparks.a);
+	imageStore(uOutput, p, vec4(shown, 1.0));
+}

@@ -1,0 +1,3 @@
+# VU1 microcode images: hash, ELF offsets of the VIF streams that build it (upload order), image size, sha1 (scripts/vu1-images.py)
+15e3ce34651a2657 4581656 16384 7d4b6709c30af71e98c6dceddd7d2b02b7c36678
+a0ac0b525714b6b8 4581656,4578328 16384 d945031b86d777c30f588ed0ae0defa215a235ab

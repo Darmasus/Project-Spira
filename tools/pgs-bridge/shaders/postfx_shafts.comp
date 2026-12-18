@@ -1,0 +1,34 @@
+#version 450
+// Light shafts (native resolution): a radial blur of the shaft source towards the light origin.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uDepth;
+layout(set = 0, binding = 1) uniform sampler2D uFlat;
+layout(set = 0, binding = 2) uniform sampler2D uInput; // the shaft source
+layout(std430, set = 0, binding = 3) readonly buffer StatsBuffer { Stats stats; } stats_buffer;
+layout(r16f, set = 0, binding = 4) writeonly uniform image2D uOutput;
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = ivec2(params.native.xy);
+	if (any(greaterThanEqual(p, size)))
+		return;
+
+	Stats stats = stats_buffer.stats;
+	const int STEPS = 64;
+	vec2 pos = vec2(p) + 0.5;
+	vec2 light = vec2(stats.light_x, stats.light_y);
+	float acc = 0.0;
+	float decay = 1.0;
+	for (int s = 0; s < STEPS; s++)
+	{
+		float t = float(s) / float(STEPS) * 0.85;
+		vec2 q = mix(pos, light, t);
+		acc += textureLod(uInput, q / vec2(size), 0.0).x * decay;
+		decay *= 0.97;
+	}
+	imageStore(uOutput, p, vec4(acc / float(STEPS)));
+}

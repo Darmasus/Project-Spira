@@ -1,0 +1,28 @@
+offset,type,name,meaning,evidence,confidence
+0x0,u16,event,current event (area script) id; EventLoad loads folder 0xc index id*0x12,SaveRam_GetEvent 0x124c40 0x124df8,high
+0x2,u16,event_prev,previous event id,0x124cc0,high
+0x4,u16,map,current field map id: folder 0x13 pair (texture bank 2n; geometry 2n+1),0x124b58 0x1728b8,high
+0x6,u16,map_prev,previous field map id,0x124b58,high
+0x8,u16,map_variant,"map variant, passed to the async geometry loader",0x146db0 0x1725b0,high
+0xa,u16,map_variant_prev,previous variant,0x124b58,high
+0xc,u8,entrance,entrance id given with the area change,0x124cc0,high
+0xd,u8,entrance_prev,previous entrance,0x124cc0,high
+0x11,u8,change_fade,fade kind for area changes (0 or 1),0x139f08,medium
+0x12,u8,change_delay,frames before an area change takes effect,0x139ee8,medium
+0x2a,u8,restore_prev_map,when set SaveRam_SetMap first restores the saved previous map,SaveRam_Set2a 0x124b58,high
+0x2b,u8,script_byte2b,"script-visible byte (natives 00F9 get, 00FA set)",0x124640,medium
+0xb8,u8,return_entrance,return entrance used when an area change passes event < 0,0x124cc0,medium
+0xba,u16,return_event,return event used when an area change passes event < 0,0x124cc0,medium
+0xc2,u16,saved_event,saved previous event,0x1245a0,medium
+0xc6,u16,saved_map,saved previous map,0x1245b8,medium
+0xca,u16,saved_variant,saved previous variant,0x1245b8,medium
+0xce,u8,saved_entrance,saved previous entrance,0x1245a0,medium
+0x3d0c,u8[0x1c],config,"conf defaults (config); bit 3 of the first word picks a text variant (0x1bc460)",0x1bb670,medium
+0x3d10,u32,albhed_primers,Al Bhed Primer bits (26),AlBhedPrimerSet 0x200bf8,high
+0x3d28,u8[0x20],menu_panel,menu_panel header,0x1bb670,medium
+0x3ecc,u16[256],item_ids,"inventory item ids (0xff = empty slot)",0x1bb670 ffx_save_edit.py,high
+0x40cc,u8[256],item_counts,inventory item counts (99 at most),0x1bb670 ffx_save_edit.py,high
+0x448c,u8[0x10],key_items,key items obtained (bit per id & 0xfff),KeyItemSet 0x1dc828,high
+0x449c,u8[0x1130],equipment,"equipment list (wep_data), 200 x 0x16: +0x2 in use, +0x6 owner character; ids 0x5000 + slot",0x1bb670 0x1bf2c0 EquipAdd 0x1bf6a0,medium
+0x55cc,PlyData[18],ply,character records (ply_data): 0 Tidus .. 6 Rikku then aeons,PlyData 0x1bd950 ffx_save_edit.py,high
+0x634c,u8[0x168],names,"18 x 0x14 character and aeon names (name-entry screen edits them)",SaveRam_CharName 0x1bce88 0x1bb670,medium

@@ -1,0 +1,28 @@
+offset,size,types,reads,writes,nfunctions,functions,example
+0x1c,4,uint:3 int:3 undefined4:2,4,4,5,PlyDataAddA ev_FillPartyMemberHp_finish ev_FillPartyMemberMp_finish PlyDataGet1c PlyDataSet1c,uVar3 = *(uint *)(iVar2 + 0x1c);
+0x20,4,undefined4:3 uint:2 int:2,3,4,4,PlyDataAddB ev_FillPartyMemberMp_finish PlyDataGet20 PlyDataSet20,uVar2 = *(uint *)(iVar1 + 0x20);
+0x24,4,uint:2 undefined4:2,4,0,4,ev_FillPartyMemberHp_finish PlyDataAddA PlyDataGet24 SphereGridStatText,uVar1 = *(uint *)(iVar2 + 0x24);
+0x28,1/4,uint:3 undefined4:2 byte:2,7,0,6,ev_FillPartyMemberMp_finish PlyDataAddB PlyDataGet28 ItemUsableOn AbilityUsableOn SphereGridStatText,if (uVar2 <= *(uint *)(iVar1 + 0x28)) {
+0x2a,1,byte:9,9,0,2,ItemUsableOn AbilityUsableOn,iVar2 = ((int)((uint)*(byte *)(iVar3 + 0x31) + (uint)*(byte *)(iVar2 + 0x2a)) >> 1) *
+0x2d,1,undefined1:1,1,0,1,PlyDataGet2d,return *(undefined1 *)(iVar1 + 0x2d);
+0x2e,1,undefined1:1,1,0,1,PlyDataGet2e,return *(undefined1 *)(iVar1 + 0x2e);
+0x2f,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x2f);
+0x30,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x30);
+0x31,1,byte:3,3,0,3,ItemUsableOn AbilityUsableOn SphereGridStatText,iVar2 = ((int)((uint)*(byte *)(iVar3 + 0x31) + (uint)*(byte *)(iVar2 + 0x2a)) >> 1) *
+0x32,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x32);
+0x33,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x33);
+0x34,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x34);
+0x35,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x35);
+0x36,1,byte:1,1,0,1,SphereGridStatText,unaff_s2_lo = (uint)*(byte *)(iVar1 + 0x36);
+0x38,1,undefined1:2,1,1,2,PlyDataGet38 PlyDataSet38,return *(undefined1 *)(iVar1 + 0x38);
+0x39,1,undefined1:1,1,0,1,PlyDataGet39,return *(undefined1 *)(iVar1 + 0x39);
+0x3a,1,undefined1:1,1,0,1,PlyDataGet3a,return *(undefined1 *)(iVar1 + 0x3a);
+0x3b,1,undefined1:1,0,1,1,PlyDataSet3b,*(undefined1 *)(iVar1 + 0x3b) = param_2;
+0x3d,1,undefined1:3,1,2,3,ev_FillPartyMemberHp_finish AeonSubRowDraw PlyDataSet1c,*(undefined1 *)(iVar2 + 0x3d) = 0;
+0x4a,2,ushort:1,1,0,1,BtlPartyRandomPick,if ((*(ushort *)(iVar3 + 0x4a) >> 2 & 1) != 0) {
+0x4c,2,short:1,1,0,1,BtlEncounterStep,if (*(short *)(iVar1 + 0x4c) < 0) {
+0x4e,2,ushort:1,1,0,1,BtlEncounterStep,if ((*(ushort *)(iVar1 + 0x4e) & 1) != 0) {
+0x50,4,undefined4:1,1,0,1,ev_PlyData50_finish,return *(undefined4 *)(iVar1 + 0x50);
+0x54,4,undefined4:1,1,0,1,ev_PlyData54_finish,return *(undefined4 *)(iVar1 + 0x54);
+0x58,4,undefined4:1,1,0,1,ev_PlyData58_finish,return *(undefined4 *)(iVar1 + 0x58);
+0x88,4,undefined4:1,1,0,1,PlyDataGet88,return *(undefined4 *)(iVar1 + 0x88);

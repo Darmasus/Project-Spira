@@ -1,0 +1,532 @@
+offset,size,types,reads,writes,nfunctions,functions,example
+0x0,4,int:4,3,1,3,BattleEndCleanup BtlFieldWorkersBind ev_AwaitMotion_poll,*(int *)lVar9 = iVar5;
+0x2,1,byte:8 char:2,10,0,8,OverrideAttemptedCommandImpl BtlTargetMask BtlChrStatSum BtlCalcAffinityB BtlCalcResult BtlChrCmdCheck,iVar2 = *(int *)(iVar2 + (uint)*(byte *)(iVar2 + 2) * 0x10 + 0x10);
+0x4,4,undefined4:8 int:7,13,2,12,BtlFieldWorkersBind BattleLoadStep BattleEndCleanup BtlChrModelBind BtlChrEnter BtlChrEnterMotion,if (((char)piVar6[4] != '\0') && ((*piVar6 == 0 && (piVar6[1] == iVar4)))) {
+0x8,4,undefined4:4 int:4 uint:1,6,3,6,BattleLoadStep BtlObjFree BtlMonsterVariant BtlChrSetup BtlChrSwap EffObjGet,uVar2 = *(undefined4 *)(iVar4 + 8);
+0xc,1/4,undefined1:11 char:4 byte:3,18,1,15,BattleLoadStep BattleEndCleanup BtlObjAttachPosA BtlChrsSetup BtlTurnWaitTick BtlActionStart,if (DAT_003160dd == *(char *)(puVar20 + 3)) {
+0xd,1,undefined1:4,1,3,3,BtlChrsSetup BtlFieldWorkersBind BattleEndCleanup,*(undefined1 *)((int)piVar6 + 0xd) = uVar3;
+0xe,2,short:10 ushort:5 undefined2:2,13,4,10,BtlChrsSetup BtlLoadMonsters BtlMonsterVariant BattleLoadStep BtlLoadMonsterModels BtlChrEnterMotion,if ((*(short *)(iVar4 + 0xe) != -1) && (*(char *)(iVar4 + 0x24) != '\0')) {
+0x10,1/4,char:28 int:4 undefined1:3,32,3,15,BtlMenuCommandsBuild BtlTargetsByRule BtlChrsSetup BtlFieldWorkersBind BtlChrSwap ev_BtlWait_poll,if (((char)piVar6[4] != '\0') && ((*piVar6 == 0 && (piVar6[1] == iVar4)))) {
+0x11,1,char:7 undefined1:2,7,2,8,BtlObjFree BtlLoadMonsters BtlMonsterLoadOne BtlMonsterSlotsInit BtlWeaponLoadOne BtlLoadQueueStep,*(undefined1 *)(iVar7 + 0x11) = 0;
+0x12,1,char:6,6,0,6,BattleEndCleanup BtlObjFree BtlObjsFreeAll BtlChrMotionSpeedUpdate BtlSceneObjsFollow BtlMotionSignal,if ((iVar7 != 0) && (*(char *)((int)piVar6 + 0x12) == '\0')) {
+0x13,1,byte:3 char:2 undefined1:1,2,4,3,BtlWeaponActorSetup BtlObjSetHidden BtlChrsSetup,*(byte *)(iVar9 + 0x13) = bVar1;
+0x14,1/4,undefined1:8 byte:4 char:2,13,2,12,BtlMonsterSlotsInit BtlTargetMask BtlMovePosCalc BtlLoadMonsters BtlChrsSetup BtlChrMotionSpeedUpdate,*(char *)(iVar7 + 0x14) = (char)lVar6 + '\x14';
+0x15,1,char:7 undefined1:1,6,2,8,BtlObjSetHidden BtlChrScreenPos BtlChrsSetup BattleStateTick BtlCameraTargetDist BtlCommandExecute,*(char *)((int)piVar5 + 0x15) = cVar8;
+0x16,1,char:1,1,0,1,BtlGetChrValue,uVar12 = uVar12 + (int)*(char *)((int)piVar11 + 0x16);
+0x17,1,byte:1,1,0,1,BtlGetChrValue,uVar12 = uVar12 + (int)(char)(*(byte *)((int)piVar11 + 0x17) ^ 1);
+0x18,4,int:2,2,0,2,BtlGetChrValue EffObjGet,uVar12 = uVar12 + (int)(char)piVar11[6];
+0x19,1,char:1,1,0,1,BtlGetChrValue,uVar12 = uVar12 + (int)*(char *)((int)piVar11 + 0x19);
+0x1a,1,undefined1:2,0,2,1,BtlChrSwap,*(undefined1 *)(iVar8 + 0x1a) = 1;
+0x1b,1,char:4 undefined1:2 byte:1,4,3,5,BattleEndCleanup BtlChrPartVisible BtlChrsSetup BtlGetChrValue BtlSetChrValue,cVar16 = *(char *)((int)puVar20 + 0x1b);
+0x1c,1/4,char:3 undefined1:1 int:1,4,2,4,BattleEndCleanup BtlChrsSetup BtlGetChrValue BtlSetChrValue,cVar17 = *(char *)(puVar20 + 7);
+0x1d,1,char:2 undefined1:2,2,2,4,BtlWeaponActorSetup BtlObjSetHidden BtlMonsterVariant BtlChrsSetup,if ((iStack_b8 == 0) || (*(char *)(iVar9 + 0x1d) == '\0')) {
+0x1e,1,undefined1:3 char:2,2,3,4,BtlChrActorSetup BtlChrsSetup BtlChrSwap BtlQueueAutoCommand,cVar3 = *(char *)((int)piVar6 + 0x1e);
+0x1f,1,undefined1:3,0,3,3,BtlChrActorSetup BtlObjSetHidden BtlChrBindEffectReset,*(undefined1 *)((int)piVar6 + 0x1f) = 1;
+0x20,1/4,int:7 undefined1:3,9,1,7,BtlLoadQueueStep BtlActorDefaults BtlObjFree BtlChrsSetup BtlChrPlayMotion ev_BtlOut_finish,"lVar9 = FUN_00105020(*(undefined2 *)(&DAT_003156f6 + iVar4),(char)piVar11[8]);"
+0x21,1,undefined1:2 char:2 byte:1,2,3,5,BattleEndCleanup BtlObjsFreeAll BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)((int)puVar20 + 0x21) = 0;
+0x22,1,undefined1:4 char:2 byte:1,2,5,5,BattleEndCleanup BtlObjsFreeAll BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)((int)piVar6 + 0x22) = 0;
+0x23,1,undefined1:2 byte:2,2,2,4,BtlActorDefaults BtlChrsSetup BtlGetChrValue BtlSetChrValue,"FUN_0010c098(param_1,*(undefined1 *)(iVar1 + 0x23));"
+0x24,1/4,char:2 undefined1:1 int:1,3,2,5,BattleLoadStep BtlChrEnterMotion BtlChrsSetup BtlGetChrValue BtlSetChrValue,if ((*(short *)(iVar4 + 0xe) != -1) && (*(char *)(iVar4 + 0x24) != '\0')) {
+0x25,1,char:2 bool:1,0,3,2,BtlObjSetShadowLayer BtlChrsSetup,*(char *)((int)param_1 + 0x25) = cVar1;
+0x26,1,char:2 bool:1,2,1,3,BtlObjSetShadowLayer BtlChrsSetup BtlGetChrValue,lVar3 = (long)*(char *)((int)param_1 + 0x26);
+0x27,1,undefined1:1,0,1,1,BtlChrsSetup,*(undefined1 *)(iVar3 + 0x27) = 0xff;
+0x28,1,undefined1:2,0,2,2,BtlObjsResetForTurn BtlChrsSetup,*(undefined1 *)(piVar4 + 10) = 0xff;
+0x29,1,undefined1:1,0,1,1,BtlObjSetShadowLayer,*(undefined1 *)((int)param_1 + 0x29) = *(undefined1 *)((int)param_1 + (int)lVar3 + 0x2a);
+0x2a,1,undefined1:1,0,1,1,BtlChrsSetup,*(undefined1 *)(iVar3 + 0x2a) = 0;
+0x2b,1,undefined1:1,0,1,1,BtlChrsSetup,*(undefined1 *)(iVar3 + 0x2b) = 1;
+0x2c,1,undefined1:1,0,1,1,BtlChrsSetup,*(undefined1 *)(iVar3 + 0x2c) = 3;
+0x2d,1,undefined1:2 char:2,2,2,4,BtlObjSetLayer2e BtlChrsSetup BtlChrStartPos BtlGetChrValue,*(undefined1 *)((int)param_1 + 0x2d) = uVar2;
+0x2e,1,char:1,1,0,1,BtlObjSetLayer2e,if (*(char *)((int)param_1 + 0x2e) == '\0') {
+0x30,1,undefined1:1,0,1,1,BtlObjsResetForTurn,*(undefined1 *)(piVar4 + 0xc) = 1;
+0x32,1,undefined1:4 char:1 byte:1,4,2,5,BtlObjSetHidden BtlActorDefaults BtlChrsSetup BtlSceneObjsFollow ev_BtlSetEnMapID_finish,"FUN_00110570(param_1,*(undefined1 *)(iVar1 + 0x32));"
+0x33,1,undefined1:4,4,0,3,BtlObjSetHidden BtlActorDefaults BtlObjsResetForTurn,"FUN_00107be8(param_1,*(undefined1 *)(iVar1 + 0x33));"
+0x34,1/4,undefined1:9 int:8 char:3,15,5,15,ev_BtlCheckBtlPos2_finish BtlChrSetGravity BtlChrsSetup BtlChrMoveTick BtlChrEnter BtlActorDefaults,"uVar1 = FUN_001d1580(param_1,uVar2,*(undefined1 *)(puVar3 + 0xd));"
+0x35,1,undefined1:2 char:1,1,2,2,BtlObjWeaponEffectFree BtlWeaponEffectBind,*(undefined1 *)(iVar1 + 0x35) = 1;
+0x36,1,undefined1:2 char:1,1,2,2,BtlObjSetHidden ev_BtlSetBindEffect_finish,if ((cVar8 == '\0') || (*(char *)((int)piVar5 + 0x36) == '\0')) {
+0x37,1,undefined1:2,1,1,2,BtlActorDefaults BtlChrsSetup,"FUN_00110b00(param_1,*(undefined1 *)(iVar1 + 0x37));"
+0x38,1/4,undefined1:6 int:3 char:1,5,5,8,ev_BtlSetMotionAbs_finish BtlChrEnter BtlChrEnterMotion BtlObjFree BtlChrMotionSpeedUpdate BtlChrPlayMotion,*(undefined1 *)(puVar3 + 0xe) = 1;
+0x39,1,char:2 undefined1:1 byte:1,2,2,4,BtlChrsSetup BtlChrMotionRequest BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar13 + 0x39) = 1;
+0x3a,1,undefined1:3 char:1,1,3,2,BtlObjVertexIfPending BtlObjFree,*(undefined1 *)((int)piVar3 + 0x3a) = 1;
+0x3b,1,byte:2 char:1,2,1,3,BtlChrFlag200 BtlGetChrValue BtlSetChrValue,if (*(char *)(param_1 + 0x3b) != '\0') {
+0x3c,4,int:1,1,0,1,BtlObjActorFlagSync,bVar1 = (short)param_1[0xf] != 0;
+0x3d,1,undefined1:2 char:1,1,2,2,BtlObjsPendingRefresh BtlChrSwap,if (*(char *)((int)uVar1 + 0x3d) != '\0') {
+0x3e,1,undefined1:3 char:2,2,3,3,BtlObjFree ev_BtlSetChrFlag3e_finish BtlObjsFreeAll,if (((piVar3[2] != 0) && ((param_3 & 4) != 0)) && (*(char *)((int)piVar3 + 0x3e) == '\0')) {
+0x40,4/8,undefined4:6 int:2 ulong:1,5,4,9,BtlChrEnter BtlObjSetTransparency BtlObjSetTransparencyEx BtlChrScreenPos BtlChrsSetup BtlCameraTargetDist,puVar3[0x10] = 0x3f800000;
+0x44,2/4,ushort:2 int:1 undefined4:1,3,1,3,EffTexBind BtlObjsResetForTurn BtlChrsSetup,"FUN_001b5458(piVar4[0x11],iVar5,0x1e);"
+0x46,2,ushort:2,2,0,1,EffTexBind,if (*(ushort *)(iVar5 + 0x46) <= uVar4) {
+0x48,4,int:14 undefined4:1,10,5,7,BtlObjFree BtlLoadMonsters BtlChrWeaponChange BtlLoadWeapon BtlLoadMonsterModels BtlScriptEntryFind,iVar1 = *(int *)(iVar1 + 0x48);
+0x4c,4,int:6 undefined4:4,5,5,6,BtlWeaponLoadOne BtlChrActorSetup BtlObjWeaponEffectFree BtlObjActionClear BtlNormalEffect BtlObjEffectToggle,if (*(int *)(iVar5 + 0x4c) == 0) {
+0x50,4,undefined4:1,0,1,1,BtlChrMoveTo,*(undefined4 *)(iVar8 + 0x50) = uStack_d0;
+0x54,4,int:2 undefined4:1 float:1,3,1,3,BtlChrMoveTick BtlChrMoveTo BtlBallSplineMove,fVar19 = (float)piVar14[0x15];
+0x58,1/4,undefined1:2 undefined4:1,2,1,2,BtlChrCmdRestart BtlChrMoveTo,*(undefined4 *)(iVar8 + 0x58) = uStack_c8;
+0x5c,4,undefined4:3 uint:3,3,3,4,BtlMotionSignal BtlChrField5c BtlObjsClear5c BtlChrMotionRequest,uVar2 = *(undefined4 *)(iVar1 + 0x5c);
+0x60,4,int:3 undefined4:2,3,2,5,BtlChrActorSetup BtlChrHomeGet BtlChrsSetup BtlSceneObjsFollow ev_ScaleOwnSize_finish,"FUN_00110780(piVar6[0x18],piVar6[0x19],piVar6[0x1a],iVar4,7);"
+0x64,4,int:7 undefined4:2,7,2,8,BtlSetChrValue BtlChrActorSetup BtlChrScaledA BtlChrCamHeight BtlChrHomeGet BtlChrsSetup,"FUN_00110780(piVar6[0x18],piVar6[0x19],piVar6[0x1a],iVar4,7);"
+0x68,4,int:6 undefined4:2,6,2,8,BtlChrActorSetup BtlChrScaledB BtlChrCamWidth BtlChrHomeGet BtlChrsSetup BtlSetChrValue,"FUN_00110780(piVar6[0x18],piVar6[0x19],piVar6[0x1a],iVar4,7);"
+0x6c,4,int:2 undefined4:1,1,2,3,BtlChrActorSetup BtlChrsSetup ev_BtlSetBindScale_finish,"FUN_001072b8(piVar6[0x1b],iVar4);"
+0x70,8,undefined8:1,1,0,1,BtlFormationPos,uVar1 = *(undefined8 *)(iVar8 + 0x70);
+0x78,4,undefined4:1,1,0,1,BtlFormationPos,uVar5 = *(undefined4 *)(iVar8 + 0x78);
+0x7c,4,undefined4:1,1,0,1,BtlFormationPos,uVar6 = *(undefined4 *)(iVar8 + 0x7c);
+0x80,8,undefined8:1,1,0,1,BtlChrSplineStep,uVar4 = *(undefined8 *)(iVar7 + 0x80);
+0x88,4,undefined4:1,1,0,1,BtlChrSplineStep,uVar5 = *(undefined4 *)(iVar7 + 0x88);
+0x8c,4,undefined4:1,1,0,1,BtlChrSplineStep,uVar6 = *(undefined4 *)(iVar7 + 0x8c);
+0xb0,1/4,undefined1:8 char:8 int:6,16,11,15,BtlChrPlayMotion BtlChrCanReact BtlStartMotion BtlChrEnter BtlChrLookState BtlChrEnterMotion,*(undefined1 *)(puVar3 + 0x2c) = 0xff;
+0xb1,1,undefined1:2 byte:1,1,2,3,BtlChrsSetup BtlChrMotionValue ev_BtlChgWaitMotion_finish,*(undefined1 *)(iVar3 + 0xb1) = 0x10;
+0xb2,1,undefined1:6 char:1,1,6,6,BtlObjsStartPose BtlChrsSetup BtlMagicEffectTick BtlMagicEndRestore BtlChrMotionHoldClear ev_StopMotion_7016_finish,*(undefined1 *)(iVar3 + 0xb2) = 0xff;
+0xb3,1,undefined1:4 char:3,3,4,6,BtlChrMotionHoldClear BtlChrPlayMotion BtlChrSetB3 ev_StopMotion_7016_finish BtlStartMotion ev_BtlSetMotionAbs_finish,*(undefined1 *)((int)piVar5 + 0xb3) = 1;
+0xb4,1,undefined1:3,1,2,3,BtlChrGetb4 BtlChrDeathEnd BtlChrRevive,uVar1 = *(undefined1 *)(iVar2 + 0xb4);
+0xb5,1,undefined1:6 byte:3 char:1,5,5,8,BtlChrsSetup BtlChrDeathStart BtlChrByteB5 BtlChrCheckDeath BtlChrRevive BtlGetChrValue,uVar2 = (uint)*(byte *)(iVar1 + 0xb5);
+0xb6,1,undefined1:4 byte:1,1,4,4,BtlChrsSetup BtlChrRevive BtlSetChrValue ev_BtlSetDeathPattern_finish,*(undefined1 *)(iVar3 + 0xb6) = 0;
+0xb7,1,char:3 undefined1:3,3,3,3,EffectTerminateNotify BtlChrDeathEnd BtlDeathEffect,if (*(char *)(param_2 + 0xb7) == '\0') {
+0xb8,1,undefined1:4 byte:2 char:1,3,4,5,BtlChrsSetup BtlChrSwap BtlTargetMaskCheck BtlGetChrValue BtlSetChrValue,if (*(char *)(param_2 + 0xb8) == '\0') {
+0xb9,1,char:3 byte:2 undefined1:1,4,2,6,BtlChrsSetup BtlChrCanDie BtlQueueAutoCommand BtlChrPosCheck BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xb9) = 1;
+0xba,1,undefined1:2 char:1,1,2,2,BtlCommandExecute BtlChrMotionRequest,*(char *)(iVar12 + 0xba) = (char)uStack_b0;
+0xbb,1,byte:2 undefined1:1 char:1,2,2,4,BtlChrMotionRequest BtlObjFlags16c BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar6 + 0xbb) = *(undefined1 *)(iVar6 + 0xba);
+0xbc,2/4,ushort:4 undefined2:1 int:1,5,2,6,ev_BtlDistTargetFrame2_finish BtlChrsSetup BtlChrMotionSpeedUpdate BtlChrPlayMotion BtlStartMotion ev_BtlSetSpeed_finish,*(undefined2 *)(iVar3 + 0xbc) = 0x100;
+0xc0,2/4,ushort:6 undefined2:5 int:4,11,5,10,BtlChrMotionSpeedUpdate BtlGetChrValue BtlChrEnter BtlChrActorSetup BtlChrGetC0 BtlChrsSetup,*(undefined2 *)(puVar3 + 0x30) = 0xffff;
+0xc2,2,ushort:2 undefined2:2 short:1,2,3,5,BtlChrMotionSpeedUpdate BtlChrMotionSpeedSet BtlObjScaleOn BtlObjScaleOff BtlStartMotion,uVar4 = (uint)*(ushort *)((int)param_1 + 0xc2);
+0xc4,1/4,undefined1:7 int:4,4,7,9,BtlChrMotionSpeedUpdate BtlChrMotionSpeedSet BtlObjsResetForTurn BtlChrPlayMotion BtlObjsShadeSet BtlChrMotionStop,*(undefined1 *)(piVar4 + 0x31) = 0;
+0xc5,1,undefined1:6 byte:2 char:2,3,7,8,BtlStartMotion BtlObjsResetForTurn BtlMagicEffectTick BtlActionStart BtlActionEventB BtlChrMotionStop,*(undefined1 *)((int)piVar4 + 0xc5) = 0;
+0xc6,1,byte:2 undefined1:1 char:1,2,2,3,BtlChrMotionSpeedUpdate BtlChrsSetup BtlStartMotion,*(undefined1 *)(iVar3 + 0xc6) = 8;
+0xc7,1,char:1 undefined1:1,1,1,2,BtlMonstersPlace ev_BtlSetAppear_finish,if (*(char *)((int)piVar2 + 199) == '\0') {
+0xc8,1,undefined1:3 byte:2,2,3,5,BtlChrsSetup BtlCommandExecute BtlGetChrValue BtlSetChrValue BtlChrMotionValue,*(undefined1 *)(iVar3 + 200) = 0;
+0xc9,1,undefined1:3 byte:2,3,2,4,BtlChrMotionValue BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xc9) = 0;
+0xca,1,undefined1:2 byte:2 char:1,2,3,5,BtlTargetMaskCount BtlChrPlayMotion BtlGetChrValue BtlSetChrValue BtlStartMotion,if ((*(char *)(iVar1 + 0xcb) != '\0') && (*(char *)(iVar1 + 0xca) != '\0')) {
+0xcb,1,char:1,1,0,1,BtlTargetMaskCount,if ((*(char *)(iVar1 + 0xcb) != '\0') && (*(char *)(iVar1 + 0xca) != '\0')) {
+0xcc,1,undefined1:3 byte:3,3,3,4,BtlCommandApproach BtlMovePosCalc BtlGetChrValue BtlSetChrValue,uVar1 = *(undefined1 *)(iVar5 + 0xcc);
+0xcd,1,byte:2 undefined1:1,2,1,3,BtlCommandApproach BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar5 + 0xcc) = *(undefined1 *)(iVar5 + 0xcd);
+0xce,1,byte:4,3,1,3,ev_BtlDistTargetFrame2_finish BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0xce);
+0xcf,1,undefined1:3 char:1,1,3,4,BtlObjsResetForTurn BtlChrsSetup BtlChrSoundTable BtlChrSetCf,*(undefined1 *)((int)piVar4 + 0xcf) = 1;
+0xd0,1,char:3 byte:1,2,2,1,BtlChrSoundTable,cVar1 = *(char *)(iVar5 + 0xd0);
+0xd1,1,undefined1:3 char:2,2,3,4,BtlMovePosCalc BtlObjsResetForTurn BtlChrsReturnHome ev_BtlDefensePosOff_finish,*(undefined1 *)((int)piVar4 + 0xd1) = 0;
+0xd2,1,undefined1:4 char:2 byte:2,4,4,8,BtlChrSetD2 BtlObjsResetForTurn BtlTurnWaitTick BtlObjsShadeSet BtlObjsStartPose BtlGetChrValue,*(undefined1 *)(iVar1 + 0xd2) = param_2;
+0xd3,1,char:4 undefined1:2,5,1,4,BtlMagicEffectTick BtlActionStart BtlActionEvent BtlCommandExecute,if ((*(char *)(iVar9 + 0xd3) != '\0') &&
+0xd4,1,undefined1:2 char:1,1,2,3,BtlObjsResetForTurn BtlActionStart BtlChrMotionRequest,*(undefined1 *)(piVar4 + 0x35) = 0;
+0xd5,1,byte:15 undefined1:13 char:6,24,10,16,BtlChrMoveTick BtlChrSplineStep BtlChrMoveFramesLeft BtlMovePosCalc BtlChrMoveTo BtlSetChrValue,*(undefined1 *)(iVar5 + 0xd5) = 0;
+0xd6,1,undefined1:6 byte:1,5,2,6,BtlMovePosCalc BtlChrMoveTick BtlChrMoveTo BtlGetChrValue BtlSetChrValue BtlMoveStart,",*(byte *)((int)piVar14 + 0xd5) & 0x7f,*(undefined1 *)((int)piVar14 + 0xd6),"
+0xd7,1,undefined1:6 char:1,1,6,6,BtlMovePosCalc BtlChrMoveReset BtlChrMoveTo BtlSplineMoveStart ev_BtlSetHoming_finish ev_BtlMoveLeave_finish,*(undefined1 *)(param_1 + 0xd7) = 0;
+0xd8,1,undefined1:5 char:1,1,5,4,BtlChrMoveTick BtlChrMoveReset BtlMovePosCalc ev_BtlMoveAttack_finish,*(undefined1 *)(piVar14 + 0x36) = 0;
+0xd9,1,char:4 undefined1:2,4,2,2,BtlChrMoveTick BtlChrMoveTo,cVar5 = *(char *)((int)piVar14 + 0xd9);
+0xda,1,undefined1:3 char:1,1,3,1,BtlSetDamageMotion,*(undefined1 *)(iVar4 + 0xda) = 1;
+0xdb,1,char:3 undefined1:3 byte:2,5,3,6,BtlActionEventB BtlChrFaceDir BtlSplineMoveStart BtlGetChrValue BtlSetChrValue ev_BtlSetHoming_finish,if (*(char *)(iVar3 + 0xdb) == '\0') {
+0xdc,1,undefined1:14 char:2 byte:2,3,15,18,BtlChrEnter BtlPartyPlace BtlObjActionClear BtlMonstersIdle BtlSetDamageMotion BtlChrDeathBegin,*(undefined1 *)(puVar3 + 0x37) = 1;
+0xdd,1,char:4 byte:2 undefined1:1,5,2,7,BtlChrsSetup BattleStateTick BtlChrDirFlag BtlGetChrValue BtlSetChrValue ev_BtlDirBasic_finish,*(undefined1 *)(iVar3 + 0xdd) = 1;
+0xde,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0xde);
+0xdf,1,byte:2 undefined1:1,2,1,3,BtlChrGetDf BtlGetChrValue BtlSetChrValue,uVar1 = *(undefined1 *)(iVar2 + 0xdf);
+0xe0,1/4,undefined1:5 int:1 byte:1,4,4,7,BtlBallSplineMove BtlChrGetE0 BtlChrSetE0 BtlGetChrValue BtlSetChrValue ev_BtlSetMotionLevel_finish,return *(undefined1 *)(iVar1 + 0xe0);
+0xe2,1,undefined1:4 char:2,4,2,6,BtlChrsSetup BtlSetDamageMotion BtlCommandMotionStart BtlGetChrValue BtlSetChrValue ev_BtlSetDamageMotion_finish,*(char *)(iVar3 + 0xe2) = (char)iVar11;
+0xe3,1,byte:6 undefined1:3,5,4,6,BtlChrActorSetup BtlChrEnterMotion BtlObjSetTransparencyEx BtlGetChrValue BtlSetChrValue ev_BtlSetTransVisible_finish,"FUN_001b52f0(0,0x3f800000,param_1,8,*(undefined1 *)(iVar4 + 0xe3));"
+0xe4,1,byte:2 char:1,1,2,3,BtlMonsterSlotsInit BtlGetChrValue BtlSetChrValue,*(char *)(iVar2 + 0xe4) = acStack_70[iVar4];
+0xe5,1,undefined1:3 byte:2 char:1,2,4,6,BtlObjsResetForTurn BtlTargetCount BtlChrMarkHitPos BtlChrSplineStep BtlGetChrValue BtlSetChrValue,*(undefined1 *)((int)piVar4 + 0xe5) = 0;
+0xe6,1,char:2 byte:2,3,1,4,BtlChrHitPos BtlChrPosCheck BtlGetChrValue BtlSetChrValue,if (((*(char *)((int)piVar4 + 0xff) == -1) && (*(char *)((int)piVar4 + 0xe6) == '\0')) &&
+0xe7,1,undefined1:2 char:1 byte:1,1,3,1,BtlObjsStartPose,bVar2 = *(char *)((int)piVar6 + 0xe7) + 1;
+0xe8,1,byte:2 undefined1:2,1,3,1,BtlObjsStartPose,bVar2 = *(byte *)(piVar6 + 0x3a);
+0xe9,1,char:3 undefined1:2,2,3,4,BtlMotionSignal BtlActionStepCommand BtlChrPlayMotion BtlChrMotionRequest,if ((*(char *)(iVar9 + 0xf2) == '\0') || (*(char *)(iVar9 + 0xe9) != '\0')) {
+0xea,1,char:2 undefined1:1,2,1,2,BtlChrMoveTick BtlSplineMoveStart,if ((-1 < *(char *)((int)piVar14 + 0xea)) || (fVar16 <= 1.5707964)) {
+0xeb,1,undefined1:2,0,2,2,BtlChrFaceDir BtlChrMoveClear,*(undefined1 *)(iVar3 + 0xeb) = param_2;
+0xec,1,char:1 undefined1:1,0,2,2,BtlChrFaceDir BtlChrMoveClear,*(char *)(iVar3 + 0xec) = (char)param_3;
+0xed,1,undefined1:1,0,1,1,BtlChrFaceDir,*(undefined1 *)(iVar3 + 0xed) = 0;
+0xee,1,char:7 undefined1:3 byte:1,6,5,6,BtlChrMoveTick BtlPartyPlace BtlObjActionClear BtlChrFaceDir BattleStateTick BtlChrMoveClear,*(undefined1 *)(iVar5 + 0xee) = 0;
+0xef,1,byte:3 char:1,3,1,2,BtlChrMoveTick BtlChrFaceDir,*(char *)(iVar3 + 0xef) = (char)param_5;
+0xf0,1,byte:2 char:1,2,1,2,BtlChrMoveTick BtlChrFaceDir,*(char *)(iVar3 + 0xf0) = (char)param_6;
+0xf1,1,undefined1:1,0,1,1,BtlChrFaceDir,*(undefined1 *)(iVar3 + 0xf1) = param_4;
+0xf2,1,char:14 undefined1:8,15,7,18,BtlChrCanReact BtlObjsStartPose BtlChrMotionRequest BtlObjActionClear BtlChrMotionSpeedUpdate BtlFindBusyChr,*(undefined1 *)(param_1 + 0xf2) = 0;
+0xf3,1,undefined1:14 char:3 byte:1,3,15,9,BtlSetDamageMotion BtlChrEnterMotion BtlChrsFlagF3Scan BtlCommandTick BtlChrMotionStop BtlGetChrValue,*(undefined1 *)(iVar4 + 0xf3) = 1;
+0xf4,1/4,undefined1:4 char:2 uint:1,4,4,6,BtlChrPlayMotion BtlStartMotion BtlMagicEffectTick BtlChrMotionDone ev_BtlSetMotionAbs_finish AwaitMotionPollImpl,((*(uint *)(iVar9 + 0xf4) & 0xffff00) == 0)) {
+0xf5,1,undefined1:2 char:1,1,2,3,BtlCommandTick BtlCommandUseItem ev_BtlTerminateEffect_finish,*(undefined1 *)(iVar15 + 0xf5) = 1;
+0xf6,1,char:10 undefined1:7,11,6,14,EffectTerminateNotify BtlSetDamageMotion BtlChrDeathStart BtlChrDeathEnd BtlFindBusyChr BattleStateTick,if (*(char *)(iVar4 + 0xf6) != '\0') {
+0xf7,1,byte:2 undefined1:1 char:1,2,2,4,BtlChrsSetup BtlGetChrValue BtlSetChrValue BtlChrMenuState,*(undefined1 *)(iVar3 + 0xf7) = 1;
+0xf8,1/4,undefined1:3 int:2 char:2,2,5,5,BtlChrMenuState BtlChrLookReset BtlChrsSetup BtlChrsLookTick ev_MakeChrHeadFaceChr_finish,*(undefined1 *)(iVar3 + 0xf8) = 0xff;
+0xf9,1,undefined1:5 char:3,2,6,4,BtlChrsLookTick BtlChrMenuState BtlChrLookReset ev_MakeChrHeadFaceChr_finish,cVar3 = *(char *)((int)piVar5 + 0xf9) + -1;
+0xfa,1,char:1 undefined1:1,1,1,1,BattleStateTick,((*(char *)(iVar2 + 0xfa) == '\0' && (*(char *)(iVar2 + 0xa86) == '\0')))) &&
+0xfb,1,char:2 undefined1:1 byte:1,2,2,4,BtlChrsSetup BattleStateTick BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xfb) = 1;
+0xfc,1/4,int:1 byte:1,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + (int)(char)piVar11[0x3f];
+0xfd,1,undefined1:5 byte:3 char:1,3,6,7,BtlChrsSetup BtlChrEnterMotion BtlChrActorSetup BtlChrSwap BtlGetChrValue BtlSetChrValue,if ((*(byte *)(iVar4 + 0xfd) & 2) == 0) {
+0xfe,1,undefined1:3 char:2 byte:2,3,4,7,BtlSetDamageMotion BtlChrRevive BtlChrPosCheck BtlChrMotionStop BtlGetChrValue BtlSetChrValue,bVar2 = *(char *)(iVar4 + 0xfe) == '\0';
+0xff,1,char:16 undefined1:1 byte:1,16,2,14,BtlChrTargetsChain BtlObjAttachPosA BtlChrsLookTick BtlWeaponActor BtlObjSetHidden BtlObjSetTransparency,if (*(char *)((int)piVar1 + 0xff) == param_1) {
+0x100,1/4,int:4 char:4,7,1,7,ev_AttachActor_finish BtlObjSetHidden BtlObjSetTransparency BtlObjSetTransparencyEx BtlChrShadeB BtlObjSetShadowAll,if ((char)piVar5[0x40] != '\0') {
+0x101,1,undefined1:4,3,1,4,BtlObjAttachPosA BtlObjAttachPos BtlChrsLookTick ev_AttachActor_finish,"FUN_00108910(lVar1,*(undefined1 *)(param_1 + 0x101),param_2);"
+0x102,1,byte:2 char:2 undefined1:1,3,2,4,BtlChrsScreenPos BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0x102) = 0xff;
+0x106,1,byte:4 char:2 undefined1:2,4,4,8,BtlApplyFollowUp BtlCommandExecute BtlGetChrValue BtlSetChrValue BtlComboFind BtlChrSet106,if (*(char *)(param_2 + 0x106) == '\x01') {
+0x107,1,byte:11 undefined1:1,7,5,4,BtlSetChrValue BtlGetChrValue BtlChrsSetup BtlCalcStatusChance,*(undefined1 *)(iVar13 + 0x107) = 3;
+0x108,1/4,undefined1:4 int:1 byte:1,2,4,4,BtlChrMotionRequest BtlChrPlayMotion BtlGetChrValue BtlSetChrValue,*(undefined1 *)(piVar5 + 0x42) = 0;
+0x109,1,char:3 undefined1:1,2,2,3,BtlChrDeathStart BtlChrRevive BtlChrSetMotionState,if (*(char *)(iVar3 + 0x109) == '\x01') {
+0x10a,1,undefined1:3 char:1 byte:1,1,4,4,BtlCommandMoveDistance BtlCommandExecute BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar12 + 0x10a) = 0;
+0x10b,1,char:2 undefined1:1 byte:1,3,1,3,BtlCommandMoveDistance BtlGetChrValue BtlSetChrValue,if (*(char *)(iVar2 + 0x10b) == '\0') {
+0x10c,1/4,int:2 undefined1:1,2,1,2,BtlChrActorSetup BtlSetChrFloat,cVar3 = (char)piVar6[0x43];
+0x10d,1,char:2 undefined1:1,2,1,2,BtlChrActorSetup BtlSetChrValue,cVar3 = *(char *)((int)piVar6 + 0x10d);
+0x10e,1,undefined1:4 char:2 byte:1,2,5,4,BtlSetDamageMotion BtlGetChrValue BtlSetChrValue ev_BtlDirPos_finish,*(undefined1 *)(iVar4 + 0x10e) = 0;
+0x10f,1,undefined1:8 byte:2,2,8,8,BtlChrEnter BtlChrSetMotionState BtlChrsSetup BtlChrPlayMotion BtlGetChrValue BtlSetChrValue,*(undefined1 *)((int)puVar3 + 0x10f) = 0;
+0x110,1,undefined1:3 char:1,1,3,4,BtlChrHpStateUpdate BattleStartSequence BtlMagicEffectTick BtlChrSetMotionState,if (*(char *)(iVar4 + 0x110) == '\0') {
+0x111,1,undefined1:3 char:1 byte:1,2,3,4,BtlPartyHpScaleAll BtlCommandExecute BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar12 + 0x111) = uVar2;
+0x112,2,ushort:13 short:6 undefined2:6,15,10,10,BtlChrMoveTick ev_BtlBallSplineMove_finish BtlMovePosCalc BtlChrMoveTo BtlSplineMoveStart BtlChrSplineStep,uVar6 = *(short *)((int)piVar14 + 0x112) + 1;
+0x114,2/4,ushort:3 short:2 int:1,4,2,5,BtlChrMoveTick BtlChrMoveStep BtlChrMoveTo BtlSplineMoveStart BtlChrSplineStep,if ((short)piVar14[0x45] == 2) {
+0x116,2,ushort:2 short:1,2,1,2,BtlChrMoveStep BtlChrMoveTo,uVar9 = (uint)*(ushort *)(param_2 + 0x116);
+0x118,2,ushort:1 short:1,1,1,2,BtlChrMoveStep BtlChrMoveTo,uVar2 = *(ushort *)(param_2 + 0x118);
+0x11a,2,ushort:16 short:3 undefined2:2,16,5,10,BtlChrMoveTick BtlBallSplineMove BtlChrMoveStep BtlChrMoveTo BtlSplineMoveStart BtlChrSplineStep,if (*(ushort *)((int)piVar14 + 0x11a) <= uVar6) {
+0x11c,4,undefined4:2 float:1,1,2,2,BtlChrMoveTo BtlChrMoveStep,fVar14 = *(float *)(param_2 + 0x11c);
+0x120,4,int:6 float:2 undefined4:1,6,3,4,BtlChrMoveTick BtlChrMoveTo BtlChrSplineStep ev_BtlSetHoming_finish,fVar16 = (float)piVar14[0x48];
+0x124,4,int:3 float:3 undefined4:1,6,1,4,BtlChrMoveTick BtlChrSplineStep BtlChrMoveFramesLeft ev_BtlSetHoming_finish,if ((float)piVar14[0x49] < fVar16 + (float)piVar14[0x4a]) {
+0x128,4,int:2 float:2,3,1,3,BtlChrMoveTick BtlChrSplineStep ev_BtlSetHoming_finish,piVar14[0x48] = (int)(fVar16 + (float)piVar14[0x4a]);
+0x12c,4,int:6 undefined4:2 float:1,6,3,3,BtlChrMoveTick ev_BtlSetHoming_finish BtlSplineMoveStart,uVar8 = FUN_002ea0e0(piVar14[0x4b]);
+0x130,4,int:8 float:1,7,2,2,BtlChrMoveTick ev_BtlSetHoming_finish,"fStack_90 = (float)FUN_001a5a98(piVar14[0x4c],fStack_90);"
+0x134,4,int:3 float:1,2,2,2,BtlChrMoveTick ev_BtlSetHoming_finish,piVar14[0x4d] = (int)((float)piVar14[0x4d] + (float)piVar14[0x4e]);
+0x138,4,int:1 float:1,1,1,2,BtlChrMoveTick ev_BtlSetHoming_finish,piVar14[0x4d] = (int)((float)piVar14[0x4d] + (float)piVar14[0x4e]);
+0x13c,4,int:6 float:1,5,2,2,BtlChrMoveTick ev_BtlSetHoming_finish,"fStack_8c = (float)FUN_001a5a98(piVar14[0x4f],fStack_8c);"
+0x140,4,int:3 float:1,2,2,2,BtlChrMoveTick ev_BtlSetHoming_finish,piVar14[0x50] = (int)((float)piVar14[0x50] + (float)piVar14[0x51]);
+0x144,4,int:1 float:1,1,1,2,BtlChrMoveTick ev_BtlSetHoming_finish,piVar14[0x50] = (int)((float)piVar14[0x50] + (float)piVar14[0x51]);
+0x148,4,float:3 undefined4:2 int:1,4,2,4,BtlMovePosCalc BtlChrMoveTick BtlChrMoveTo ev_BtlSetHoming_finish,"FUN_001d3030(piVar14[0x48],piVar14[0x52],piVar14[0x53],piVar14[0x56],piVar14[0x5a],param_1"
+0x14c,4,int:1 undefined4:1,1,1,2,BtlChrMoveTick BtlChrMoveTo,"FUN_001d3030(piVar14[0x48],piVar14[0x52],piVar14[0x53],piVar14[0x56],piVar14[0x5a],param_1"
+0x150,4,int:9 float:4 undefined4:1,10,4,5,BtlChrMoveTick BtlChrTurnTowards BtlChrFaceDir ev_BtlDirPosBasic2_finish ev_BtlSetHoming_finish,*(float *)(iVar3 + 0x150) = afStack_90[0];
+0x154,4,float:2 undefined4:2,2,2,3,BtlChrTurnTowards BtlChrFaceDir ev_BtlSetHoming_finish,*(float *)(iVar3 + 0x154) = fVar5 - afStack_90[0];
+0x158,4,float:2 undefined4:2 int:1,3,2,4,BtlMovePosCalc BtlChrMoveTick BtlChrMoveTo ev_BtlSetHoming_finish,"FUN_001d3030(piVar14[0x48],piVar14[0x52],piVar14[0x53],piVar14[0x56],piVar14[0x5a],param_1"
+0x15c,4,undefined4:4 float:3,3,4,6,BtlChrAimAt BtlDetachWeapon BtlChrTargetDir BtlPartyFacing BtlObjYawReset BtlCommandExecute,*(undefined4 *)((int)lVar4 + 0x15c) = *(undefined4 *)(iVar2 + 0x15c);
+0x160,4,undefined4:3 float:2,2,3,3,BtlChrMoveStep BtlChrSplineStep BtlChrMoveTo,fVar17 = fVar16 - *(float *)(param_2 + 0x160);
+0x164,4,undefined4:4 float:2,2,4,3,BtlChrMoveStep BtlChrMoveTo BtlChrSplineStep,fVar16 = *(float *)(param_2 + 0x164);
+0x168,4,int:3 undefined4:2,3,2,2,BtlChrMoveTick BtlChrMoveTo,"FUN_001d3030(piVar14[0x48],piVar14[0x52],piVar14[0x53],piVar14[0x56],piVar14[0x5a],param_1"
+0x16c,4,int:8 uint:8,13,3,9,BtlSetChrValue BtlCommandExecute BtlObjFlags16c BtlChrHitPos BtlSetDamageMotion BattleStartSequence,((piVar4[0x5b] & 0x8000U) == 0)) {
+0x170,2,ushort:3 undefined2:1,2,2,3,BtlGetChrValue BtlChrsSetup BtlSetChrValue,*(undefined2 *)(iVar3 + 0x170) = 6;
+0x172,2,ushort:3 undefined2:1,2,2,3,BtlGetChrValue BtlChrsSetup BtlSetChrValue,*(undefined2 *)(iVar3 + 0x172) = 6;
+0x174,1,byte:2 char:1,2,1,3,BtlCommandApproach BtlGetChrValue BtlSetChrValue,"((iVar8 = iVar8 + 1, uVar6 != param_1 || (*(char *)(iVar5 + 0x174) == '\0')))) {"
+0x175,1,char:3,2,1,3,BtlWeaponActorSetup BtlAttachWeapon BtlDetachWeapon,*(char *)(iVar9 + 0x175) = (char)iStack_b8;
+0x176,1,char:1,1,0,1,BtlObjFlag176,return *(char *)(param_2 + 0x176) != '\0';
+0x178,1/4,undefined1:1 int:1 byte:1,1,2,3,BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0x178) = 4;
+0x179,1,byte:2 undefined1:1,1,2,3,BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0x179) = 0x20;
+0x17a,1,byte:2 undefined1:1,1,2,3,BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0x17a) = 0x20;
+0x17b,1,byte:2 undefined1:1,2,1,3,BtlChrActorSetup BtlGetChrValue BtlSetChrValue,"FUN_001e0b10(uVar5,*(undefined1 *)((int)piVar6 + 0x17b));"
+0x17c,4,undefined4:2 int:1 float:1,2,2,4,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat ev_BtlDistTargetFrame2_finish,*(undefined4 *)(iVar3 + 0x17c) = 0x42200000;
+0x180,4,undefined4:2 int:1,1,2,3,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat,*(undefined4 *)(iVar3 + 0x180) = 0;
+0x184,4,undefined4:2 int:1,1,2,3,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat,*(undefined4 *)(iVar3 + 0x184) = 0;
+0x188,4,undefined4:1 int:1,1,1,2,BtlGetChrFloat BtlSetChrFloat,uVar5 = *(undefined4 *)(iVar2 + 0x188);
+0x18c,4,undefined4:1 int:1 float:1,2,1,3,BtlGetChrFloat BtlSetChrFloat ev_BtlDistTargetFrame2_finish,uVar5 = *(undefined4 *)(iVar2 + 0x18c);
+0x190,4,undefined4:2 int:1 float:1,2,2,4,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat ev_BtlDistTargetFrame2_finish,*(undefined4 *)(iVar3 + 400) = 0x3ecccccd;
+0x194,4,undefined4:2 int:1 float:1,2,2,4,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat BtlChrGet194,*(undefined4 *)(iVar3 + 0x194) = 0x40400000;
+0x198,4,undefined4:2 int:1,1,2,3,BtlChrsSetup BtlGetChrFloat BtlSetChrFloat,*(undefined4 *)(iVar3 + 0x198) = 0x40400000;
+0x19c,4,int:4 undefined4:3,5,2,7,BtlChrActorSetup BtlChrSetWeightSign BtlChrsSetup BtlChrRevive BtlApplyWeight BtlGetChrFloat,iVar9 = piVar6[0x67];
+0x1a4,4,int:4 undefined4:1,3,2,4,BtlChrActorSetup BtlChrScaledB BtlGetChrFloat BtlSetChrFloat,piVar6[0x69] = iVar9;
+0x1a8,4,int:5,3,2,4,BtlChrsScreenPos BtlChrActorSetup BtlGetChrValue BtlSetChrValue,piVar6[0x6a] = (int)((fVar8 * 13.0) / 14.0);
+0x1ac,4,int:2 float:1,2,1,3,BtlChrScreenPos BtlGetChrValue BtlSetChrValue,fStack_8c = fStack_8c - *(float *)(iVar1 + 0x1ac);
+0x1b0,4,undefined4:4 float:1,2,3,3,ev_BtlCheckBtlPos2_finish BtlChrsSetup BtlChrHomeDistance,*(undefined4 *)(iVar3 + 0x1b0) = 0x3e4ccccd;
+0x1b4,4,int:1,0,1,1,BtlChrMoveTick,piVar14[0x6d] = (int)fStack_90;
+0x1b8,4,undefined4:1 int:1,0,2,1,MotBinEntry,*(undefined4 *)(param_1 + 0x1b8) = 0;
+0x1bc,1/4,undefined1:15 int:1 byte:1,11,6,13,BtlChrSwap BtlObjHomePos BtlMovePosCalc BtlObjSaveFormation BtlObjRestoreFormation BtlChrGet1bc,*(undefined1 *)(param_1 + 0x1c9) = *(undefined1 *)(param_1 + 0x1bc);
+0x1bd,1,undefined1:14 char:10,12,12,14,BtlChrSwap BtlChrsSetup BtlObjHomePos BtlPartyEscape BtlMovePosCalc BtlChrSpecialStart,*(undefined1 *)(param_1 + 0x1ca) = *(undefined1 *)(param_1 + 0x1bd);
+0x1be,1,undefined1:11 char:4 byte:2,9,8,12,BtlChrsSetup BtlObjHomePos BtlChrSwap BtlMovePosCalc BtlObjSaveFormation BtlObjRestoreFormation,*(undefined1 *)(param_1 + 0x1cb) = *(undefined1 *)(param_1 + 0x1be);
+0x1bf,1,undefined1:3 char:2 byte:1,4,2,5,BtlChrSwap BtlChrGet1bf BtlCommandMotionStart BtlGetChrValue BtlSetChrValue,uVar1 = *(undefined1 *)(iVar2 + 0x1bf);
+0x1c0,1,undefined1:3 byte:1,2,2,3,BtlChrSwap BtlPartySwapPending BtlSetChrValue,*(undefined1 *)(iVar8 + 0x1c0) = *(undefined1 *)(iVar8 + 0x1c9);
+0x1c1,1,undefined1:3,2,1,2,BtlChrSwap BtlPartySwapPending,*(undefined1 *)(iVar8 + 0x1c1) = *(undefined1 *)(iVar8 + 0x1ca);
+0x1c2,1,undefined1:3 byte:1,2,2,3,BtlChrSwap BtlPartySwapPending BtlSetChrValue,*(undefined1 *)(iVar8 + 0x1c2) = *(undefined1 *)(iVar8 + 0x1cb);
+0x1c4,1/4,byte:2 int:1,2,1,3,BtlChrState1c4 BtlGetChrValue BtlSetChrValue,bVar1 = *(byte *)(iVar2 + 0x1c4) & 7;
+0x1c5,1,char:9 undefined1:2 byte:2,10,3,11,BtlChrPos110 BtlMagicStartImpl BtlChrGet1c5 BtlChrPosHigh BtlChrPosHighB BtlChrPosHighC,uVar1 = *(undefined1 *)(iVar2 + 0x1c5);
+0x1c8,1/4,undefined1:14 char:13 int:3,20,11,26,BtlPartyPlace BtlChrEnter BtlChrCheckPos BtlChrsAllHome BtlObjActionClear BtlChrGet1c8,*(undefined1 *)(puVar3 + 0x72) = uVar1;
+0x1c9,1,undefined1:4 char:1 byte:1,3,3,6,BtlObjSaveFormation BtlObjRestoreFormation BtlChrSet1bc BtlChrSwap BtlGetChrValue BtlSetChrValue,*(undefined1 *)(param_1 + 0x1c9) = *(undefined1 *)(param_1 + 0x1bc);
+0x1ca,1,undefined1:3 char:2,2,3,5,BtlObjSaveFormation BtlObjRestoreFormation BtlChrSwap BtlChrSpecialStart BtlChrSpecialEnd,*(undefined1 *)(param_1 + 0x1ca) = *(undefined1 *)(param_1 + 0x1bd);
+0x1cb,1,undefined1:3 char:1 byte:1,3,2,5,BtlObjSaveFormation BtlObjRestoreFormation BtlChrSwap BtlGetChrValue BtlSetChrValue,*(undefined1 *)(param_1 + 0x1cb) = *(undefined1 *)(param_1 + 0x1be);
+0x1cc,1,undefined1:3 char:2,2,3,4,BtlChrSetHeight BtlChrsSetup ev_SetHeight_finish ev_BtlSetAppear_finish,*(undefined1 *)(iVar3 + 0x1cc) = 1;
+0x1cd,1,undefined1:7 char:5 byte:1,7,6,7,BtlChrHitPos BtlChrMotionRequest BtlChrHomePos BtlChrHeight BtlChrPlayMotion BtlGetChrValue,cVar1 = *(char *)(iVar4 + 0x1cd);
+0x1ce,1,undefined1:3 char:2 byte:1,2,4,6,BtlSetDamageMotion BtlChrDeathBegin BtlCommandTick BtlGetChrValue BtlSetChrValue BtlChrCounterCheck,*(undefined1 *)(iVar4 + 0x1ce) = *(undefined1 *)(iVar4 + 0x1cf);
+0x1cf,1,undefined1:5,1,4,4,BtlSetDamageMotion BtlChrDeathBegin BtlSetChrValue BtlChrCounterCheck,*(undefined1 *)(iVar4 + 0x1ce) = *(undefined1 *)(iVar4 + 0x1cf);
+0x1d0,1,byte:2 char:1 undefined1:1,1,3,4,BtlChrTargetDir BtlChrSet1fc BtlObjsSet1d0 BtlObjsResetForTurn,if (*(char *)(iVar1 + 0x1d0) == '\0') {
+0x1d1,1,char:13 undefined1:1,13,1,12,BtlObjHomePos BtlChrQuery BtlPartyPlace BtlChrActorSetup BtlChrValue1d4 BtlChrIdleKind,fVar9 = *(float *)(iVar4 + *(char *)(iVar4 + 0x1d1) * 4 + 0x1d4) - 0.7853982;
+0x1d2,1,char:1 undefined1:1,1,1,2,BtlMonstersIdle ev_BtlTurnTargets_finish,((*(char *)(iVar3 + 0xa84) == '\0' && (*(char *)(iVar3 + 0x1d2) == '\0')))) {
+0x1d4,4,undefined4:4 int:1,2,3,4,BtlChrSwap BtlWeaponActorSetup BtlPartyFacing ev_BtlTurnTargets_finish,piVar7[0x75] = *(int *)(iVar9 + 0x1d4);
+0x1d8,4,undefined4:6 float:1 int:1,3,5,6,BtlChrSwap BtlObjHomePos BtlWeaponActorSetup BtlPartyFacing BtlMonstersIdle ev_BtlTurnTargets_finish,*(float *)(param_1 + 0x1d8) = fVar9;
+0x1f4,4,undefined4:6 float:2,5,3,5,BtlChrHeight BtlChrSetHeight BtlChrHomePos BtlChrGet1f4 BtlChrsSetup,*(float *)(iVar5 + 4) = fVar6 + *(float *)(iVar4 + 500);
+0x1f8,4,float:1 undefined4:1 int:1,1,2,3,BtlChrSetHeight ev_SetHeight_finish ev_BtlSetAppear_finish,*(float *)(iVar1 + 500) = (DAT_00315638 - fVar2 * 0.5) + *(float *)(iVar1 + 0x1f8);
+0x1fc,4,undefined4:2,1,1,2,BtlChrTargetDir BtlChrSet1fc,uVar3 = *(undefined4 *)(iVar1 + 0x1fc);
+0x23c,1,byte:12 undefined1:1,10,3,7,BtlSetChrValue BtlGetChrValue BtlChrSetup BtlObjGet23c BtlChrFlag23cB1 BtlChrFlag23cB2,*(undefined1 *)(iVar32 + 0x23c) = *(undefined1 *)(iVar11 + 0x10);
+0x23d,,undefined:1,0,1,1,BtlChrSetup,*(undefined *)(iVar32 + 0x23d) = (&DAT_0031b8d8)[iVar27];
+0x23e,1,undefined1:3,2,1,3,BtlLoadWeapon BtlChrWeaponSetup BattleEndPartyUpdate,"iVar1 = FUN_001befe0(*(undefined1 *)(param_2 + 0x23e),0);"
+0x23f,1,undefined1:2,1,1,2,BtlChrWeaponSetup BattleEndPartyUpdate,*(undefined1 *)(iVar5 + 0x23f) = (&DAT_0031b8da)[iVar13];
+0x240,4,undefined4:13 int:8 uint:2,19,4,18,BtlOverdriveOnDeath BtlChrWeaponSetup BtlChrSetForm2ec BtlGetChrValue BtlMonsterLevelsClamp BtlChrSetup,"uVar2 = FUN_001b8178(*(undefined4 *)(iVar1 + 0x27c),0,*(undefined4 *)(iVar1 + 0x240));"
+0x244,4,undefined4:8 int:2,5,5,7,BtlChrSetForm2ec BtlChrWeaponSetup BtlMonsterLevelsClamp BtlChrSetup BtlChrField244 BtlGetChrValue,"uVar2 = FUN_001b8178(*(undefined4 *)(iVar1 + 0x280),0,*(undefined4 *)(iVar1 + 0x244));"
+0x248,4,undefined4:3 int:1,2,2,3,BtlChrSetForm2ec BtlChrSetup BtlChrWeaponSetup,*(undefined4 *)(iVar32 + 0x248) = *(undefined4 *)(iVar27 + 0x14);
+0x24c,4,undefined4:3 int:1,2,2,3,BtlChrSetForm2ec BtlChrSetup BtlChrWeaponSetup,*(undefined4 *)(iVar32 + 0x24c) = *(undefined4 *)(iVar27 + 0x18);
+0x250,4,undefined4:3 int:2,2,3,4,BtlChrSetup BtlCommandExecuteTargets BtlGetChrValue BtlSetChrValue,*(undefined4 *)(iVar32 + 0x250) = uVar5;
+0x254,1,undefined1:4 byte:1,2,3,5,BtlChrSetup BtlChrWeaponSetup BtlObjGet254 BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x254) = uVar9;
+0x255,1,undefined1:3 byte:1,1,3,4,BtlChrSetup BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x255) = uVar9;
+0x256,1,undefined1:4 byte:1,2,3,5,BtlChrSetup BtlChrWeaponSetup BtlChrField256 BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x256) = uVar9;
+0x257,1,undefined1:3 byte:1,1,3,4,BtlChrSetup BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 599) = uVar9;
+0x258,1/4,undefined1:7 byte:2 int:1,7,3,9,BtlMonsterStatsSetup BtlChrSetup BtlChrWeaponSetup BtlChrHpScaleSet BtlOrderKey BtlCommandPreview,*(undefined1 *)(iVar32 + 600) = uVar9;
+0x259,1,undefined1:3 byte:1,1,3,4,BtlChrSetup BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x259) = uVar9;
+0x25a,1,undefined1:3 byte:1,1,3,4,BtlChrSetup BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x25a) = uVar9;
+0x25b,1,undefined1:3 byte:1,1,3,4,BtlChrSetup BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar32 + 0x25b) = uVar9;
+0x25c,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8db)[iVar13] + (uint)*(byte *)(iVar5 + 0x25c),1,0xff);"
+0x25d,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8dc)[iVar13] + (uint)*(byte *)(iVar5 + 0x25d),1,0xff);"
+0x25e,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8dd)[iVar13] + (uint)*(byte *)(iVar5 + 0x25e),1,0xff);"
+0x25f,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8de)[iVar13] + (uint)*(byte *)(iVar5 + 0x25f),1,0xff);"
+0x260,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8df)[iVar13] + (uint)*(byte *)(iVar5 + 0x260),1,0xff);"
+0x261,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8e0)[iVar13] + (uint)*(byte *)(iVar5 + 0x261),1,0xff);"
+0x262,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8e1)[iVar13] + (uint)*(byte *)(iVar5 + 0x262),0,0xff);"
+0x263,1,byte:3,2,1,3,BtlChrWeaponSetup BtlGetChrValue BtlSetChrValue,"uVar3 = FUN_001b8178((uint)(byte)(&DAT_0031b8e2)[iVar13] + (uint)*(byte *)(iVar5 + 0x263),1,0xff);"
+0x264,2,ushort:29 undefined2:2,26,5,5,BtlSetChrValue BtlGetChrValue BtlChrSetup BtlChrFlag264b9 BtlChrMenuUsable,*(undefined2 *)(iVar32 + 0x264) = 0;
+0x266,1,undefined1:3 byte:2,2,3,4,BtlChrSetup BtlGetChrValue BtlSetChrValue BtlChrStartState,*(undefined1 *)(iVar32 + 0x266) = uVar9;
+0x267,1,char:11 undefined1:5 byte:1,14,3,10,BtlOverdriveOnDeath BtlOverdriveOnTurn BtlChrSetup BtlChrGet267 BattleEndPartyUpdate BtlGetChrValue,uVar1 = *(undefined1 *)(iVar2 + 0x267);
+0x268,1,undefined1:15 byte:11 char:1,14,13,15,BtlApplyResult BtlSetChrValue BtlChrSetup BtlChrPayCost BtlGetChrValue BtlOverdriveCharge,uVar1 = *(undefined1 *)(iVar2 + 0x268);
+0x269,1,undefined1:13 byte:7,17,3,13,BtlOverdriveCharge BtlChrSetup BtlApplyResult BtlGetChrValue BtlSetChrValue BtlChrGet269,uVar1 = *(undefined1 *)(iVar2 + 0x269);
+0x26a,1,undefined1:2,1,1,2,BtlChrMpSave BtlChrMpRestore,*(undefined1 *)(param_1 + 0x26a) = *(undefined1 *)(param_1 + 0x268);
+0x26b,1,undefined1:2 char:1,1,2,2,BtlChrMpRestore BtlChrMpSave,*(undefined1 *)(param_1 + 0x26b) = 1;
+0x26c,1,undefined1:7 char:2,3,6,4,BtlCommandValidate BtlMagicStartImpl BtlPartyHpScaleAll BtlCommandSpecialLoad,*(undefined1 *)(iVar2 + 0x26c) = 0;
+0x26d,1,undefined1:4 byte:1,2,3,4,BtlChrWeaponSetup BtlChrSetup BtlCommandUsableById BtlCommandPreview,*(undefined1 *)(iVar32 + 0x26d) = 1;
+0x26e,1,undefined1:4 byte:1 char:1,3,3,4,BtlChrSetup ev_Revivereinitialize_start BtlChrEnterMotion BtlObjGet26e,bVar1 = *(byte *)(iVar4 + 0x26e);
+0x26f,1,undefined1:11 byte:2,3,10,6,BtlChrEnterMotion BtlChrSetup ev_Revivereinitialize_start BtlObjGet26f BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar4 + 0x26f) = (undefined1)DAT_00643d7c;
+0x270,1,byte:4,3,1,4,BtlLinkedClearAll BtlAutoCommandPick BtlGetChrValue BtlSetChrValue,if (((*(ushort *)(iVar1 + 0x2b2) >> 10 & 1) != 0) && (*(byte *)(iVar1 + 0x270) == param_1)) {
+0x271,1,undefined1:4 char:2,2,4,2,BtlChrLinkedReturn BtlChrSetup,*(undefined1 *)(iVar32 + 0x271) = 0xff;
+0x272,1,undefined1:4 char:4 byte:1,4,5,5,BtlChrLinkedReturn BtlChrSetup BtlObjFlag2b2b11 BtlChrLinkedCheck BtlChrMotionSpeedUpdate,*(undefined1 *)(iVar32 + 0x272) = 0xff;
+0x273,1,undefined1:4,1,3,3,BtlChrWeaponSetup BtlChrSetup BtlCommandPreview,*(undefined1 *)(iVar32 + 0x273) = 0x10;
+0x274,1,char:3 byte:3 undefined1:2,4,4,5,BtlCounterCommandQueue BtlChrSetup BtlGetChrValue BtlSetChrValue BtlDamageNumbersDraw,*(undefined1 *)(iVar32 + 0x274) = 0;
+0x275,1,byte:3 undefined1:2,2,3,4,BtlChrSetup BtlGetChrValue BtlSetChrValue BtlDamageNumbersDraw,*(undefined1 *)(iVar32 + 0x275) = uVar9;
+0x276,1,undefined1:2 char:1,1,2,2,BtlDamageModify BtlDeathItemRule,"if ((*(char *)(param_1 + 0x276) != '\0') && (*(undefined1 *)(param_1 + 0x276) = 0, param_4 != 0)"
+0x277,1,char:2 byte:2,3,1,4,BtlAutoCommandPick BtlGetChrValue BtlSetChrValue ev_PerformCommand_finish,if (*(char *)(param_2 + 0x277) != '\0') {
+0x278,4,undefined4:1,0,1,1,BtlChrSetup,*(undefined4 *)(iVar32 + 0x278) = *(undefined4 *)(&DAT_0031b8c0 + iVar27);
+0x27c,4,undefined4:25 int:14 uint:1,24,16,26,BtlChrSetup BtlMonsterLevelsClamp BtlChrWeaponSetup DbgPartyHp1 DbgMonstersHp1 BattleEndPartyUpdate,"uVar2 = FUN_001b8178(*(undefined4 *)(iVar1 + 0x27c),0,*(undefined4 *)(iVar1 + 0x240));"
+0x280,4,undefined4:13 int:6,12,7,12,BtlChrSetup BtlMonsterLevelsClamp BtlChrWeaponSetup BtlChrPayCost BtlCommandUsable BtlChrSetForm2ec,"uVar2 = FUN_001b8178(*(undefined4 *)(iVar1 + 0x280),0,*(undefined4 *)(iVar1 + 0x244));"
+0x284,1,char:2 undefined1:1,1,2,1,BtlChrWeaponSetup,*(undefined1 *)(iVar5 + 0x284) = 0;
+0x285,1,byte:4 undefined1:2,3,3,4,BtlChrWeaponSetup BtlChrSetup BtlCommandUsableById BtlWeaponEffectsSetup,*(undefined1 *)(iVar32 + 0x285) = 0;
+0x286,1,byte:14 undefined1:3,12,5,5,BtlSetChrValue BtlGetChrValue BtlChrWeaponSetup BtlChrSetup BtlObjGet286,*(undefined1 *)(iVar32 + 0x286) = *(undefined1 *)(iVar27 + 0x2b);
+0x287,1,byte:14 undefined1:3,12,5,5,BtlSetChrValue BtlGetChrValue BtlChrWeaponSetup BtlChrSetup BtlObjGet287,*(undefined1 *)(iVar32 + 0x287) = *(undefined1 *)(iVar27 + 0x2c);
+0x288,1,byte:14 undefined1:3,12,5,5,BtlSetChrValue BtlGetChrValue BtlChrWeaponSetup BtlChrSetup BtlObjGet288,*(undefined1 *)(iVar32 + 0x288) = *(undefined1 *)(iVar27 + 0x2d);
+0x289,1,byte:14 undefined1:3,12,5,5,BtlSetChrValue BtlGetChrValue BtlChrWeaponSetup BtlChrSetup BtlObjGet289,*(undefined1 *)(iVar32 + 0x289) = uVar9;
+0x295,1,char:1,1,0,1,BtlCommandPreview,if (*(char *)(iVar19 + 0x295) == '\0') goto LAB_001c71d8;
+0x2a1,1,char:1,1,0,1,BtlCommandPreview,if (*(char *)(iVar19 + 0x2a1) == '\0') goto LAB_001c7104;
+0x2a2,1,char:1,1,0,1,BtlCommandPreview,if (*(char *)(iVar19 + 0x2a2) == '\0') goto LAB_001c7140;
+0x2ae,1,byte:2,2,0,1,BtlCommandPreview,bVar8 = *(byte *)(iVar19 + 0x2ae);
+0x2af,1,byte:2,2,0,1,BtlCommandPreview,uVar14 = (uint)*(byte *)(iVar19 + 0x2af);
+0x2b0,2,ushort:2 undefined2:1,1,2,1,BtlChrWeaponSetup,*(undefined2 *)(iVar5 + 0x2b0) = 0;
+0x2b2,2,ushort:85 undefined2:5 short:2,73,19,35,BtlSetChrValue BtlGetChrValue BtlApplyResult BtlChrLinkedReturn BtlChrSetup BtlCommandExecute,uVar1 = *(ushort *)(iVar2 + 0x2b2) >> 3 & 1;
+0x2b4,1/2/4,char:10 uint:2 byte:2,16,1,13,BtlGetChrValue BtlChrCounterCheck BtlChrHomePos BtlChrHeight BtlChrHpStateUpdate BtlChrCanAct,if (*(char *)(iVar4 + 0x2b4) == '\0') {
+0x2b5,1,char:3 byte:2 undefined1:1,5,1,5,BtlChrCounterCheck BtlCommandUsable BtlApplyResult BtlGetChrValue BtlSetChrValue,"if (((uVar2 >> 0x11 & 1) == 0) || (uVar5 = 0xffffffffffffffff, *(char *)(iVar1 + 0x2b5) == '\0')"
+0x2b6,1,byte:2 char:2 undefined1:1,4,1,4,BtlChrCounterCheck BtlApplyResult BtlGetChrValue BtlSetChrValue,uVar11 = *(undefined1 *)(iVar16 + 0x2b6);
+0x2b7,1,byte:2 char:1,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)((int)piVar11 + 0x2b7);
+0x2b8,1/2,byte:2 ushort:1,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)(piVar11 + 0xae);
+0x2b9,1,char:2 byte:2,3,1,3,BtlGetChrValue BtlCommandReactions BtlSetChrValue,((*(char *)(iVar10 + 0x2b9) != '\0' || ((*(ushort *)(iVar10 + 0x2d8) >> 5 & 1) != 0)))) {
+0x2ba,1,byte:2 char:1,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)((int)piVar11 + 0x2ba);
+0x2bb,1,byte:2 char:1,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)((int)piVar11 + 699);
+0x2bc,1/4,byte:2 int:1,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)(piVar11 + 0xaf);
+0x2bd,1,byte:3,2,1,2,BtlGetChrValue BtlSetChrValue,uVar10 = (ulong)*(byte *)((int)piVar11 + 0x2bd);
+0x2be,1,char:7 byte:2,8,1,6,BtlChrStatusMasksBuild BtlApplyResult BtlSetChrValue BtlGetChrValue BtlChrDamageTick BtlChrPendingDamage,cVar1 = *(char *)(param_1 + 0x2be);
+0x2bf,1,char:8 undefined1:7 byte:2,16,1,12,BtlChrStatusMasksBuild BtlMonsterStatsSetup BtlCommandPreview BtlChrMotionSpeedUpdate BtlGetChrValue BtlMenuCursorBuild,auStack_f0[iVar9] = *(undefined1 *)(iVar4 + 0x2bf);
+0x2c0,1/4,undefined1:7 char:3 byte:2,11,2,11,BtlChrStatusMasksBuild BtlMonsterStatsSetup BtlMenuCursorBuild BtlCommandPreview BtlChrMotionSpeedUpdate BtlChrStatusVisualFlag,auStack_d0[iVar9] = *(undefined1 *)(iVar4 + 0x2c0);
+0x2c2,2,ushort:73 undefined2:5 short:3,67,14,27,BtlSetChrValue BtlGetChrValue BtlChrDamageTick BtlApplyResult BtlOverdriveCharge BtlChrStatusMasksBuild,*(undefined2 *)(iVar4 + 0x2c2) = 0;
+0x2c4,2,ushort:2 short:1,2,1,2,BtlChrStatusMasksBuild BtlChrStatusApplyMasks,uVar11 = (uint)*(ushort *)(param_1 + 0x2c4);
+0x2d4,2,ushort:2 short:1,2,1,2,BtlChrStatusMasksBuild BtlChrStatusApplyMasks,uVar5 = (uint)*(ushort *)(param_1 + 0x2d4);
+0x2d6,2,ushort:6 undefined2:2,4,4,4,BtlChrStatusMasksBuild BtlChrStatusApplyMasks BtlChrSetup BtlChrWeaponSetup,*(undefined2 *)(iVar32 + 0x2d6) = 0;
+0x2d8,2,ushort:5 undefined2:1,3,3,4,BtlChrStatusMasksBuild BtlChrWeaponSetup BtlChrStatusApplyMasks BtlCommandReactions,*(undefined2 *)(iVar5 + 0x2d8) = 0;
+0x2da,2,ushort:12 undefined2:2,10,4,5,BtlChrStatusMasksBuild BtlChrDamageTick BtlChrStatusApplyMasks BtlChrSetup BtlChrWeaponSetup,*(undefined2 *)(iVar32 + 0x2da) = 0;
+0x2dc,2,ushort:4 undefined2:2,3,3,3,BtlChrWeaponSetup BtlChrStatusMasksBuild BtlChrSetup,*(undefined2 *)(iVar32 + 0x2dc) = *(undefined2 *)(iVar27 + 0x48);
+0x2de,2,ushort:4 undefined2:2,3,3,3,BtlChrWeaponSetup BtlChrStatusMasksBuild BtlChrSetup,*(undefined2 *)(iVar32 + 0x2de) = *(undefined2 *)(iVar27 + 0x4a);
+0x2e0,2,ushort:4 undefined2:2,3,3,3,BtlChrWeaponSetup BtlChrStatusMasksBuild BtlChrSetup,*(undefined2 *)(iVar32 + 0x2e0) = uVar2;
+0x2e2,2,ushort:3 undefined2:2,2,3,3,BtlChrWeaponSetup BtlChrSetup BtlChrStatusMasksBuild,*(undefined2 *)(iVar32 + 0x2e2) = 0;
+0x2e4,2,ushort:3 undefined2:2,2,3,3,BtlChrWeaponSetup BtlChrSetup BtlChrStatusMasksBuild,*(undefined2 *)(iVar32 + 0x2e4) = 0;
+0x2e6,2,ushort:3 undefined2:2,2,3,3,BtlChrWeaponSetup BtlChrSetup BtlChrStatusMasksBuild,*(undefined2 *)(iVar32 + 0x2e6) = 0;
+0x2e8,1,undefined1:3 char:1,1,3,3,BtlChrWeaponSetup BtlChrSetup BtlChrStatusMasksRefresh,*(undefined1 *)(iVar32 + 0x2e8) = 0;
+0x2e9,1,undefined1:1 char:1 byte:1,1,2,3,BtlChrGet2e9 BtlChrHpStateUpdate BtlSetChrValue,uVar1 = *(undefined1 *)(iVar2 + 0x2e9);
+0x2ea,1,undefined1:3 byte:2 char:1,3,3,3,BtlChrHpStateUpdate BtlChrStatusMasksBuild BtlChrStatusMasksRefresh,if (*(byte *)(param_1 + 0x2ea) - 1 < 2) {
+0x2eb,1,byte:1 char:1,1,1,2,BtlChrStatusMasksBuild BtlChrStatusMasksRefresh,*(byte *)(param_1 + 0x2eb) = *(byte *)(param_1 + 0x2ea);
+0x2ec,1,byte:5 char:1,5,1,3,BtlChrSetForm2ec BtlOverdriveCharge BtlCommandMpCost,if ((*(byte *)(iVar4 + 0x2ec) >> 2 & 1) == 0) {
+0x2ed,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2ed);
+0x2ee,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2ee);
+0x2ef,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2ef);
+0x2f0,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xbc);
+0x2f1,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f1);
+0x2f2,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f2);
+0x2f3,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f3);
+0x2f4,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xbd);
+0x2f5,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f5);
+0x2f6,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f6);
+0x2f7,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f7);
+0x2f8,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xbe);
+0x2f9,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2f9);
+0x2fa,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2fa);
+0x2fb,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2fb);
+0x2fc,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xbf);
+0x2fd,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2fd);
+0x2fe,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2fe);
+0x2ff,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x2ff);
+0x300,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xc0);
+0x301,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x301);
+0x302,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x302);
+0x303,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x303);
+0x304,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)(piVar11 + 0xc1);
+0x305,1,byte:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x305);
+0x306,2,ushort:34 undefined2:3,32,5,5,BtlSetChrValue BtlGetChrValue BtlChrWeaponSetup BtlChrSetup BtlObjGet306,*(undefined2 *)(iVar32 + 0x306) = *(undefined2 *)(iVar27 + 0x4e);
+0x308,1,byte:10 char:7 undefined1:5,10,12,12,BtlMonsterStatsSetup BtlTurnOrderBuild BtlCommandPreview BtlReactionRun BtlPartyHpScaleAll BtlMenuCursorBuild,*puVar6 = (uint)*(byte *)(iVar4 + 0x308);
+0x309,1,byte:5 undefined1:2 char:2,7,2,5,BtlMonsterStatsSetup BtlObjGet309 BtlChrRevive BtlTurnOrderBuild ev_Revivereinitialize_start,return *(undefined1 *)(iVar1 + 0x309);
+0x310,2,ushort:1,1,0,1,BtlChrCommandState,bVar1 = (*(ushort *)(iVar3 + 0x310) & uVar4) != 0;
+0x33c,2,ushort:1,1,0,1,BtlChrCommandState,if ((*(ushort *)(iVar3 + 0x33c) & uVar4) == 0) {
+0x368,2,ushort:37,35,2,8,BtlSetChrValue BtlGetChrValue BtlMonsterStatsSetup BtlCommandMpCost BtlApplyResult BtlDamageModify,if ((*(ushort *)(iVar3 + 0x368) >> 1 & 1) == 0) {
+0x36a,2,ushort:12,12,0,6,BtlChrSetForm2ec BtlStealItem BtlSetChrValue BtlOverdriveCharge BtlGetChrValue BtlExpShare,if ((*(ushort *)(param_1 + 0x36a) >> 8 & 1) == 0) {
+0x36c,2,ushort:7,5,2,3,BtlSetChrValue BtlGetChrValue BtlCommandExecuteTargets,else if ((*(ushort *)(iVar17 + 0x36c) >> 2 & 1) == 0) {
+0x372,2,undefined2:3 short:1,2,2,3,BtlChrSetup BtlApplyFollowUp BtlAutoCommandPick,*(undefined2 *)(iVar32 + 0x372) = 0x3000;
+0x374,2,undefined2:4,1,3,2,BtlChrSetup BtlMenuCursorMemory,*(undefined2 *)(iVar32 + 0x374) = 0x3021;
+0x376,1,undefined1:1,0,1,1,BtlCommandExecute,*(undefined1 *)(iVar12 + 0x376) = 1;
+0x377,1,char:5 byte:2,5,2,3,AddCommandImpl BtlChrCommandsBuild RemoveCommandImpl,if (*(char *)(iStack_ac + 0x377) != '\0') {
+0x378,1,undefined1:6 byte:3 char:1,3,7,6,BtlCommandTick BtlChrPayCost BtlPartyHpScaleAll BtlCommandValidate BtlGetChrValue BtlSetChrValue,*(char *)(iVar2 + 0x378) = (char)iVar4;
+0x379,1,undefined1:5 byte:4 char:2,4,7,7,BtlChrPayCost BtlCommandStepRecords BtlPartyHpScaleAll BtlCommandValidate BtlCommandTick BtlGetChrValue,*(byte *)(iVar2 + 0x379) = bVar6;
+0x37a,1,byte:2 char:1,2,1,3,BtlCommandMpCost BtlGetChrValue BtlSetChrValue,if (*(char *)(iVar4 + 0x37a) == '\0') {
+0x37b,1,byte:2 char:1 undefined1:1,2,2,3,BtlCommandStepRecords BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + *(byte *)((int)piVar11 + 0x37b);
+0x37c,1,char:3 undefined1:2 byte:2,4,3,5,BtlCommandExecute BtlChrCheckDeath BattleStartSequence BtlGetChrValue BtlSetChrValue,"if ((*(char *)(iVar7 + 0x37c) != '\0') && (lVar6 = FUN_001d8458(param_2), lVar6 != 0)) {"
+0x37d,1,undefined1:4 char:3 byte:2,3,6,7,BtlChrSetup BtlPartyLeaveForAeon BtlChrField37d BtlGetChrValue BtlSetChrValue BtlChrMotionRequest_w,*(undefined1 *)(iVar32 + 0x37d) = 0xff;
+0x37e,1,undefined1:7 char:3 byte:2,4,8,6,BtlChrDamageTick BtlTurnOrderBuild BtlChrStatusMasksBuild BtlApplyResult BtlSetChrValue BtlChrPendingDamage,*(undefined1 *)(param_1 + 0x37e) = 0;
+0x37f,1,undefined1:3 char:1,1,3,3,BtlChrSetup BtlCommandReactions BtlChrsReturnHome,*(undefined1 *)(iVar32 + 0x37f) = 0xff;
+0x380,1,undefined1:6 char:5 byte:1,6,6,9,BtlMovePosAround BtlChrSetup BtlFormationPos BtlChrIdleKind BtlChrsSetup BtlCommandReactions,if (*(char *)(iVar8 + 0x380) != -1) {
+0x382,2,undefined2:3,1,2,2,BtlChrSetup BtlChrCheckDeath,*(undefined2 *)(iVar32 + 0x382) = 0;
+0x384,1,char:2 undefined1:2 byte:1,2,3,4,BtlChrSetup BtlChrCannotAct BattleEndPartyUpdate BtlPartyChangeCheck,"(*(char *)(iVar1 + 0xa85) != '\0')) || (uVar2 = 0, *(char *)(iVar1 + 900) != '\0')) {"
+0x385,1,undefined1:2 char:1,1,2,2,BtlChrSetup BtlPartyChangeCheck,*(undefined1 *)(iVar32 + 0x385) = *(undefined1 *)(iVar11 + 0x2b);
+0x386,1,char:3 undefined1:1,3,1,2,BtlSetDamageMotion BtlTurnEndAll,cVar3 = *(char *)(iVar4 + 0x386);
+0x387,1,undefined1:2 byte:2,1,3,3,BtlCommandExecuteTargets BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar17 + 0x387) = (undefined1)uStack_cc;
+0x388,1,undefined1:2 char:1,1,2,2,BtlApplyFollowUp BtlApplyResult,*(undefined1 *)(iVar2 + 0x388) = 0;
+0x389,1,undefined1:5 char:2,2,5,5,BtlChrHomePos BtlApplyFollowUp BtlCommandReactions BtlApplyResult BtlChrCheckDeath,cVar1 = *(char *)(iVar4 + 0x389);
+0x38a,1,char:2 undefined1:2,2,2,4,BtlCommandValidate BtlCommandTargetsBuild BtlCommandRetarget BtlComboFind,if (*(char *)(iVar2 + 0x38a) == '\0') {
+0x38b,1,byte:3 undefined1:2,2,3,4,BtlCommandExecute BtlPartyPlace BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar5 + 0x38b) = 0;
+0x38c,1,char:2 byte:2 undefined1:1,3,2,3,BtlCommandTick BtlGetChrValue BtlSetChrValue,cVar9 = *(char *)(iVar15 + 0x38c);
+0x38d,1,undefined1:5 byte:3,4,4,5,BtlChrSetup BtlSetChrValue BtlReactionValue BtlGetChrValue BtlObjGet38d,*(undefined1 *)(iVar32 + 0x38d) = 0x32;
+0x390,4,undefined4:3,0,3,2,BtlChrSetup BtlCommandPreview,*(undefined4 *)(iVar32 + 0x390) = uVar3;
+0x394,4,undefined4:3,0,3,2,BtlChrSetup BtlCommandPreview,*(undefined4 *)(iVar32 + 0x394) = uVar4;
+0x398,4,uint:1,0,1,1,BtlCommandPreview,*(uint *)(iVar16 + 0x398) = (uint)*(byte *)(iVar16 + 0x308);
+0x39c,4,uint:3 undefined4:1,2,2,2,BtlAffectionAdd BtlTurnEndAll,*(undefined4 *)((int)uVar2 + 0x39c) = 0;
+0x3a0,4,int:4,3,1,2,BtlOverdriveOnDeath BtlChrDamageEstimate,*(int *)((int)param_1 + 0x3a0) = (int)lVar2;
+0x3a4,4,int:1,0,1,1,BtlStatusEffectsRefresh,piVar3[0xe9] = iVar5;
+0x3a8,4,undefined4:3 int:3,1,5,3,BtlStatusEffectsRefresh BtlChrSetup BtlChrEnter,puVar3[0xea] = 0xffffffff;
+0x3ac,1,byte:2 bool:1 char:1,1,4,4,BtlChrCheckDeath BtlChrRevive BtlGetChrValue BtlSetChrValue,*(bool *)(iVar7 + 0x3ac) = cVar8 == '\x02';
+0x3ad,1,char:4 undefined1:1,4,1,4,BtlChrCheckDeath BtlChrRevive BtlDeathEffect BattleRewardsCompute,if (*(char *)(iVar7 + 0x3ad) == '\0') {
+0x3ae,1,char:2,1,1,2,BtlChrCheckDeath BattleStateTick,*(char *)(iVar7 + 0x3ae) = cVar8;
+0x3b4,4,int:1,1,0,1,BattleRewardsCompute,SQRT((float)*(int *)(param_2 + 0x3b4)) * 0.0625 *
+0x3b8,4,undefined4:4 float:1,2,3,2,BtlOverdriveCharge BtlChrSetup,*(undefined4 *)(iVar32 + 0x3b8) = 0x3f800000;
+0x3bc,1/4,int:1 byte:1 char:1,2,1,3,BtlGetChrValue BtlSetChrValue BtlChrDamageTick,uVar12 = uVar12 + (int)(char)piVar11[0xef];
+0x3be,2,undefined2:2 short:2 ushort:1,2,3,2,BtlStealResult BtlChrSetup,*(undefined2 *)(iVar32 + 0x3be) = 0xff;
+0x3cc,1,undefined1:2 char:1,1,2,3,BtlReactionValue ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,if (*(char *)(param_2 + 0x3cc) != '\0') {
+0x3cd,1,undefined1:2 byte:1,1,2,3,BtlReactionValue ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,uVar2 = *(byte *)(param_2 + 0x3cd) & 1;
+0x3ce,1,undefined1:4 char:3,3,4,6,BtlSendMenu BtlCommandTick BtlCounterCommandQueue BtlChrSwap BtlChrDamageTick BtlChrPendingDamage,*(undefined1 *)(iVar7 + 0x3ce) = 0;
+0x3cf,1,char:3 undefined1:2,3,2,3,BtlCommandTick BtlCommandUseItem BtlComboFind,cVar4 = *(char *)(iVar15 + 0x3cf);
+0x3d0,1,byte:2 char:1,2,1,3,BtlChrScreenPos BtlGetChrValue BtlSetChrValue,if (((*(char *)(iVar1 + 0x3d0) != '\0') && (*(char *)(iVar1 + 0x3d1) != '\0')) &&
+0x3d1,1,undefined1:3 byte:2 char:1,2,4,5,BtlChrSetup BtlChrScreenPos BtlObjsResetForTurn BtlGetChrValue BtlSetChrValue,if (((*(char *)(iVar1 + 0x3d0) != '\0') && (*(char *)(iVar1 + 0x3d1) != '\0')) &&
+0x3de,1,undefined1:2,0,2,2,ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,*(undefined1 *)(iVar5 + 0x3de) = uVar2;
+0x3df,1,undefined1:2,0,2,2,ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,*(undefined1 *)(iVar5 + 0x3df) = uVar2;
+0x3e0,1,undefined1:2,0,2,2,ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,*(undefined1 *)(iVar5 + 0x3e0) = uVar3;
+0x3e1,1,undefined1:2,0,2,2,ev_IncreaseMagusMotivationAndOverdrive_finish ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase_finish,*(undefined1 *)(iVar5 + 0x3e1) = uVar3;
+0x42c,1,undefined1:1,0,1,1,ReelsResult,*(undefined1 *)(iVar5 + 0x42c) = 0;
+0x42d,1,undefined1:1,0,1,1,ReelsResult,*(undefined1 *)(iVar5 + 0x42d) = 0;
+0x42e,1,char:1 byte:1,2,0,2,BtlChrCmdCheck ReelsResult,if (*(char *)(iVar2 + 0x42e) == param_1) {
+0x42f,1,char:2,2,0,2,BtlChrCmdCheck ReelsResult,if (*(char *)(iVar2 + 0x42f) == cVar1) {
+0x441,1,undefined1:1,1,0,1,BtlChrCmdCheck,return *(undefined1 *)(iVar2 + 0x441);
+0x9dc,1,undefined1:2 char:2,2,2,3,BtlOverdriveResult BtlChrCmdRestart BtlChrCmdPending,*(undefined1 *)(iVar1 + 0x9dc) = 1;
+0x9dd,1,undefined1:1,0,1,1,BtlChrCmdRestart,*(undefined1 *)(iVar1 + 0x9dd) = 0;
+0x9de,1,undefined1:2,0,2,1,BtlOverdriveApply,*(undefined1 *)(iStack_cc + 0x9de) = 1;
+0x9e0,4,int:1,0,1,1,BtlOverdriveResult,*(int *)(iVar3 + 0x9e0) = (int)param_4;
+0x9e4,4,float:1,0,1,1,BtlOverdriveResult,*(float *)(iVar3 + 0x9e4) = param_1;
+0x9e8,4,undefined4:1,0,1,1,BtlOverdriveResult,*(undefined4 *)(iVar3 + 0x9e8) = param_2;
+0x9ec,4,int:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + piVar11[0x27b];
+0x9f0,4,int:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + piVar11[0x27c];
+0x9f4,4,int:2,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + piVar11[0x27d];
+0xa78,4,undefined4:19 int:11 uint:7,26,11,24,BtlCommandTick BtlCommandExecute BtlMovePosCalc BtlMagicEffectTick BtlBallSplineMove BtlPartyHpScaleAll,uVar7 = *(uint *)(iVar2 + 0xa78);
+0xa7c,4,uint:1 undefined4:1,1,1,2,BtlTargetMask BtlCommandTick,uVar7 = *(uint *)(iVar2 + 0xa7c);
+0xa80,1/4,char:44 undefined1:13 uint:12,64,11,41,BtlTargetMask BtlMenuCommandsBuild BtlGetChrValue BtlTargetsByRule BattleLoadStep BtlMonsterStatsSetup,if (*(char *)(iVar5 + 0xa80) == '\0') {
+0xa81,1,undefined1:3,1,2,2,BtlPartyListsSwap BtlPartyLeaveForAeon,*(undefined1 *)(iVar1 + 0xa81) = *(undefined1 *)(iVar1 + 0xa80);
+0xa82,1,char:1 byte:1,1,1,2,BtlGetChrValue BtlSetChrValue,uVar12 = uVar12 + (int)*(char *)((int)piVar11 + 0xa82);
+0xa83,1,undefined1:2 char:1,1,2,2,BtlChrSwap BtlChrCounterCheck,*(undefined1 *)(iVar8 + 0xa83) = 1;
+0xa84,1/4,char:23 uint:7 undefined1:4,33,4,34,BtlChrCheckDeath BtlTurnOrderBuild BtlCommandMotionStart BtlChrFlagA84 BtlChrPos110 BtlChrHomePos,if (*(char *)(iVar1 + 0xa84) == '\0') {
+0xa85,1,char:30 undefined1:3 byte:1,30,4,13,BtlTargetMask BtlMenuCommandsBuild BtlTargetsByRule BtlChrDeathStart BtlChrShowAfterRevive BtlChrSwap,if (((*(char *)(iVar2 + 0xa80) != '\0') && (*(char *)(iVar2 + 0xa85) == '\0')) &&
+0xa86,1,char:18 undefined1:2 byte:1,19,2,19,BtlChrActorSetup BattleStateTick BtlChrEnter BtlChrA86 BtlObjsResetForTurn BtlCommandExecuteTargets,if (*(char *)((int)puVar3 + 0xa86) == '\0') {
+0xa87,1,undefined1:2 char:1,1,2,3,BtlObjsResetForTurn BtlChrCheckDeath BtlChrRevive,if ((((*(char *)((int)piVar4 + 0xa86) != '\0') && (*(char *)((int)piVar4 + 0xa87) == '\0')) &&
+0xa88,1,undefined1:10 char:2,2,10,6,BtlCommandExecuteTargets BtlChrCheckDeath BtlChrDeathStart BtlChrRevive BtlChrDamageTick BtlChrStartState,*(undefined1 *)(iVar14 + 0xa88) = 0;
+0xa89,1,char:3 undefined1:1 byte:1,3,2,5,BtlChrsSetup BtlPartyReadyCount BattleStateTick BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xa89) = 1;
+0xa8a,1,undefined1:1 char:1 byte:1,1,2,3,BtlChrsSetup BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xa8a) = 1;
+0xa8b,1,char:2 undefined1:1,1,2,3,BtlChrsSetup BtlChrCannotAct CommandDisableSet,*(undefined1 *)(iVar3 + 0xa8b) = 1;
+0xa8e,1,char:3 undefined1:2 byte:1,3,3,4,BtlChrsSetup BtlTurnOrderBuild BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xa8e) = 1;
+0xa8f,1,char:3 undefined1:2 byte:1,3,3,5,BtlChrsSetup BtlChrEnterMotion BtlMenuCursorBuild BtlGetChrValue BtlSetChrValue,if (*(char *)(iVar4 + 0xa8f) != '\0') {
+0xa90,1/4,undefined1:2 char:2 int:1,3,3,4,BtlChrsSetup BtlMenuCommandsBuild BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xa90) = 1;
+0xa91,1,undefined1:3 char:3 byte:1,4,3,6,BtlChrsSetup BtlChrGeta91 BtlTargetsAlive BtlGetChrValue BtlSetChrValue BtlTargetsByRule,uVar1 = *(undefined1 *)(iVar2 + 0xa91);
+0xa92,1,undefined1:2 char:1 byte:1,2,2,4,BtlChrGeta92 BtlGetChrValue BtlSetChrValue ev_BtlSetEventChrFlag_finish,uVar1 = *(undefined1 *)(iVar2 + 0xa92);
+0xa93,1,undefined1:3 char:2 byte:1,3,3,5,BtlChrsSetup BtlChrA93 BtlTargetMaskFilterA93 BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar3 + 0xa93) = 1;
+0xa94,1/4,undefined1:7 byte:6 uint:3,13,3,10,BtlChrPosCheck BtlCommandTick BtlReactionRun BtlActionQueueEntry BtlActionQueueIsFirst BtlChrsSetup,*(undefined1 *)(iVar3 + 0xa94) = 0xff;
+0xa95,1,byte:9 undefined1:5,11,3,9,BtlCommandTick BtlComboFind BtlChrStatsPtr BtlChrQueuePtr BtlChrQueued BtlChrsSetup,*(undefined1 *)(iVar3 + 0xa95) = 0xff;
+0xa96,1,char:8,5,3,4,BtlTurnOrderBuild BtlActionQueuePush BtlReactionQueueAdd BtlReactionRun,if (((((*(char *)(iVar1 + 0xa96) == '\0') && (*(char *)(iVar1 + 0xa80) != '\0')) &&
+0xa97,1,char:10,7,3,6,BtlComboFind BtlActionQueueAdd BtlActionQueueAddB BtlChrHomePos BtlChrHeight BtlChrDirFlag,if (*(char *)(iVar4 + 0xa97) == '\0') {
+0xa98,1,undefined1:4,2,2,4,BtlCommandExecuteTargets BtlTurnOrderBuild BtlReactionRun BtlPartyHpScaleAll,*(undefined1 *)(iVar17 + 0xa98) = uVar3;
+0xa99,1,undefined1:1 char:1,0,2,2,BattleStartSequence BtlCommandTick,*(undefined1 *)(iVar10 + 0xa99) = 0;
+0xa9a,1,char:5 undefined1:4 byte:2,6,5,5,BtlCommandExecute BattleStartSequence BtlCommandTick BtlMagicEffectTick BtlPrayEffectSend,bVar4 = *(byte *)(iVar10 + 0xa9a);
+0xa9b,1,char:2 byte:2,2,2,3,BtlStealItem BtlGetChrValue BtlSetChrValue,cVar1 = *(char *)((int)param_2 + 0xa9b);
+0xa9c,1/4,undefined1:1 int:1 byte:1,1,2,3,BtlChrRevive BtlGetChrValue BtlSetChrValue,*(undefined1 *)(iVar1 + 0xa9c) = 0;
+0xa9d,1,char:11 undefined1:4,8,7,14,BtlMovePosCalc BtlTargetMask BtlCommandReactions BtlApplyResult BtlSetDamageMotion BtlCommandMotionStart,uVar6 = (uint)*(char *)(iVar2 + 0xa9d);
+0xa9e,1,char:1 undefined1:1,1,1,2,BtlChrCheckDeath BattleStateTick,*(char *)(iVar7 + 0xa9e) = (char)param_1;
+0xa9f,1,undefined1:1,0,1,1,BtlSetDamageMotion,*(undefined1 *)(iVar4 + 0xa9f) = *(undefined1 *)(iVar4 + 0xa9d);
+0xaa0,1,undefined1:12 char:9,9,12,8,BtlCommandTick BattleStartSequence BtlTargetMask BtlTurnState BtlChrStartPos OverrideAttemptedCommandImpl,"(iVar3 = FUN_001b3778(DAT_00316218), *(char *)(iVar3 + 0xaa0) != '\0')) {"
+0xaa1,1,char:3 byte:1,3,1,4,BtlCommandTick BtlChrBeginCommand ev_IsCounterattackAllowed_finish ev_BtlGetNormalAttack_finish,*(byte *)(iVar15 + 0xaa1) = bVar13;
+0xaa2,1,undefined1:9 char:1,2,8,8,BtlQueueAutoCommand BtlChrMotionRequest BattleStartSequence BtlCommandTick BtlChrMotionHoldClear BtlCommandExecute,if ((*(char *)(iVar10 + 0xaa2) != '\0') ||
+0xaa3,1,undefined1:2,1,1,2,BtlChrsSetup BtlSendCommandPick,*(undefined1 *)(iVar13 + 0xaa3) = 1;
+0xaa4,1,undefined1:3 char:2,1,4,2,BtlCommandTick BtlCommandBeginByKind,*(char *)(iVar15 + 0xaa4) = (char)uStack_ac;
+0xaa5,1,undefined1:1 char:1,1,1,2,BtlMonsterLoadOne BtlScriptRequest,*(undefined1 *)(iVar7 + 0xaa5) = (undefined1)DAT_00643d70;
+0xaa6,1,undefined1:1 char:1,1,1,2,BtlMonsterLoadOne BtlScriptEntryFind,*(undefined1 *)(iVar7 + 0xaa6) = **(undefined1 **)(iVar7 + 0xc2c);
+0xaa7,1,undefined1:2 char:1,1,2,1,BtlSendMenu,if (*(char *)(iVar7 + 0xaa7) == '\0') {
+0xaa8,1,undefined1:3 char:1,1,3,3,BtlChrSwap BtlReactionRun BtlChrStartState,*(undefined1 *)(iVar8 + 0xaa8) = 1;
+0xaa9,1,undefined1:2 char:1 byte:1,2,2,4,BtlChrsSetup BtlGetChrValue BtlSetChrValue BtlChrsScreenPos,*(undefined1 *)(iVar3 + 0xaa9) = 1;
+0xaab,1,undefined1:22 char:20 byte:1,23,20,15,BtlMagicEffectTick BtlMagicEffectLoad BattleStartSequence BtlActionEvent EffectTerminateNotify BtlChrMotionStop,((*(char *)(iVar10 + 0xaab) != '\0' && (*(char *)(iVar10 + 0xaab) != '\x06'))))
+0xaac,1,undefined1:3 char:1,1,3,3,BtlMagicEffectTick BtlChrEnter BtlCommandExecute,*(undefined1 *)(puVar3 + 0x2ab) = 0;
+0xaad,1,undefined1:10 char:3,5,8,9,BtlLoadQueueStep BtlMagicEffectLoad BtlMagicEffectTick BtlChrWeaponChange BtlTurnWaitTick BtlMagicLoadedCb,"FUN_001b3f08(uVar1,*(undefined1 *)(iVar7 + 0xaad),uVar8);"
+0xaae,1,undefined1:2,0,2,2,BtlMagicEffectLoad BtlActionRunEvent,*(undefined1 *)(iVar1 + 0xaae) = 0;
+0xaaf,1,char:2 undefined1:2,2,2,2,BtlChrSpecialStart BtlChrSpecialEnd,if (*(char *)(iVar2 + 0xaaf) == '\0') {
+0xab0,1,undefined1:13 char:4,2,15,3,BtlCommandExecute BtlMagicEffectTick BtlMagicEndRestore,cVar5 = *(char *)(iVar9 + 0xab0);
+0xab1,1,undefined1:9 char:4,3,10,3,BtlCommandExecute BtlActionStart BtlActionEventB,if (*(char *)(iVar3 + 0xab1) != -1) {
+0xab4,2,undefined2:11 short:6,2,15,3,BtlCommandExecute BtlMagicEffectTick BtlMagicEndRestore,"FUN_001b1eb8(0,uVar10,*(undefined2 *)(iVar9 + 0xab4),*(undefined2 *)(iVar9 + 0xab8),0,1,0,0)"
+0xab6,2,undefined2:7 short:5,1,11,2,BtlCommandExecute BtlActionRunEvent,"uVar1 = FUN_001b2048(0,param_1,*(undefined2 *)(param_2 + 0xc0c),*(undefined2 *)(param_2 + 0xab6)"
+0xab8,2,undefined2:3,2,1,3,BtlMagicEffectTick BtlMagicEndRestore BtlCommandExecute,"FUN_001b1eb8(0,uVar10,*(undefined2 *)(iVar9 + 0xab4),*(undefined2 *)(iVar9 + 0xab8),0,1,0,0)"
+0xaba,2,undefined2:1,1,0,1,BtlActionRunEvent,",*(undefined2 *)(param_2 + 0xaba),1,1,0);"
+0xabc,1,byte:2 undefined1:1,2,1,3,BtlChrGetabc BtlGetChrValue BtlSetChrValue,uVar1 = *(undefined1 *)(iVar2 + 0xabc);
+0xabd,1,undefined1:3 char:2,2,3,3,BtlActionStepCommand BtlMagicEffectLoad BtlActionIdCheck,*(undefined1 *)(iVar1 + 0xabd) = 0;
+0xabe,1,byte:2 undefined1:1 char:1,2,2,4,BtlChrsSetup BtlGetChrValue BtlSetChrValue BtlMotionSignalHit,*(undefined1 *)(iVar3 + 0xabe) = 8;
+0xabf,1,undefined1:3 char:1,1,3,4,BtlChrsSetup BattleStartSequence BtlMagicStartImpl BtlCommandExecute,*(undefined1 *)(iVar3 + 0xabf) = 1;
+0xac0,1,byte:2 undefined1:1 char:1,2,2,4,BtlChrDefaultSize BtlMagicStartImpl BtlGetChrValue BtlSetChrValue,*(undefined1 *)(param_2 + 0xac0) = uVar3;
+0xac1,1,byte:2 undefined1:1 char:1,2,2,4,BtlChrDefaultSize BtlMagicStartImpl BtlGetChrValue BtlSetChrValue,*(undefined1 *)(param_2 + 0xac1) = uVar1;
+0xac2,1,char:11 undefined1:1,8,4,7,EffectTerminateNotify BtlSetNomEffRegImpl ev_BtlSetNormalEffect_finish ev_BtlSetNomEff_finish ev_BtlWaitNormalEffect_poll ev_BtlWaitNomEff_poll,if (*(char *)(iVar1 + 0xac2) != '\0') {
+0xac3,1,char:10 undefined1:1,8,3,7,EffectTerminateNotify BtlHitEffect BtlHitEffectStart BtlTurnState ev_BtlWaitHitEffect_poll ev_BtlWaitHitEff_poll,if (*(char *)(param_1 + 0xac3) == '\0') {
+0xac4,1,char:4 byte:1,4,1,3,BtlActionStepCommand BtlActionStart BtlCommandExecute,if (*(char *)(iVar9 + 0xac4) == '\0') {
+0xac5,1,undefined1:2 char:1,1,2,2,BtlChrsSetup ev_BtlSetAfterImage_finish,*(undefined1 *)(iVar3 + 0xac5) = 1;
+0xac6,1,char:2 undefined1:1,1,2,2,BtlMotionSignalHit BtlCommandExecute,*(char *)(iVar12 + 0xac6) = (char)uStack_b8;
+0xac7,1,undefined1:3 char:1,1,3,4,BtlChrRevive EffectTerminateNotify BtlDeathEffect ev_BtlWaitStone_poll,*(undefined1 *)(iVar1 + 0xac7) = 0;
+0xac9,1,char:2 undefined1:1,1,2,2,BtlMotionSignalHit BtlCommandExecute,*(char *)(iVar12 + 0xac9) = (char)uStack_b8;
+0xaca,2,short:4 undefined2:1 ushort:1,3,3,5,BtlMotionSignalHit BattleStartSequence BtlCommandExecute BtlGetChrValue BtlSetChrValue,*(undefined2 *)(iVar10 + 0xaca) = 0xffff;
+0xacc,2,short:2 undefined2:1,2,1,1,BtlMagicEffectTick,"uVar3 = FUN_001cba80(*(undefined2 *)(iVar9 + 0xacc),2,uVar10);"
+0xace,2,short:10 undefined2:4,9,5,5,BtlCriticalEffect BtlSetNomEffRegImpl BtlHitEffectStart BtlDeathEffect BtlNormalEffect,"uVar3 = FUN_001cba80(*(undefined2 *)(iVar2 + 0xace),0xc,param_1);"
+0xad0,2,short:2 undefined2:1,2,1,1,BtlStatusEffectToggle,"uVar4 = FUN_001cba80(*(undefined2 *)(iVar6 + 0xad0),3);"
+0xad2,2,short:2,1,1,1,BtlNormalEffect,sVar1 = *(short *)(iVar2 + 0xad2);
+0xad4,2,short:2 undefined2:1,2,1,1,BtlMagicStartImpl,"uVar3 = FUN_001cba80(*(undefined2 *)(iVar2 + 0xad4),5,param_1);"
+0xad6,2,short:2 undefined2:1,2,1,1,BtlEffectSpawn9,"uVar3 = FUN_001cba80(*(undefined2 *)(iVar2 + 0xad6),9,param_1);"
+0xad8,2,short:2 undefined2:1,2,1,1,BtlWeaponEffectsSetup,"uVar3 = FUN_001cba80(*(undefined2 *)(param_2 + 0xad8),0xd,param_1);"
+0xada,2,short:2 undefined2:1,2,1,1,BtlEffectSpawnE,"uVar3 = FUN_001cba80(*(undefined2 *)(iVar2 + 0xada),0xe,param_1);"
+0xadc,4,int:2 undefined4:1,1,2,3,BtlChrActorSetup BtlChrsSetup BtlSetChrValue,"FUN_00110b80(iVar4,piVar6[0x2b7]);"
+0xb50,4,int:4 undefined4:1,3,2,2,BtlPrayEffectSend BtlMagicStartImpl,if (*(int *)(iVar2 + 0xb50) != 0) {
+0xb54,4,int:4 undefined4:1,3,2,3,EffectTerminateNotify BtlEffectSpawn9 BtlActionStepCommand,if (*(int *)(iVar4 + 0xb54) != 0) {
+0xb58,4,undefined4:3 int:1,2,2,2,BtlChrAfterImageReset ev_BtlSetAfterImage_finish,if (*(int *)(param_1 + 0xb58) != 0) {
+0xbdc,1,char:4 undefined1:2,4,2,5,ev_BtlWaitSound_poll BtlLoadQueueStep_1de258 BtlChrSoundsFree BtlChrSoundTable ev_BtlSoundEffectNormal_finish,*(undefined1 *)(iVar3 + 0xbdc) = 1;
+0xbdd,1,char:4,2,2,2,BtlLoadQueueStep_1de258 BtlLoadQueueSubmit,cVar1 = *(char *)(iVar3 + 0xbdd) + -1;
+0xbde,1,char:3,2,1,2,BtlLoadQueueSubmit ev_BtlWaitSound_poll,*(char *)(iVar9 + 0xbde) = *(char *)(iVar9 + 0xbde) + '\x01';
+0xbe4,4,int:1,0,1,1,BtlChrsScreenPos,piVar2[0x2f9] = iStack_d0;
+0xbe8,4,int:1,0,1,1,BtlChrsScreenPos,piVar2[0x2fa] = iStack_cc;
+0xbec,4,int:3 undefined4:1,3,1,3,BtlDamageNumbersDraw BtlChrMenuAnchorA BtlChrsScreenPos,*(undefined4 *)param_2 = *(undefined4 *)(iVar1 + 0xbec);
+0xbf0,4,int:2 undefined4:1,2,1,3,BtlChrMenuAnchorA BtlChrsScreenPos BtlDamageNumbersDraw,*(undefined4 *)param_3 = *(undefined4 *)(iVar1 + 0xbf0);
+0xbf4,4,int:2,1,1,2,BtlChrsScreenPos BtlDamageNumbersDraw,piVar2[0x2fd] = iStack_c0;
+0xbf8,4,int:2,1,1,2,BtlChrsScreenPos BtlDamageNumbersDraw,piVar2[0x2fe] = aiStack_bc[0];
+0xbfc,4,int:2,1,1,2,BtlChrsScreenPos BtlDamageNumbersDraw,piVar2[0x2ff] = iStack_c0;
+0xc00,4,int:2,1,1,2,BtlChrsScreenPos BtlDamageNumbersDraw,piVar2[0x300] = aiStack_bc[0];
+0xc04,4,uint:1 undefined4:1,1,1,2,BtlChrScreenPos BtlChrMenuAnchorB,*(uint *)(iVar1 + 0xc04) = uStack_70;
+0xc08,4,int:1 undefined4:1,1,1,2,BtlChrScreenPos BtlChrMenuAnchorB,*(int *)(iVar1 + 0xc08) = aiStack_6c[0];
+0xc0c,2,ushort:5 undefined2:4,7,2,8,BtlCommandExecute BtlCommandExecuteTargets BtlMagicEndRestore BtlActionRunEvent BtlChrCmdRestart BtlCommandRestart,*(undefined2 *)(iVar17 + 0xc0c) = (undefined2)iStack_d0;
+0xc0e,1,byte:5 undefined1:1,3,3,4,BtlChrCanDie BtlChrMotionHoldClear BtlApplyResult BattleStartSequence,*(byte *)(iVar16 + 0xc0e) = (byte)param_5 & 0x7f;
+0xc0f,1,undefined1:3,1,2,2,BtlChrCheckDeath BtlChrRevive,*(undefined1 *)(iVar7 + 0xc0f) = 1;
+0xc10,4,undefined4:3 int:3,2,4,4,BtlChrSetup BtlApplyResult BtlCommandExecuteTargets BtlChrCheckDeath,*(undefined4 *)(iVar32 + 0xc10) = uVar5;
+0xc14,1,undefined1:3,2,1,3,BtlMagicEffectTick BtlChrQueueWeaponChange ev_BtlFadeOutWeapon_finish,"FUN_001df928(uVar10,*(undefined1 *)(iVar9 + 0xc14),*(undefined2 *)(iVar9 + 0xc16));"
+0xc15,1,char:3 undefined1:2,3,2,2,BtlMagicEffectTick ev_BtlFadeOutWeapon_finish,if (*(char *)(iVar9 + 0xc15) != '\0') {
+0xc16,2,undefined2:1 ushort:1,1,1,2,BtlMagicEffectTick BtlChrQueueWeaponChange,"FUN_001df928(uVar10,*(undefined1 *)(iVar9 + 0xc14),*(undefined2 *)(iVar9 + 0xc16));"
+0xc18,4,float:2 undefined4:1,2,1,1,BtlChrTargetPositions,*(undefined4 *)(iVar3 + 0xc18) = uVar12;
+0xc1c,4,float:2,1,1,1,BtlDamageNumbersDraw,fVar19 = *(float *)(iVar3 + 0xc1c) +
+0xc20,4,int:1 undefined4:1,1,1,2,BtlChrPos110 BtlChrDeathBegin,puVar5[1] = piVar6[0x308];
+0xc24,1,byte:3 undefined1:1,2,2,4,BtlChrsSetup BtlGetChrValue BtlSetChrValue BtlIdNameText,*(undefined1 *)(iVar3 + 0xc24) = 0xff;
+0xc25,1,byte:3 undefined1:1,2,2,4,BtlChrsSetup BtlGetChrValue BtlSetChrValue BtlIdNameText,*(undefined1 *)(iVar3 + 0xc25) = 0xff;
+0xc26,2,undefined2:4,2,2,3,BtlMagicStartImpl BtlPartyPlace BtlActionStart,"FUN_001df1d8(param_1,*(undefined2 *)(iVar6 + 0xc26),0x14);"
+0xc28,4,int:1 undefined4:1,1,1,2,BtlMonsterLoadOne BtlLoadMonsterModels,*(int *)(iVar7 + 0xc28) = (int)piVar1 + piVar1[1];
+0xc2c,4,undefined4:2 int:1,2,1,3,BtlMonsterLoadOne BtlScriptEntryFind BtlScriptRequest,*(int *)(iVar7 + 0xc2c) = (int)piVar1 + iVar2;
+0xc30,4,int:2,1,1,2,BtlMonsterLoadOne BtlChrSetup,*(int *)(iVar7 + 0xc30) = (int)piVar1 + iVar3;
+0xc34,4,int:1,0,1,1,BtlMonsterLoadOne,*(int *)(iVar7 + 0xc34) = (int)piVar1 + iVar4;
+0xc38,4,int:5 undefined4:3,7,1,6,BtlCommandExecuteTargets BtlApplyResult BtlChrSetup BtlChrCheckDeath BtlGetChrValue BtlSetChrValue,*(int *)(iVar32 + 0xc38) = iVar30 + iVar33 * 0x118;
+0xc3c,4,int:6 undefined4:4,6,4,6,BtlMagicEffectLoad BtlMagicEffectTick BtlMagicFlagCheck ModuleHooksRun BtlActionRunEvent BtlChrWeaponChange,*(undefined4 *)(iVar1 + 0xc3c) = 0x1b00000;

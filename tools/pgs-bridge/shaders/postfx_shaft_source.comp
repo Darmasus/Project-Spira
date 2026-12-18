@@ -1,0 +1,29 @@
+#version 450
+// Light shaft source (native resolution): which pixels let light through (bright, far, 3D).
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uDepth;
+layout(set = 0, binding = 1) uniform sampler2D uFlat;
+layout(set = 0, binding = 2) uniform sampler2D uInput; // the scanout
+layout(std430, set = 0, binding = 3) readonly buffer StatsBuffer { Stats stats; } stats_buffer;
+layout(r16f, set = 0, binding = 4) writeonly uniform image2D uOutput;
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = ivec2(params.native.xy);
+	if (any(greaterThanEqual(p, size)))
+		return;
+
+	Stats stats = stats_buffer.stats;
+	float src = 0.0;
+	if (texelFetch(uFlat, p, 0).x < 0.5 && texelFetch(uDepth, p, 0).x >= stats.q92)
+	{
+		vec2 o = native_to_output(vec2(p) + 0.5);
+		vec3 lin = to_linear(texture(uInput, o / vec2(params.native.zw)).rgb);
+		src = max(luma(expand_hdr(lin)) - params.light.y, 0.0);
+	}
+	imageStore(uOutput, p, vec4(src));
+}

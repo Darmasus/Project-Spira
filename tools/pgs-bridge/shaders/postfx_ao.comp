@@ -1,0 +1,68 @@
+#version 450
+// Ambient occlusion from depth (native resolution): spiral samples in a world-sized disc,
+// normals reconstructed from the depth buffer.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uDepth;
+layout(set = 0, binding = 1) uniform sampler2D uFlat;
+layout(r8, set = 0, binding = 2) writeonly uniform image2D uAO;
+
+vec3 view_pos(ivec2 p)
+{
+	float d = texelFetch(uDepth, clamp(p, ivec2(0), ivec2(params.native.xy) - 1), 0).x;
+	vec2 ndc = (vec2(p) + 0.5) / vec2(params.native.xy) * 2.0 - 1.0;
+	float ty = params.camera.x;
+	float tx = ty * params.camera.y;
+	return vec3(ndc.x * tx * d, -ndc.y * ty * d, -d);
+}
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(uvec2(p), params.native.xy)))
+		return;
+	if (texelFetch(uFlat, p, 0).x > 0.5)
+	{
+		imageStore(uAO, p, vec4(1.0));
+		return;
+	}
+
+	vec3 pos = view_pos(p);
+	float depth = -pos.z;
+
+	// Normal from the smaller of the forward/backward differences (avoids silhouettes).
+	vec3 dxf = view_pos(p + ivec2(1, 0)) - pos;
+	vec3 dxb = pos - view_pos(p - ivec2(1, 0));
+	vec3 dyf = view_pos(p + ivec2(0, 1)) - pos;
+	vec3 dyb = pos - view_pos(p - ivec2(0, 1));
+	vec3 dx = abs(dxf.z) < abs(dxb.z) ? dxf : dxb;
+	vec3 dy = abs(dyf.z) < abs(dyb.z) ? dyf : dyb;
+	vec3 n = normalize(cross(dy, dx));
+	if (n.z < 0.0)
+		n = -n; // towards the camera
+
+	float radius = params.ao.x;
+	float focal = 0.5 * float(params.native.y) / params.camera.x;
+	float r_px = clamp(radius * focal / depth, 2.0, 60.0);
+	int samples = int(params.ao.w);
+
+	// Interleaved gradient noise: a fixed per-pixel rotation (stable over time).
+	float noise = fract(52.9829189 * fract(0.06711056 * float(p.x) + 0.00583715 * float(p.y)));
+	float occ = 0.0;
+	for (int k = 0; k < samples; k++)
+	{
+		float a = (float(k) + 0.5) / float(samples);
+		float ang = a * 7.0 * 6.2831853 + noise * 6.2831853;
+		vec2 off = vec2(cos(ang), sin(ang)) * r_px * sqrt(a);
+		vec3 v = view_pos(p + ivec2(round(off))) - pos;
+		float vv = dot(v, v);
+		float vn = dot(v, n);
+		float fall = max(1.0 - vv / (radius * radius * 4.0), 0.0);
+		occ += max(vn - 0.02 * depth, 0.0) / (sqrt(vv) + 1e-3) * fall;
+	}
+
+	float ao = clamp(1.0 - params.ao.y * occ / float(samples) * 2.0, params.ao.z, 1.0);
+	imageStore(uAO, p, vec4(ao));
+}

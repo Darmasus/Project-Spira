@@ -1,0 +1,34 @@
+#version 450
+// Depth-aware 5x5 blur of the ambient occlusion (native resolution).
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uDepth;
+layout(set = 0, binding = 1) uniform sampler2D uInput;
+layout(r8, set = 0, binding = 2) writeonly uniform image2D uOutput;
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = ivec2(params.native.xy);
+	if (any(greaterThanEqual(p, size)))
+		return;
+
+	float d = texelFetch(uDepth, p, 0).x;
+	float acc = 0.0;
+	float wsum = 0.0;
+	for (int y = -2; y <= 2; y++)
+	{
+		for (int x = -2; x <= 2; x++)
+		{
+			ivec2 q = clamp(p + ivec2(x, y), ivec2(0), size - 1);
+			float sd = texelFetch(uDepth, q, 0).x;
+			float rel = (sd - d) / (0.05 * d);
+			float w = exp(-rel * rel) * exp(-float(x * x + y * y) / 4.5);
+			acc += texelFetch(uInput, q, 0).x * w;
+			wsum += w;
+		}
+	}
+	imageStore(uOutput, p, vec4(acc / max(wsum, 1e-6)));
+}

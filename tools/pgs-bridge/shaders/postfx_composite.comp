@@ -1,0 +1,107 @@
+#version 450
+// Final lighting pass at output resolution: ambient occlusion (upsampled along depth edges),
+// haze, light shafts and bloom on the 3D pixels; menus/HUD (2D mask) and everything outside
+// the game's framebuffer pass through unchanged. The grade is neutral: identity below the
+// highlight shoulder, a smooth roll-off above it.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uScanout;
+layout(set = 0, binding = 1) uniform sampler2D uDepth;
+layout(set = 0, binding = 2) uniform sampler2D uFlat;
+layout(set = 0, binding = 3) uniform sampler2D uAO;
+layout(set = 0, binding = 4) uniform sampler2D uShafts;
+layout(set = 0, binding = 5) uniform sampler2D uBloom;
+layout(std430, set = 0, binding = 6) readonly buffer StatsBuffer { Stats stats; } stats_buffer;
+layout(rgba8, set = 0, binding = 7) writeonly uniform image2D uOutput;
+
+// AO at a native coordinate: bilinear weights times depth similarity to the nearest pixel.
+float upsample_ao(vec2 n)
+{
+	ivec2 size = ivec2(params.native.xy);
+	vec2 f = n - 0.5;
+	ivec2 i0 = ivec2(floor(f));
+	vec2 t = clamp(f - vec2(i0), 0.0, 1.0);
+	float dref = texelFetch(uDepth, clamp(ivec2(n), ivec2(0), size - 1), 0).x;
+	float acc = 0.0;
+	float wsum = 0.0;
+	for (int k = 0; k < 4; k++)
+	{
+		ivec2 o = ivec2(k & 1, k >> 1);
+		ivec2 q = clamp(i0 + o, ivec2(0), size - 1);
+		float wb = (o.x != 0 ? t.x : 1.0 - t.x) * (o.y != 0 ? t.y : 1.0 - t.y);
+		float rel = (texelFetch(uDepth, q, 0).x - dref) / (0.03 * dref);
+		float w = wb * exp(-rel * rel) + 1e-5;
+		acc += texelFetch(uAO, q, 0).x * w;
+		wsum += w;
+	}
+	return acc / wsum;
+}
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(uvec2(p), params.native.zw)))
+		return;
+
+	vec4 original = texelFetch(uScanout, p, 0);
+	vec2 n = output_to_native(vec2(p) + 0.5);
+	bool inside = all(greaterThanEqual(n, vec2(0.0))) && all(lessThan(n, vec2(params.native.xy)));
+	if (!inside || texelFetch(uFlat, ivec2(n), 0).x > 0.5)
+	{
+		imageStore(uOutput, p, params.debug.x == 4u ? vec4(1.0, 0.0, 1.0, 1.0) : original);
+		return;
+	}
+
+	Stats stats = stats_buffer.stats;
+	float depth = texelFetch(uDepth, ivec2(n), 0).x;
+
+	if (params.debug.x != 0u)
+	{
+		vec3 v = vec3(0.0);
+		if (params.debug.x == 1u)
+			v = vec3(upsample_ao(n));
+		else if (params.debug.x == 2u)
+			v = vec3(textureLod(uShafts, n / vec2(params.native.xy), 0.0).x *
+			         (params.debug.y != 0u ? uintBitsToFloat(params.debug.y) : 10.0));
+		else if (params.debug.x == 3u)
+			v = vec3(clamp(depth / stats.q92, 0.0, 1.0));
+		else if (params.debug.x == 5u)
+			v = textureLod(uBloom, (vec2(p) + 0.5) / vec2(params.native.zw), 0.0).rgb * 4.0;
+		else if (params.debug.x == 6u)
+		{
+			// Light shaft source conditions: red = far enough, green = bright enough.
+			float bright = luma(expand_hdr(to_linear(original.rgb))) - params.light.y;
+			v = vec3(depth >= stats.q92 ? 1.0 : 0.0, bright > 0.0 ? 1.0 : 0.0, 0.0);
+		}
+		imageStore(uOutput, p, vec4(v, 1.0));
+		return;
+	}
+
+	vec3 lin = to_linear(original.rgb) * upsample_ao(n);
+	vec3 hdr = expand_hdr(lin);
+
+	// Aerial perspective: the far part of the scene fades towards its own colour.
+	if (stats.haze.w > 0.0)
+	{
+		float fog = clamp(1.0 - exp(-max(depth / stats.q80 - 1.0, 0.0) * params.tone.z * 40.0), 0.0, params.tone.w);
+		hdr = mix(hdr, stats.haze.rgb, fog);
+	}
+
+	vec3 sun = vec3(1.0, 0.95, 0.85);
+	// Only shaft light above the frame's mean (beams through gaps, not a uniform veil when
+	// every ray passes through open sky), saturating at 0.3.
+	float shaft = max(textureLod(uShafts, n / vec2(params.native.xy), 0.0).x - stats.extra.y * 1.2, 0.0) *
+	              params.light.x * 6.0;
+	hdr += 0.3 * shaft / (0.3 + shaft) * sun;
+	// The bloom chain adds up its 5 levels.
+	hdr += textureLod(uBloom, (vec2(p) + 0.5) / vec2(params.native.zw), 0.0).rgb * (params.light.z / 5.0);
+
+	float k = params.tone.y;
+	vec3 over = max(hdr - k, vec3(0.0));
+	vec3 rolled = k + (1.0 - k) * (1.0 - exp(-over / (1.0 - k)));
+	vec3 x = mix(hdr, rolled, greaterThan(hdr, vec3(k)));
+
+	imageStore(uOutput, p, vec4(to_display(x), original.a));
+}

@@ -1,0 +1,77 @@
+address,name,container,note,confidence
+0x00108a28,ActorGet6a0,ActorsCalcNormalsOnce,"(actor, out): copies the 16 bytes at +0x6a0",medium
+0x00108da0,ActorPartSetD0,ActorsCalcNormalsOnce,"(actor, part, v): part record +0xd0",high
+0x00109030,ActorSet804,ActorSetShadeFlag,"(actor, a, b): +0x804/+0x808",high
+0x001107d8,ActorGetScale3,ActorScaleZ,"(actor, &x, &y, &z): +0x60/+0x64/+0x68 into the pointers that are set",medium
+0x00173610,MapGeomBoxPassRunMain,MapGeomBoxPassB,(a..f): MapGeomBoxPassRun with the field map (0x57bd00) as the first argument,high
+0x0019f6c8,ParticleProgSetCurrent,rcfxSceneEffectFree,(prog): 0x6875e4 = prog +0x10,medium
+0x0019f6d8,ParticleProgSetCurrent2,rcfxSceneEffectFree,same body as 0x19f6c8,medium
+0x0019f860,rcfxObjPartAStart,rcfxObjNewWithCmd,"(fx, obj, i, kind): starts part A (+0x280) of the object with entry i of the fx list (+0x18); tail jump to the part A start 0x1a0d60",medium
+0x0019f890,rcfxObjPartBStart,rcfxObjNewWithCmd,"(fx, obj, i): effect object kind 4 number i (EffObjGet) started in part B (+0x330); tail jump 0x1a1010",medium
+0x001a2298,rcfxSlotF78,rcfxSpriteRelease,(i): +0x310f78 + i*0x30,high
+0x001a22b8,rcfxGet311274,rcfxSpriteRelease,returns 0x311274,high
+0x001a22c8,rcfxSlotF7c,rcfxSpriteRelease,(i): +0x310f7c + i*0x30,high
+0x001a22e8,rcfxSlotF80,rcfxSpriteRelease,(i): +0x310f80 + i*0x30,high
+0x001a23e8,BtlActionEventCur,ChrOrWorkerActor,"tail call BtlActionEvent(*0x310cf4, a0 != 0)",medium
+0x001a23f8,BtlChrSetMotionStateCur,ChrOrWorkerActor,"tail call BtlChrSetMotionState(*0x310e88, 0)",medium
+0x001a2410,BtlChrPlayMotion_t,ChrOrWorkerActor,tail call BtlChrPlayMotion,high
+0x001a2518,rcfxChrFaceDir2,ChrOrWorkerActor,"(slot, a, b, c): BtlChrFaceDir(slot, 2, 0, ..) (tail jump); the next entry 0x1a2530 is the same with mode 1",high
+0x001a2a60,rcfxChrYawPow,rcfxActorBoneIndex,"(slot): BtlChrYaw of the slot, then PowSigned of it",high
+0x001a2eb0,LerpCurve,YawFromDir,"(a, b, t, mode): a + (b - a) x curve(t) (mode 1: table)",medium
+0x001a2f68,ColorBytesToFloat,YawFromDir,"(r, g, b, a, out): four bytes as floats",medium
+0x001a3080,rcfxMatrixSwap,YawFromDir,swaps the two matrices at 0x310ec0/0x310ed0,medium
+0x001a3090,rcfxApplyDamage,YawFromDir,"(a, b): BtlApplyDamage(current rcfx action 0x310cf4, a, b) (tail jump)",high
+0x001a30d8,rcfxSetF14,YawFromDir,"(a, b, c): 0x310f14..0x310f24",high
+0x001a3b18,rcfxSoundStart,rcfxActorTwoPartDir,(i): effect sound object (kind 6) of the battle effect started,medium
+0x001cd7d0,BtlGet31623e,BtlChrField37d,returns the byte at 0x31623e,high
+0x001e3ad0,BtlSlot646ff0Set,BtlChrLookReset,"(v, i < 16): word table 0x646ff0",high
+0x001e3b20,BtlSlot647030Set,BtlChrLookReset,"(i < 16, v): word table 0x647030",high
+0x001e3de0,BtlGet3156e0,BtlCameraBuffer,returns 0x3156e0,high
+0x00200000,MenuIconPacketHead,AbilityMenuChrPanel,"(p, ..): writes a GS register header (ALPHA_1, TEST_1, TEX0 of font page 0x3f00, colour) into a packet, then GsPutQword; used by 74 modules",medium
+0x00200010,MenuIconPacketHead_mid,AbilityMenuChrPanel,entry 0x10 bytes into MenuIconPacketHead (skips its first stores),high
+0x00218740,UiSet67631c,BtlMenuSoundReset,"(a, b): halfwords 0x67631c/0x67631e",high
+0x00264288,pppStub264288,AeonStatFn7,empty,high
+0x00297b10,EffFlag6e7cbeSet2,EffectOwnerFlagF7,bit 1 of 0x6e7cbe on,high
+0x00297b28,EffFlag6e7cbeClear2,EffectOwnerFlagF7,bit 1 of 0x6e7cbe off,high
+0x002a13f8,EffTexAddr,ClutColorCycle,"(e, id, out): sign-extends the 16-bit id and jumps to EffTexAddrB",high
+0x002a43f8,EffTableGet10,EffActorCopyDraw_e,"(t, i): t +0x10 + i*0x10",high
+0x002afff0,EffImageSlotFree20,EffPacketSend,"(i): EffImageSlotFree(i, 0x20); the next two entries use 0x40 and 0x60",high
+0x002b0de8,VuRandInt,op_spr_rev_free,(n): VU0 random integer below n (vrnext with the random register),medium
+0x002b4ef0,EffObjCountLive,MdPartDrawSetup,"(tbl): counts the live entries of the effect object table (count +4, records from +0x10)",medium
+0x002d2798,AngleWrapDeg,SegIntersectXZ,(deg): AngleWrapPi(deg x pi/180),high
+0x002daaa0,sceVu0ClipScreen3,sceVu0ClipScreen,"(v0, v1, v2): clip flags for a triangle (libvu0)",high
+0x001089a8,ActorPointGet0,ActorPointGet,"(actor, out): ActorPointGet(actor, 0, out) (tail jump)",high
+0x00140004,ev_TriggerTouchMid,ev_TriggerTouch,mid-function entry of the touch trigger check,high
+0x00140180,ev_TriggerTouchTail,ev_TriggerTouch,epilogue of the touch trigger check,high
+0x0014ac68,Table572398Get,Table572398Set,(i): word i of the table 0x572398,high
+0x0019f8d0,rcfxObjEffObj4,rcfxObjNewWithCmd,"(obj, i): EffObjGet(obj->+8, 4, i) and setup",medium
+0x0019fb68,rcfxObjDrawMain,BtlSlotOfActor,rcfxObjDraw on the main rcfx state (0x310cf0),high
+0x0019fb78,rcfxModeSet3,BtlSlotOfActor,"(v): rcfx state +0x200 = v, +0x1c0 = 3",medium
+0x001a1f28,rcfxActorCopyDrawB,rcfxActorCopyDraw,(..): actor copy draw variant,medium
+0x001a2408,rcfxBtlChrMoveTo,ActorFindByData,tail jump to BtlChrMoveTo,high
+0x001a2418,rcfxBtlChrMotionState0,ActorFindByData,"(slot): BtlChrSetMotionState(slot, 0)",high
+0x001a24b0,rcfxStateCounter,ActorFindByData,reads and halves the rcfx counter +0x19c,medium
+0x001a2510,rcfxBtlChrSetPos,ActorFindByData,tail jump to BtlChrSetPos,high
+0x001a2530,rcfxBtlChrFaceDirA,ActorFindByData,"(slot, a, b): BtlChrFaceDir(slot, 1, 0, a, b)",medium
+0x001a2548,rcfxBindEffSignal0,ActorFindByData,tail jump to BindEffSignal0,high
+0x001a2550,rcfxBindEffSignal1,ActorFindByData,tail jump to BindEffSignal1,high
+0x001a28d0,rcfxActorBonePosB,rcfxActorBonePosRaw,"(actor, bone, out): bone position by bone index",medium
+0x001a2bf0,rcfxAngleVecD,SinCosNeg,"(a, out): sine/cosine vector in double precision",medium
+0x001a2c80,rcfxBtlObjHideLayer2,SinCosNeg,tail jump to BtlObjHideLayer2,high
+0x001a2c88,rcfxWeaponShow,SinCosNeg,"(slot, on): weapon actor visibility",medium
+0x001a2fd0,rcfxColourFromBytes,RandUnitVector,"(r, g, b, out): colour vector from bytes",medium
+0x001a30a8,rcfxParamSet220,RandUnitVector,"(a, f, b, ..): sets the rcfx parameters at +0x204 and flag +0x220",high
+0x001a32d0,rcfxChrActorOp,ChrActorSet110,"(chr, ..): actor of a character or worker (ChrOrWorkerActor), its model scale, then actor work",medium
+0x001a3a60,rcfxActorBonePos0,rcfxActorBoneDir,"(actor, out): rcfxActorBonePos(actor, 0, out)",medium
+0x001cb01c,BtlTargetsValidMid,BtlTargetsValid,mid-function entry of the target mask loop,high
+0x00201010,TextEscapeLayoutIcon,TextEscapeLayout,icon case of the escape layout,high
+0x00217ed8,BtlStatsPanelState,BtlStatsPanelSet,stats panel state (0x676280),high
+0x00218218,BtlStatsPanelOpen,BtlStatsPanelDraw,(slot): state 1 and BtlStatsPanelSet(slot),high
+0x00218238,BtlStatsPanelClose,BtlStatsPanelDraw,stats panel state 6,high
+0x0028b000,pppModelDrawCMid,pppModelDrawC,mid-function entry of the model draw,high
+0x00296128,EffOwnerSlotByKeyB,EffChrTableBuildB,(key): owner slot by key or 0,medium
+0x00296168,EffOwnerTableScan,EffChrTableBuildB,"(out): copies the non-zero first word of each of the 207 effect owner entries (0x52f8e0, 0x20 bytes each) into out; returns the count",high
+0x00297ae0,EffFlagE0On,EffectOwnerFlagF7,sets bit 0 of 0x6e7cbe,high
+0x00297af8,EffFlagE0Off,EffectOwnerFlagF7,clears bit 0 of 0x6e7cbe,high
+0x00298aa8,EffNop298aa8,EffectScreenFxApply,empty function,high
+0x002affe8,EffImageSlotFree0,EffImageSlotFree,"(i): EffImageSlotFree(i, 0)",high

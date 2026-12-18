@@ -1,0 +1,43 @@
+offset,type,name,meaning,evidence,confidence
+0x0,u16,word0,"u16 (Yuna 6, Auron 0xb in the defaults)",ply_data defaults (folder 0xd file 1),low
+0x2,u16,word2,"u16 (0x27 / 0x23 / 0x2b in the defaults)",ply_data defaults,low
+0x4,u32,base_hp,"base max HP (Tidus 520, Yuna 475, Auron 1030 in the defaults)",ply_data defaults = +0x24 at start,high
+0x8,u32,base_mp,"base max MP (Tidus 12, Yuna 84, Auron 33)",ply_data defaults = +0x28 at start,high
+0xc,u8,base_str,base strength (Tidus 15),ply_data defaults; SphereGridStatText order,high
+0xd,u8,base_def,base defense (Tidus 10),ply_data defaults,high
+0xe,u8,base_mag,base magic (Tidus 5; Yuna 20),ply_data defaults,high
+0xf,u8,base_mdef,base magic defense (Tidus 5; Yuna 20),ply_data defaults,high
+0x10,u8,base_agi,base agility (Tidus 10),ply_data defaults,high
+0x11,u8,base_luck,base luck (Tidus 18; Yuna 17),ply_data defaults,high
+0x12,u8,base_eva,base evasion (Tidus 10; Yuna 30),ply_data defaults,high
+0x13,u8,base_acc,base accuracy (Tidus 10; Yuna 3),ply_data defaults,high
+0x14,u32,word14,"u32 (Yuna 16, Auron 570 in the defaults; probably AP / experience)",ply_data defaults,low
+0x1c,u32,hp,current HP,ev_FillPartyMemberHp (hp = max(hp; max_hp)) PlyDataAddA (clamped to +0x24),high
+0x20,u32,mp,current MP,ev_FillPartyMemberMp PlyDataAddB (clamped to +0x28),high
+0x24,u32,max_hp,max HP,SphereGridStatText case 0; PlyDataAddA clamp,high
+0x28,u32,max_mp,max MP,SphereGridStatText case 1; PlyDataAddB clamp,high
+0x2c,u8,flags2c,"flags (bit 0 tested by PlyFlag2C)",PlyFlag2C,medium
+0x2d,u8,weapon_slot,"equipped weapon: index into SaveRam.equipment (0xff none)",PlyDataGet2d; defaults 0/2/4 = each character's first wep_data entry,medium
+0x2e,u8,armor_slot,"equipped armour: index into SaveRam.equipment (0xff none)",PlyDataGet2e; defaults 1/3/5,medium
+0x2f,u8,str,"strength: base + sphere grid (no equipment); equals base_str until nodes are taken; 0 in the defaults",SphereGridStatText case 2; late-game card (Luck 18 = base 18),high
+0x30,u8,def,"defense: base + sphere grid (no equipment); equals base_def until nodes are taken; 0 in the defaults",SphereGridStatText case 4; late-game card (Luck 18 = base 18),high
+0x31,u8,mag,"magic: base + sphere grid (no equipment); equals base_mag until nodes are taken; 0 in the defaults",SphereGridStatText case 6; late-game card (Luck 18 = base 18),high
+0x32,u8,mdef,"magic defense: base + sphere grid (no equipment); equals base_mdef until nodes are taken; 0 in the defaults",SphereGridStatText case 8; late-game card (Luck 18 = base 18),high
+0x33,u8,agi,"agility: base + sphere grid (no equipment); equals base_agi until nodes are taken; 0 in the defaults",SphereGridStatText case 3; late-game card (Luck 18 = base 18),high
+0x34,u8,luck,"luck: base + sphere grid (no equipment); equals base_luck until nodes are taken; 0 in the defaults",SphereGridStatText case 5; late-game card (Luck 18 = base 18),high
+0x35,u8,eva,"evasion: base + sphere grid (no equipment); equals base_eva until nodes are taken; 0 in the defaults",SphereGridStatText case 7; late-game card (Luck 18 = base 18),high
+0x36,u8,acc,"accuracy: base + sphere grid (no equipment); equals base_acc until nodes are taken; 0 in the defaults",SphereGridStatText case 9; late-game card (Luck 18 = base 18),high
+0x37,u8,poison_percent,"poison damage % (25 in every default record)",BtlChrSetup copies it to battle property 0x11 stat_poison_per,high
+0x38,u8,overdrive_mode,"overdrive mode (2 in the defaults)",BtlChrSetup -> battle property 0x12 stat_limit_type; PlyDataGet38/Set38,high
+0x39,u8,overdrive_charge,overdrive gauge,BtlChrSetup -> battle property 0x13 stat_limit_gauge; PlyDataGet39,high
+0x3a,u8,overdrive_max,"overdrive gauge size (100 in the defaults)",BtlChrSetup -> battle property 0x14 stat_limit_gauge_max; PlyDataGet3a,high
+0x3b,u8,slv_unspent,sphere levels still to spend (99 at most),ffx_save_edit.py; PlyDataSet3b; PlyAddExp,high
+0x3c,u8,slv_spent,"sphere levels spent (Yuna 2, Auron 12 at the start)",ffx_save_edit.py,medium
+0x3d,u8,byte3d,cleared when HP is refilled or set,ev_FillPartyMemberHp PlyDataSet1c,medium
+0x3e,u16[6],commands,"learned commands / abilities, one bit each (ChrHasCommand / ChrCommandSet; PartyStatsRecalc ORs the aeon-granted ones in)",ChrHasCommand ChrCommandSet PartyStatsRecalc,medium
+0x4a,u16[3],auto_abilities,"auto-ability bits from the equipped weapon and armour (PartyStatsRecalc ORs each ability record +0x62 in): +0x4c bit 9 break HP limit (max HP cap 99999), bit 10 break MP limit (9999), bit 15 HP Stroll; +0x4e bit 0 MP Stroll (WalkStrollStep); +0x4e bit 1 No Encounters (PartyStatsRecalc clears the encounter flag 0x314227); +0x4a bit 2 tested by BtlPartyRandomPick",PartyStatsRecalc WalkStrollStep BtlEncounterPick BtlPartyRandomPick,high
+0x50,u32,word50,read by script native 01a9,ev_PlyData50,low
+0x54,u32,word54,read by script native 01a8,ev_PlyData54,low
+0x58,u32,word58,read by script native 01aa,ev_PlyData58,low
+0x60,u16[17],overdrive_counters,"17 u16 values (Tidus 150 300 0 80 75 100 250 ...): per overdrive-mode counts, probably",ply_data defaults,low
+0x88,u32,word88,read by the menu (4 in the defaults),PlyDataGet88,low

@@ -1,0 +1,133 @@
+#version 450
+// One workgroup: depth percentiles of the 3D pixels (haze start, what counts as far), the
+// average colour of far pixels (haze colour) and the light shaft origin (above the bright far
+// pixels).
+layout(local_size_x = 256) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uDepth;
+layout(set = 0, binding = 1) uniform sampler2D uFlat;
+layout(set = 0, binding = 2) uniform sampler2D uScanout;
+layout(std430, set = 0, binding = 3) writeonly buffer StatsBuffer { Stats stats; } result;
+
+const int BINS = 64;
+shared uint s_hist[BINS];
+shared float s_q[2];
+shared vec4 s_sum[256];
+shared vec4 s_light[256];
+shared vec2 s_lum[256];
+
+int depth_bin(float d)
+{
+	return clamp(int((log2(max(d, 1e-6)) + 4.0) * 4.0), 0, BINS - 1);
+}
+
+float bin_depth(int b)
+{
+	return exp2(float(b) / 4.0 - 4.0);
+}
+
+void main()
+{
+	uint lid = gl_LocalInvocationIndex;
+	if (lid < BINS)
+		s_hist[lid] = 0u;
+	barrier();
+
+	uvec2 size = params.native.xy;
+	uint count = size.x * size.y;
+	// Every second pixel in each direction is plenty for statistics.
+	for (uint i = lid; i < count / 4u; i += 256u)
+	{
+		uint w2 = size.x / 2u;
+		ivec2 p = ivec2((i % w2) * 2u, (i / w2) * 2u);
+		if (texelFetch(uFlat, p, 0).x > 0.5)
+			continue;
+		atomicAdd(s_hist[depth_bin(texelFetch(uDepth, p, 0).x)], 1u);
+	}
+	barrier();
+
+	if (lid == 0u)
+	{
+		uint total = 0u;
+		for (int b = 0; b < BINS; b++)
+			total += s_hist[b];
+		// Percentiles interpolated inside their bin (a whole bin's upper edge can exclude every
+		// pixel when one bin holds the far part of the scene).
+		uint acc = 0u;
+		float q80 = 0.0, q92 = 0.0;
+		bool have80 = false, have92 = false;
+		for (int b = 0; b < BINS; b++)
+		{
+			uint before = acc;
+			acc += s_hist[b];
+			float lo = bin_depth(b), hi = bin_depth(b + 1);
+			float n = max(float(s_hist[b]), 1.0);
+			if (!have80 && float(acc) >= 0.80 * float(total))
+			{
+				q80 = mix(lo, hi, clamp((0.80 * float(total) - float(before)) / n, 0.0, 1.0));
+				have80 = true;
+			}
+			if (!have92 && float(acc) >= 0.92 * float(total))
+			{
+				q92 = mix(lo, hi, clamp((0.92 * float(total) - float(before)) / n, 0.0, 1.0));
+				have92 = true;
+			}
+		}
+		s_q[0] = total > 0u ? q80 : 1e9;
+		s_q[1] = total > 0u ? q92 : 1e9;
+	}
+	barrier();
+
+	float q92 = s_q[1];
+	vec4 sum = vec4(0.0);
+	vec4 light = vec4(0.0);
+	vec2 lum = vec2(0.0);
+	for (uint i = lid; i < count / 4u; i += 256u)
+	{
+		uint w2 = size.x / 2u;
+		ivec2 p = ivec2((i % w2) * 2u, (i / w2) * 2u);
+		if (texelFetch(uFlat, p, 0).x > 0.5)
+			continue;
+		vec2 o = native_to_output(vec2(p) + 0.5);
+		vec3 lin = to_linear(texture(uScanout, o / vec2(params.native.zw)).rgb);
+		lum += vec2(luma(lin), 1.0);
+		if (texelFetch(uDepth, p, 0).x < q92)
+			continue;
+		sum += vec4(lin, 1.0);
+		float w = max(luma(expand_hdr(lin)) - params.light.y, 0.0);
+		light += vec4(vec2(p) * w, w, 0.0);
+	}
+	s_sum[lid] = sum;
+	s_light[lid] = light;
+	s_lum[lid] = lum;
+	barrier();
+
+	if (lid == 0u)
+	{
+		vec4 total_sum = vec4(0.0);
+		vec4 total_light = vec4(0.0);
+		vec2 total_lum = vec2(0.0);
+		for (int i = 0; i < 256; i++)
+		{
+			total_sum += s_sum[i];
+			total_light += s_light[i];
+			total_lum += s_lum[i];
+		}
+		result.stats.extra = vec4(total_lum.y > 0.0 ? total_lum.x / total_lum.y : 0.0, 0.0, 0.0, 0.0);
+		result.stats.q80 = s_q[0];
+		result.stats.q92 = q92;
+		if (total_light.z > 1e-4)
+		{
+			result.stats.light_x = total_light.x / total_light.z;
+			result.stats.light_y = total_light.y / total_light.z - 0.35 * float(size.y);
+		}
+		else
+		{
+			result.stats.light_x = 0.5 * float(size.x);
+			result.stats.light_y = -0.3 * float(size.y);
+		}
+		result.stats.haze = total_sum.w > 0.0 ? vec4(total_sum.rgb / total_sum.w, 1.0) : vec4(0.3, 0.3, 0.3, 0.0);
+	}
+}

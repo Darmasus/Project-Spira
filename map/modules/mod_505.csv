@@ -1,0 +1,40 @@
+address,name,note,confidence
+0x01b05b60,BlzIntro_Start,"entry word 0 (Start, called with the completion id): binds the effect data (0x1b07210) and its textures (EffTexBind), sets the particle work areas, builds the scene step list (TtSceneInit) and the bubble pool ('op_effect_init', 'MC_monster1')",medium
+0x01b05d38,BlzIntro_Release,"entry word 1 (Release, called when the effect ends): returns 1",high
+0x01b05d40,BlzIntro_Entry2,entry word 2: returns 1,high
+0x01b05d48,BlzIntro_Tick,"entry word 3 (Tick, every frame): waits for the start conditions (0x298ac8, BtlActionEvent), then runs the scene steps",medium
+0x01b05e00,BlzIntro_Draw,"entry word 4 (Draw, every frame): when the script mask allows (Mask2218Get), runs TtSceneTick, restores textures and terminates the effect ('tt testure restore', 'tt MsEffectTerminate time')",medium
+0x01b05f38,BlzIntro_Entry5,entry word: returns 1,high
+0x01b05f40,BlzIntro_Entry6,entry word: returns 1,high
+0x01b05588,SpinBall_Init,step 1 init ('scene_spnball_init'): starts the spinning-ball particle program (pppProgStart) and its camera values,medium
+0x01b05660,SpinBall_Tick,step 1 tick: particle heap and view/projection matrices for the spinning ball,medium
+0x01b05768,SpinBall_Close,step 1 close ('s1_spinball_close'): frees its particle objects (pppObjsFreeAll),medium
+0x01b057b0,BallUp_Init,step 2 init ('scene_ballup_init'): starts the rising-ball particle program,medium
+0x01b05888,BallUp_Tick,step 2 tick: particle heap and matrices for the rising ball,medium
+0x01b05990,BallUp_Close,step 2 close ('s2_ballup_close'): frees its particle objects,medium
+0x01b059d8,Bubble_Init,"step 3 init ('s2_bubble_init'): effect data, bubble record, bubble pool of 100 (BubblePoolInit) and its rates",medium
+0x01b05a88,Bubble_Tick,step 3 tick: spawns bubbles around a bone of the ball actor (several per frame) and updates/draws the pool,medium
+0x01b05400,BubbleSpawn,spawns one bubble (BubbleAlloc) at a position with random spread,medium
+0x01b06998,BubblePoolInit,pool of n bubble records (0xc0 each) at a buffer,medium
+0x01b06780,BubbleClear,clears a bubble record,medium
+0x01b06720,BubbleInit,"new bubble: alive, lifetime 60, sprite setup (BubbleSpriteInit), unit scale",medium
+0x01b064a8,BubbleSpriteInit,bubble sprite record from the effect data,medium
+0x01b06b48,BubbleAlloc,first free bubble of a pool (BubbleInit),medium
+0x01b067b0,BubbleUpdate,"one bubble per frame: lifetime, motion, fade; 0 when it dies",medium
+0x01b06a10,BubblePoolUpdate,updates every live bubble and frees dead ones,medium
+0x01b06ba8,BubblePoolDraw,draws every live bubble (BubbleDraw),medium
+0x01b06530,BubbleDraw,draws one bubble sprite with the view and projection matrices,medium
+0x01b06c80,BubblePoolSetRates,pool spawn rate and drift values,medium
+0x01b06d28,TtSceneInit,scene step list ('tt_scene_init'): up to 32 steps with init/tick/close callbacks,medium
+0x01b06dd8,TtSceneTick,runs the current scene step's callbacks and moves to the next when it finishes,medium
+0x01b06f30,TtSceneClose,closes the remaining scene steps ('tt_scene_close'),medium
+0x01b063f0,DbgPrintStub,empty debug print (returns 0); the strings passed to it name the steps,high
+0x01b06420,DbgStub,empty,high
+0x01b06448,DbgStubB,returns 0,high
+0x01b06088,MatScaleUniform,unit matrix scaled by s,medium
+0x01b060c8,VecSwap,swaps two vectors,medium
+0x01b06118,MatBuildA,builds a matrix from a vector record,medium
+0x01b06210,MatBuildB,builds a matrix from a vector record and two values,medium
+0x01b06330,VecNormalizeLen,normalises a vector and returns its length,medium
+0x01b05f88,ActorPartMatrixNorm,"(actor, part, out): ActorPartMatrixGet (0x1072f8), then normalises the three matrix rows (MatRowsNormalize3)",medium
+0x01b05f48,MatRowsNormalize3,"(m): normalises rows 0-2 of a matrix in place (sceVu0Normalize on +0, +0x10, +0x20); split from ActorPartMatrixNorm by the decompiler",medium

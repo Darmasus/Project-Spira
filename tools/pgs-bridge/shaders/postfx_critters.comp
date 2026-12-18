@@ -1,0 +1,120 @@
+#version 450
+// Critters (critters.hpp) drawn into a frame: fireflies as soft glows added to the light, insects
+// as small wings and a body. Each is hidden where the game's depth buffer is nearer than it
+// (a few samples around it, so it fades behind leaf edges) and never drawn over menus/HUD.
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uInput;   // the frame (output resolution)
+layout(set = 0, binding = 1) uniform sampler2D uDepth;   // native: camera.z / GS Z
+layout(set = 0, binding = 2) uniform sampler2D uFlat;    // native: 2D pixels
+
+struct Sprite
+{
+	vec4 pos;    // x, y (framebuffer pixels), radius (pixels across), GS Z
+	vec4 color;  // rgb, strength / opacity
+	vec4 shape;  // kind (0 firefly, 1 insect), heading, wings open, pixel aspect (tall per wide)
+};
+layout(std140, set = 0, binding = 3) uniform Sprites
+{
+	uvec4 count;
+	Sprite s[64];
+} sprites;
+
+layout(rgba8, set = 0, binding = 7) writeonly uniform image2D uOutput;
+
+// Fades to black (the game darkens the whole frame over the 3D) hide critters too: none where the
+// frame under a critter's centre has gone black.
+float scene_light(vec2 centre)
+{
+	ivec2 q = clamp(ivec2(native_to_output(centre)), ivec2(0), textureSize(uInput, 0) - 1);
+	vec3 c = texelFetch(uInput, q, 0).rgb;
+	return smoothstep(1.0 / 255.0, 6.0 / 255.0, max(c.r, max(c.g, c.b)));
+}
+
+// Share of the critter in front of the scene (GS Z grows towards the camera).
+float visibility(Sprite sp, vec2 centre)
+{
+	float seen = 0.0;
+	const vec2 offs[5] = vec2[](vec2(0.0), vec2(0.6, 0.0), vec2(-0.6, 0.0), vec2(0.0, 0.6), vec2(0.0, -0.6));
+	for (int i = 0; i < 5; i++)
+	{
+		vec2 at = centre + offs[i] * max(sp.pos.z * 0.5, 0.75);
+		ivec2 q = clamp(ivec2(at), ivec2(0), ivec2(params.native.xy) - 1);
+		float depth = texelFetch(uDepth, q, 0).x;
+		float scene_z = params.camera.z / max(depth, 1e-6);
+		seen += sp.pos.w >= scene_z * 0.985 ? 1.0 : 0.0;
+	}
+	return seen / 5.0;
+}
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	ivec2 size = imageSize(uOutput);
+	if (any(greaterThanEqual(p, size)))
+		return;
+	vec3 color = texelFetch(uInput, p, 0).rgb;
+	vec2 native = output_to_native(vec2(p) + 0.5);
+	ivec2 np = ivec2(floor(native));
+	bool inside = all(greaterThanEqual(np, ivec2(0))) && all(lessThan(np, ivec2(params.native.xy)));
+	if (!inside || texelFetch(uFlat, np, 0).x > 0.5)
+	{
+		imageStore(uOutput, p, vec4(color, 1.0));
+		return;
+	}
+
+	// Native pixels per output pixel: the edge softness of shapes.
+	float px = float(params.native.x) / (float(params.circuit.z) * params.camera.w);
+	vec3 lin = to_linear(color);
+	uint n = min(sprites.count.x, 64u);
+	for (uint i = 0u; i < n; i++)
+	{
+		Sprite sp = sprites.s[i];
+		vec2 centre = sp.pos.xy - vec2(params.vram2.yz);
+		float r = sp.pos.z;
+		vec2 d = (native - centre) / vec2(r, r * sp.shape.w);
+		if (sp.shape.x < 0.5)
+		{
+			float d2 = dot(d, d);
+			if (d2 > 9.0)
+				continue;
+			float vis = visibility(sp, centre) * scene_light(centre);
+			if (vis <= 0.0)
+				continue;
+			// A bright core and a wide soft halo.
+			float glow = exp(-d2 * 14.0) * 1.6 + exp(-d2 * 1.6) * 0.35;
+			lin += sp.color.rgb * (sp.color.a * vis * glow);
+		}
+		else
+		{
+			if (dot(d, d) > 1.6)
+				continue;
+			float vis = visibility(sp, centre) * scene_light(centre);
+			if (vis <= 0.0)
+				continue;
+			float c = cos(sp.shape.y), s = sin(sp.shape.y);
+			float along = d.x * c + d.y * s;     // along the heading
+			float across = -d.x * s + d.y * c;
+			float aa = max(px / r, 0.08);
+			// Body: a thin dark ellipse along the heading.
+			float body = 1.0 - smoothstep(1.0 - aa * 2.0, 1.0 + aa * 2.0,
+			                              length(vec2(along / 0.42, across / 0.10)));
+			// Wings: a pair spread across the body, reaching `span` to each side (narrow as they
+			// close), the forewings a little longer than the hindwings, a notch between them at
+			// the outer edge, darker towards the rim.
+			float span = max(sp.shape.z, 0.12);
+			float fore = along > 0.0 ? 0.52 : 0.40;
+			float wd = length(vec2(along / fore, across / span));
+			float notch = length(vec2((along + 0.02) / 0.14, (abs(across) - span) / (0.45 * span)));
+			float e = aa * 2.0 / span;
+			float wing = (1.0 - smoothstep(1.0 - e, 1.0 + e, wd)) * smoothstep(1.0 - e, 1.0 + e, notch);
+			vec3 wing_col = to_linear(sp.color.rgb) * (0.75 + 0.25 * span) * (1.0 - 0.5 * smoothstep(0.6, 1.0, wd));
+			float a = sp.color.a * vis;
+			lin = mix(lin, wing_col, wing * a * 0.92);
+			lin = mix(lin, vec3(0.012, 0.010, 0.008), body * a);
+		}
+	}
+	imageStore(uOutput, p, vec4(to_display(lin), 1.0));
+}

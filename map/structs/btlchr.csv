@@ -1,0 +1,204 @@
+offset,type,name,meaning,evidence,confidence
+0x16,u8,visible,battle property 0x54 stat_visible,BtlGetChrValue,high
+0x17,u8,hide,battle property 0xae stat_hide (?Visible),BtlGetChrValue,high
+0x18,u8,visible_eff,battle property 0xed stat_visible_eff,BtlGetChrValue,high
+0x19,u8,visible_cam,battle property 0xd8 stat_visible_cam,BtlGetChrValue,high
+0x1b,u8,visible_out,battle property 0xd9 stat_visible_out,BtlGetChrValue,high
+0x1c,u8,visible_out_on,battle property 0x150 stat_visible_out_on,BtlGetChrValue,high
+0x21,u8,motion_dispose_flag,battle property 0xee stat_motion_dispose_flag,BtlGetChrValue,high
+0x22,u8,model_dispose_flag,battle property 0xef stat_model_dispose_flag,BtlGetChrValue,high
+0x23,u8,fast_model_flag,battle property 0xde stat_fast_model_flag,BtlGetChrValue,high
+0x24,u8,model,battle property 0x58 stat_model,BtlGetChrValue,high
+0x26,u8,shadow,battle property 0xf1 stat_shadow,BtlGetChrValue,high
+0x2d,u8,bodyhit_flag,battle property 0x7f stat_bodyhit_flag,BtlGetChrValue,high
+0x34,u8,check_pos,battle property 0xf4 stat_check_pos,BtlGetChrValue,high
+0x39,u8,prop_153,battle property 0x153 prop_153,BtlGetChrValue,high
+0x3b,u8,eternal_relife,battle property 0x14e stat_eternal_relife (PermanentAutoLife),BtlGetChrValue,high
+0xb5,u8,death_pattern,battle property 0x4f stat_death_pattern (DeathAnimation),BtlGetChrValue,high
+0xb8,u8,center_chr_flag,battle property 0x129 stat_center_chr_flag,BtlGetChrValue,high
+0xb9,u8,death_return,battle property 0x14a stat_death_return (ReturnsBeforeDeathAnimation),BtlGetChrValue,high
+0xbb,u8,prop_154,battle property 0x154 prop_154,BtlGetChrValue,high
+0xc0,u16,round,battle property 0xda stat_round,BtlGetChrValue,high
+0xc5,u8,motion_speed_normal_start,battle property 0xfc stat_motion_speed_normal_start,BtlGetChrValue,high
+0xc8,u8,attack_motion_type,battle property 0xe5 stat_attack_motion_type,BtlGetChrValue,high
+0xc9,u8,return_motion_type,battle property 0x10d stat_return_motion_type,BtlGetChrValue,high
+0xca,u8,attack_return_flag,battle property 0x7b stat_attack_return_flag,BtlGetChrValue,high
+0xcc,u8,attack_normal_frame,battle property 0x7c stat_attack_normal_frame,BtlGetChrValue,high
+0xcd,u8,attack_near_frame,battle property 0x116 stat_attack_near_frame,BtlGetChrValue,high
+0xce,u8,attack_motion_frame,battle property 0x123 stat_attack_motion_frame,BtlGetChrValue,high
+0xd2,u8,move_flag,battle property 0x5d stat_move_flag,BtlGetChrValue,high
+0xd6,u8,move_target,battle property 0x5a stat_move_target,BtlGetChrValue,high
+0xdb,u8,direction_fix_flag,battle property 0xa4 stat_direction_fix_flag,BtlGetChrValue,high
+0xdc,u8,direction_change_flag,battle property 0xa2 stat_direction_change_flag,BtlGetChrValue,high
+0xdd,u8,direction_change_effect,battle property 0xa3 stat_direction_change_effect,BtlGetChrValue,high
+0xde,u8,disable_move_flag,battle property 0x7d stat_disable_move_flag (?Tough (No Delay recoil)),BtlGetChrValue,high
+0xdf,u8,disable_jump_flag,battle property 0x7e stat_disable_jump_flag (?Heavy (No lift off ground)),BtlGetChrValue,high
+0xe0,u8,motionlv,battle property 0x5b stat_motionlv (AnimationsVariant),BtlGetChrValue,high
+0xe2,u8,damage_chr,battle property 0x59 stat_damage_chr (?Host),BtlGetChrValue,high
+0xe3,u8,appear_invisible_flag,battle property 0xa9 stat_appear_invisible_flag,BtlGetChrValue,high
+0xe4,u8,appear_count,battle property 0xe9 stat_appear_count,BtlGetChrValue,high
+0xe5,u8,avoid_flag,battle property 0xab stat_avoid_flag,BtlGetChrValue,high
+0xe6,u8,adjust_pos_flag,battle property 0x76 stat_adjust_pos_flag,BtlGetChrValue,high
+0xf3,u8,hit_terminate_flag,battle property 0xa5 stat_hit_terminate_flag,BtlGetChrValue,high
+0xf7,u8,neck_target_flag,battle property 0x14f stat_neck_target_flag,BtlGetChrValue,high
+0xfb,u8,win_pose,battle property 0xdc stat_win_pose,BtlGetChrValue,high
+0xfc,u8,win_se,battle property 0xf5 stat_win_se,BtlGetChrValue,high
+0xfd,u8,appear_motion_flag,battle property 0x86 stat_appear_motion_flag (BirthAnimation),BtlGetChrValue,high
+0xfe,u8,live_motion,battle property 0x5e stat_live_motion,BtlGetChrValue,high
+0x102,u8,num_print_element,battle property 0x152 stat_num_print_element,BtlGetChrValue,high
+0x106,u8,command_type,battle property 0xe0 stat_command_type,BtlGetChrValue,high
+0x107,u8,inv_physic_motion,battle property 0x77 stat_inv_physic_motion (DullHitReactionToPhys),BtlGetChrValue,high
+0x108,u8,wait_motion_flag,battle property 0x7a stat_wait_motion_flag,BtlGetChrValue,high
+0x10a,u8,near_motion,battle property 0xf7 stat_near_motion,BtlGetChrValue,high
+0x10b,u8,near_motion_set,battle property 0xfa stat_near_motion_set (?ForceCloseRangeAttackAnim),BtlGetChrValue,high
+0x10e,u8,dmg_dir,battle property 0xa1 stat_dmg_dir,BtlGetChrValue,high
+0x10f,u8,weak_motion,battle property 0x121 stat_weak_motion,BtlGetChrValue,high
+0x111,u8,magiclv,battle property 0x85 stat_magiclv,BtlGetChrValue,high
+0x172,u16,round_return,battle property 0xdb stat_round_return,BtlGetChrValue,high
+0x174,u8,own_attack_near,battle property 0xfd stat_own_attack_near,BtlGetChrValue,high
+0x178,u8,idle2_prob,battle property 0xe4 stat_idle2_prob,BtlGetChrValue,high
+0x179,u8,attack_inc_speed,battle property 0xe6 stat_attack_inc_speed,BtlGetChrValue,high
+0x17a,u8,attack_dec_speed,battle property 0xe7 stat_attack_dec_speed,BtlGetChrValue,high
+0x17b,u8,motion_num,battle property 0xea stat_motion_num,BtlGetChrValue,high
+0x1a8,u32,damage_num_pos,battle property 0x105 stat_damage_num_pos,BtlGetChrValue,high
+0x1ac,u32,limit_bar_pos,battle property 0x128 stat_limit_bar_pos,BtlGetChrValue,high
+0x1bc,u8,area,battle property 0x1c stat_area (Area),BtlGetChrValue,high
+0x1be,u8,pos,battle property 0x1d stat_pos (Position),BtlGetChrValue,high
+0x1bf,u8,far,battle property 0x1e stat_far (BattleDistance),BtlGetChrValue,high
+0x1c4,u8,group,battle property 0x1f stat_group (EnemyGroup),BtlGetChrValue,high
+0x1c5,u8,fly,battle property 0x1a stat_fly,BtlGetChrValue,high
+0x1c8,u8,adjust_pos,battle property 0x5f stat_adjust_pos,BtlGetChrValue,high
+0x1c9,u8,move_area,battle property 0x55 stat_move_area (AreaToMoveTo),BtlGetChrValue,high
+0x1cb,u8,move_pos,battle property 0x56 stat_move_pos (PositionToMoveTo),BtlGetChrValue,high
+0x1cd,u8,height_on,battle property 0x60 stat_height_on,BtlGetChrValue,high
+0x1ce,u8,sleep_recover_flag,battle property 0x61 stat_sleep_recover_flag,BtlGetChrValue,high
+0x200,u8[0x14],name,name (party: SaveRam.names entry; 0x200..0x3e4 is the stats block cleared at setup),BtlChrSetup,high
+0x23c,u8,kind_flags,bits read by BtlGetChrValue: bit 0 stat_man; bit 1 stat_woman; bit 2 stat_summon,BtlGetChrValue,high
+0x23e,u8,weapon_slot,equipped weapon (PlyData.weapon_slot),BtlChrWeaponSetup,high
+0x23f,u8,armor_slot,equipped armour (PlyData.armor_slot),BtlChrWeaponSetup,high
+0x240,u32,max_hp,max HP (party: PlyData.max_hp; monster: data +0x14); battle property 2 stat_maxhp,BtlChrWeaponSetup BtlChrField240,high
+0x244,u32,max_mp,max MP (party: PlyData.max_mp; monster: data +0x18); property 3 stat_maxmp,BtlChrWeaponSetup,high
+0x248,u32,max_hp_base,max HP before break-limit / status changes (copy at setup),BtlChrWeaponSetup,medium
+0x24c,u32,max_mp_base,max MP before changes (copy at setup),BtlChrWeaponSetup,medium
+0x250,u32,overkill_hp,overkill threshold (monster data +0x1c; party: max HP); property 0x10c stat_over_kill_hp,BtlChrSetup BtlGetChrValue,high
+0x254,u8,str,battle property 0x9 stat_str (STR),BtlGetChrValue,high
+0x255,u8,def,battle property 0xa stat_vit (DEF),BtlGetChrValue,high
+0x256,u8,mag,battle property 0xb stat_mag (MAG),BtlGetChrValue,high
+0x257,u8,mdef,battle property 0xc stat_spirit (MDF),BtlGetChrValue,high
+0x258,u8,agi,battle property 0xd stat_dex (AGI),BtlGetChrValue,high
+0x259,u8,luck,battle property 0xe stat_luck (LCK),BtlGetChrValue,high
+0x25a,u8,eva,battle property 0xf stat_avoid (EVA),BtlGetChrValue,high
+0x25b,u8,acc,battle property 0x10 stat_hit (ACC),BtlGetChrValue,high
+0x25c,u8,bonus_str,battle property 0x12e stat_str_up (BonusSTR),BtlGetChrValue,high
+0x25d,u8,bonus_def,battle property 0x12f stat_vit_up (BonusDEF),BtlGetChrValue,high
+0x25e,u8,bonus_mag,battle property 0x130 stat_mag_up (BonusMAG),BtlGetChrValue,high
+0x25f,u8,bonus_mdef,battle property 0x131 stat_spirit_up (BonusMDF),BtlGetChrValue,high
+0x260,u8,bonus_agi,battle property 0x132 stat_dex_up (BonusAGI),BtlGetChrValue,high
+0x261,u8,bonus_luck,battle property 0x133 stat_luck_up (BonusLCK),BtlGetChrValue,high
+0x262,u8,bonus_eva,battle property 0x134 stat_avoid_up (BonusEVA),BtlGetChrValue,high
+0x263,u8,bonus_acc,battle property 0x135 stat_hit_up (BonusACC),BtlGetChrValue,high
+0x264,u16,sp_flags,bits read by BtlGetChrValue: bit 0 stat_sp_hard (Armored); bit 1 stat_sp_ratio (?ImmuneToFractionalDmg); bit 2 stat_sp_zombie (?ImmuneToLife); bit 3 stat_sp_see (?ImmuneToSensor); bit 4 stat_sp_live; bit 5 stat_sp_inv_physic (NullPhysical); bit 6 stat_sp_inv_magic (NullMagic); bit 7 stat_sp_invincible (NullDamage); bit 8 stat_def_ctb (ImmunityDelay); bit 9 stat_sp_disable_zan (NullSlice); bit 10 stat_sp_wairo (?BribeImmunity),BtlGetChrValue,high
+0x266,u8,poison_per,battle property 0x11 stat_poison_per (PoisonDamage%),BtlGetChrValue,high
+0x267,u8,limit_type,battle property 0x12 stat_limit_type (OverdriveMode),BtlGetChrValue,high
+0x268,u8,limit_gauge,battle property 0x13 stat_limit_gauge (OverdriveCurrent),BtlGetChrValue,high
+0x269,u8,limit_gauge_max,battle property 0x14 stat_limit_gauge_max (OverdriveMax),BtlGetChrValue,high
+0x26e,u8,chr_id,"battle character id (party 0..0x13, monsters 0x14..)",BtlChrSetup,high
+0x26f,u8,icon_number,battle property 0x103 stat_icon_number (CTBIconNumber),BtlGetChrValue,high
+0x270,u8,prov_chr,battle property 0x101 stat_prov_chr (ProvokerActor),BtlGetChrValue,high
+0x274,u8,death_sentence_count,battle property 0xa0 stat_death_sentence_count (DoomCounterCurrent),BtlGetChrValue,high
+0x275,u8,death_sentence_start,battle property 0x9f stat_death_sentence_start (DoomCounterInitial),BtlGetChrValue,high
+0x277,u8,prov_command_flag,battle property 0x100 stat_prov_command_flag (RetainsControlWhenProvoked),BtlGetChrValue,high
+0x278,u32,ply_word14,PlyData +0x14 at setup,BtlChrSetup,low
+0x27c,u32,hp,current HP; property 0 stat_hp,BtlChrSetup (PlyData.hp / monster data +0x14),high
+0x280,u32,mp,current MP; property 1 stat_mp,BtlChrSetup (PlyData.mp / monster data +0x18),high
+0x286,u8,element_absorb,bits read by BtlGetChrValue: bit 0 stat_abs_fire (AbsorbFire); bit 1 stat_abs_cold (AbsorbIce); bit 2 stat_abs_thunder (AbsorbThunder); bit 3 stat_abs_water (AbsorbWater); bit 4 stat_abs_holy (AbsorbHoly),BtlGetChrValue,high
+0x287,u8,element_null,bits read by BtlGetChrValue: bit 0 stat_inv_fire (NullFire); bit 1 stat_inv_cold (NullIce); bit 2 stat_inv_thunder (NullThunder); bit 3 stat_inv_water (NullWater); bit 4 stat_inv_holy (NullHoly),BtlGetChrValue,high
+0x288,u8,element_resist,bits read by BtlGetChrValue: bit 0 stat_half_fire (ResistFire); bit 1 stat_half_cold (ResistIce); bit 2 stat_half_thunder (ResistThunder); bit 3 stat_half_water (ResistWater); bit 4 stat_half_holy (ResistHoly),BtlGetChrValue,high
+0x289,u8,element_weak,bits read by BtlGetChrValue: bit 0 stat_weak_fire (WeakFire); bit 1 stat_weak_cold (WeakIce); bit 2 stat_weak_thunder (WeakThunder); bit 3 stat_weak_water (WeakWater); bit 4 stat_weak_holy (WeakHoly),BtlGetChrValue,high
+0x2b2,u16,status_flags,bits read by BtlGetChrValue: bit 4 stat_power_break (StatusPowerBreak); bit 5 stat_magic_break (StatusMagicBreak); bit 6 stat_armor_break (StatusArmorBreak); bit 7 stat_mental_break (StatusMentalBreak); bit 8 stat_confuse (StatusConfusion); bit 9 stat_berserk (StatusBerserk); bit 10 stat_prov (StatusProvoke); bit 11 stat_threat (StatusThreaten); bit ? (property 0xf9) stat_talk_stat2 (presentWithoutDthPtfSlpSilCnfBsk); bit ? (property 0xfe) stat_talk_stat3 (presentWithoutDthPtfSlpSilCnfBskYellowHp),BtlGetChrValue,high
+0x2b4,u8,sleep,battle property 0x2d stat_sleep (StatusSleep),BtlGetChrValue,high
+0x2b5,u8,silence,battle property 0x2e stat_silence (StatusSilence),BtlGetChrValue,high
+0x2b6,u8,dark,battle property 0x2f stat_dark (StatusDarkness),BtlGetChrValue,high
+0x2b7,u8,shell,battle property 0x30 stat_shell (StatusShell),BtlGetChrValue,high
+0x2b8,u8,protess,battle property 0x31 stat_protess (StatusProtect),BtlGetChrValue,high
+0x2b9,u8,reflect,battle property 0x32 stat_reflect (StatusReflect),BtlGetChrValue,high
+0x2ba,u8,bawater,battle property 0x33 stat_bawater (StatusNulTide),BtlGetChrValue,high
+0x2bb,u8,bafire,battle property 0x34 stat_bafire (StatusNulBlaze),BtlGetChrValue,high
+0x2bc,u8,bathunder,battle property 0x35 stat_bathunder (StatusNulShock),BtlGetChrValue,high
+0x2bd,u8,bacold,battle property 0x36 stat_bacold (StatusNulFrost),BtlGetChrValue,high
+0x2be,u8,regen,battle property 0x37 stat_regen (StatusRegen),BtlGetChrValue,high
+0x2bf,u8,haste,battle property 0x38 stat_haste (StatusHaste),BtlGetChrValue,high
+0x2c0,u8,slow,battle property 0x39 stat_slow (StatusSlow),BtlGetChrValue,high
+0x2c2,u16,status_flags2,bits read by BtlGetChrValue: bit 0 stat_live (?StatusScan); bit 1 stat_str_memory (StatusDistillPower); bit 2 stat_mag_memory (?StatusDistillMana); bit 3 stat_dex_memory (?StatusDistillSpeed); bit 4 stat_move_memory (StatusUnusedDash); bit 5 stat_ability_memory (?StatusDistillAbility); bit 6 stat_dodge (StatusShield); bit 7 stat_defend (StatusBoost); bit 8 stat_blow (StatusEject); bit 9 stat_relife (StatusAutoLife); bit 10 stat_curse (StatusCurse); bit 11 stat_defense (StatusDefend); bit 12 stat_protect (StatusGuard); bit 13 stat_iron (StatusSentinel); bit 14 stat_death_sentence (StatusDoom); bit ? (property 0x155) ?,BtlGetChrValue,high
+0x2ed,u8,def_death,battle property 0xaf stat_def_death (StatusResistanceDeath),BtlGetChrValue,high
+0x2ee,u8,def_zombie,battle property 0xb0 stat_def_zombie (StatusResistanceZombie),BtlGetChrValue,high
+0x2ef,u8,def_stone,battle property 0xb1 stat_def_stone (StatusResistancePetrify),BtlGetChrValue,high
+0x2f0,u8,def_poison,battle property 0xb2 stat_def_poison (StatusResistancePoison),BtlGetChrValue,high
+0x2f1,u8,def_power_break,battle property 0xb3 stat_def_power_break (StatusResistancePowerBreak),BtlGetChrValue,high
+0x2f2,u8,def_magic_break,battle property 0xb4 stat_def_magic_break (StatusResistanceMagicBreak),BtlGetChrValue,high
+0x2f3,u8,def_armor_break,battle property 0xb5 stat_def_armor_break (StatusResistanceArmorBreak),BtlGetChrValue,high
+0x2f4,u8,def_mental_break,battle property 0xb6 stat_def_mental_break (StatusResistanceMentalBreak),BtlGetChrValue,high
+0x2f5,u8,def_confuse,battle property 0xb7 stat_def_confuse (StatusResistanceConfusion),BtlGetChrValue,high
+0x2f6,u8,def_berserk,battle property 0xb8 stat_def_berserk (StatusResistanceBerserk),BtlGetChrValue,high
+0x2f7,u8,def_prov,battle property 0xb9 stat_def_prov (StatusResistanceProvoke),BtlGetChrValue,high
+0x2f8,u8,def_threat,battle property 0xba stat_def_threat (StatusChanceThreaten),BtlGetChrValue,high
+0x2f9,u8,def_sleep,battle property 0xbb stat_def_sleep (StatusResistanceSleep),BtlGetChrValue,high
+0x2fa,u8,def_silence,battle property 0xbc stat_def_silence (StatusResistanceSilence),BtlGetChrValue,high
+0x2fb,u8,def_dark,battle property 0xbd stat_def_dark (StatusResistanceDarkness),BtlGetChrValue,high
+0x2fc,u8,def_shell,battle property 0xbe stat_def_shell (StatusResistanceShell),BtlGetChrValue,high
+0x2fd,u8,def_protess,battle property 0xbf stat_def_protess (StatusResistanceProtect),BtlGetChrValue,high
+0x2fe,u8,def_reflect,battle property 0xc0 stat_def_reflect (StatusResistanceReflect),BtlGetChrValue,high
+0x2ff,u8,def_bawater,battle property 0xc1 stat_def_bawater (StatusResistanceNulTide),BtlGetChrValue,high
+0x300,u8,def_bafire,battle property 0xc2 stat_def_bafire (StatusResistanceNulBlaze),BtlGetChrValue,high
+0x301,u8,def_bathunder,battle property 0xc3 stat_def_bathunder (StatusResistanceNulShock),BtlGetChrValue,high
+0x302,u8,def_bacold,battle property 0xc4 stat_def_bacold (StatusResistanceNulFrost),BtlGetChrValue,high
+0x303,u8,def_regen,battle property 0xc5 stat_def_regen (StatusResistanceRegen),BtlGetChrValue,high
+0x304,u8,def_haste,battle property 0xc6 stat_def_haste (StatusResistanceHaste),BtlGetChrValue,high
+0x305,u8,def_slow,battle property 0xc7 stat_def_slow (StatusResistanceSlow),BtlGetChrValue,high
+0x306,u16,status_immune_flags2,bits read by BtlGetChrValue: bit 0 stat_def_live (StatusImmunityScan); bit 1 stat_def_str_memory (StatusImmunityDistillPower); bit 2 stat_def_mag_memory (StatusImmunityDistillMana); bit 3 stat_def_dex_memory (StatusImmunityDistillSpeed); bit 4 stat_def_move_memory (StatusImmunityUnusedDash); bit 5 stat_def_ability_memory (StatusImmunityDistillAbility); bit 6 stat_def_dodge (StatusImmunityShield); bit 7 stat_def_defend (StatusImmunityBoost); bit 8 stat_def_blow (StatusImmunityEject); bit 9 stat_def_relife (StatusImmunityAutoLife); bit 10 stat_def_curse (StatusImmunityCurse); bit 11 stat_def_defense (StatusImmunityDefend); bit 12 stat_def_protect (StatusImmunityGuard); bit 13 stat_def_iron (StatusImmunitySentinel); bit 14 stat_def_death_sentence (StatusImmunityDoom),BtlGetChrValue,high
+0x308,u8,ctb,battle property 0xe8 stat_ctb (CurrentTurnDelay),BtlGetChrValue,high
+0x368,u16[3],auto_abilities,"auto-ability bits (properties 0x3a.. ability_see, ability_lead, ability_counter, ..., ability_nonencount)",BtlGetChrValue,high
+0x36a,u16,flags_36a,bits read by BtlGetChrValue: bit 15 ability_hp_recover,BtlGetChrValue,high
+0x36c,u16,flags_36c,bits read by BtlGetChrValue: bit 0 ability_mp_recover; bit 1 ability_nonencount,BtlGetChrValue,high
+0x378,u8,use_mp,battle property 0x136 stat_use_mp,BtlGetChrValue,high
+0x379,u8,use_limit,battle property 0x137 stat_use_limit,BtlGetChrValue,high
+0x37a,u8,use_mp0,battle property 0x102 stat_use_mp0 (MP0),BtlGetChrValue,high
+0x37b,u8,use_limit_all,battle property 0x138 stat_use_limit_all,BtlGetChrValue,high
+0x37c,u8,continue_magic,battle property 0x139 stat_continue_magic (isDoublecasting),BtlGetChrValue,high
+0x37d,u8,summoner,battle property 0x106 stat_summoner,BtlGetChrValue,high
+0x387,u8,attack_num,battle property 0xf6 stat_attack_num,BtlGetChrValue,high
+0x38b,u8,command_exe_count,battle property 0x114 stat_command_exe_count (TurnsTaken),BtlGetChrValue,high
+0x38c,u8,consent,battle property 0x115 stat_consent (YojimboReaction),BtlGetChrValue,high
+0x38d,u8,energy,battle property 0x117 stat_energy (MagusSisterMotivation),BtlGetChrValue,high
+0x390,u32,hp_at_start,HP when the battle started (copy at setup),BtlChrSetup,medium
+0x394,u32,mp_at_start,MP when the battle started (copy at setup),BtlChrSetup,medium
+0x3ac,u8,death_status,battle property 0x126 stat_death_status,BtlGetChrValue,high
+0x3bc,u8,regen_damage_flag,battle property 0x151 stat_regen_damage_flag,BtlGetChrValue,high
+0x3d0,u8,limit_bar_flag,battle property 0x89 stat_limit_bar_flag (showOverdriveBar),BtlGetChrValue,high
+0x3d1,u8,limit_bar_flag_cam,battle property 0x88 stat_limit_bar_flag_cam,BtlGetChrValue,high
+0x9ec,u32,damage_hp,last HP damage taken; property 0xa6 stat_damage_hp,BtlGetChrValue,high
+0x9f0,u32,damage_mp,last MP damage taken; property 0xa7 stat_damage_mp,BtlGetChrValue,high
+0x9f4,u32,damage_ctb,last CTB damage taken; property 0xa8 stat_damage_ctb,BtlGetChrValue,high
+0xa80,u8,inbattle,battle property 0x15 stat_inbattle (isOnFrontline),BtlGetChrValue,high
+0xa82,u8,target_list,battle property 0x127 stat_target_list,BtlGetChrValue,high
+0xa85,u8,escape_flag,battle property 0xad stat_escape_flag,BtlGetChrValue,high
+0xa89,u8,exist_flag,battle property 0x8e stat_exist_flag (?MustBeKilledForBattleEnd),BtlGetChrValue,high
+0xa8a,u8,blow_exist_flag,battle property 0xac stat_blow_exist_flag,BtlGetChrValue,high
+0xa8e,u8,action,battle property 0x51 stat_action (GetsTurns),BtlGetChrValue,high
+0xa8f,u8,ctb_list,battle property 0x53 stat_ctb_list (VisibleOnCTB),BtlGetChrValue,high
+0xa90,u8,hp_list,battle property 0xd7 stat_hp_list (VisibleOnFrontlinePartyList),BtlGetChrValue,high
+0xa91,u8,cursor,battle property 0x52 stat_cursor (Targetable),BtlGetChrValue,high
+0xa92,u8,event_chr,battle property 0x50 stat_event_chr,BtlGetChrValue,high
+0xa93,u8,effect_target_flag,battle property 0xe1 stat_effect_target_flag,BtlGetChrValue,high
+0xa9b,u8,steal_count,battle property 0x79 stat_steal_count (TimesStolenFrom),BtlGetChrValue,high
+0xa9c,u8,will_die,battle property 0x1b stat_will_die (?willDieToAttack),BtlGetChrValue,high
+0xaa9,u8,cursor_element,battle property 0x87 stat_cursor_element,BtlGetChrValue,high
+0xabc,u8,effvar,battle property 0x80 stat_effvar,BtlGetChrValue,high
+0xabe,u8,effect_hit_num,battle property 0xaa stat_effect_hit_num,BtlGetChrValue,high
+0xac0,u8,magic_effect_ground,battle property 0xe2 stat_magic_effect_ground,BtlGetChrValue,high
+0xac1,u8,magic_effect_water,battle property 0xe3 stat_magic_effect_water,BtlGetChrValue,high
+0xaca,u16,sound_hit_num,battle property 0x104 stat_sound_hit_num,BtlGetChrValue,high
+0xc10,u32,max_hp_c10,max HP copy (setup),BtlChrSetup,low
+0xc24,u8,info_mes_id,battle property 0xeb stat_info_mes_id,BtlGetChrValue,high
+0xc25,u8,live_mes_id,battle property 0xec stat_live_mes_id,BtlGetChrValue,high
+0xc38,ptr,loot,per-character reward / steal / drop record (*0x6463d0 + id*0x118); properties 0x81.. read through it,BtlChrSetup BtlGetChrValue,high

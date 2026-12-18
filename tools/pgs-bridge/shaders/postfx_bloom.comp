@@ -1,0 +1,64 @@
+#version 450
+// Bloom chain. MODE 0: bright parts of the scanout (3D pixels only) into the half-resolution
+// level; MODE 1: downsample a level (4 bilinear taps); MODE 2: add the tent-upsampled smaller
+// level to this one (in place).
+layout(local_size_x = 8, local_size_y = 8) in;
+
+#include "postfx_common.h"
+
+layout(set = 0, binding = 0) uniform sampler2D uInput;  // scanout (0) or another level
+layout(set = 0, binding = 1) uniform sampler2D uFlat;
+layout(rgba16f, set = 0, binding = 2) uniform image2D uLevel;
+layout(std430, set = 0, binding = 3) readonly buffer StatsBuffer { Stats stats; } stats_buffer;
+
+layout(push_constant, std430) uniform Registers
+{
+	uvec2 size;       // this level
+	vec2 inv_input;   // 1 / input size
+	uint mode;
+} registers;
+
+void main()
+{
+	ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+	if (any(greaterThanEqual(uvec2(p), registers.size)))
+		return;
+	vec2 uv = (vec2(p) + 0.5) / vec2(registers.size);
+
+	if (registers.mode == 0u)
+	{
+		vec3 acc = vec3(0.0);
+		float threshold = max(params.light.w, stats_buffer.stats.extra.x * 3.0);
+		for (int i = 0; i < 4; i++)
+		{
+			vec2 o = vec2(p * 2 + ivec2(i & 1, i >> 1)) + 0.5;
+			vec2 n = output_to_native(o);
+			bool inside = all(greaterThanEqual(n, vec2(0.0))) && all(lessThan(n, vec2(params.native.xy)));
+			if (!inside || texelFetch(uFlat, ivec2(n), 0).x > 0.5)
+				continue;
+			vec3 hdr = expand_hdr(to_linear(textureLod(uInput, o * registers.inv_input, 0.0).rgb));
+			acc += max(hdr - threshold, vec3(0.0));
+		}
+		imageStore(uLevel, p, vec4(acc * 0.25, 1.0));
+	}
+	else if (registers.mode == 1u)
+	{
+		vec2 h = 0.5 * registers.inv_input;
+		vec3 acc = textureLod(uInput, uv + vec2(-h.x, -h.y), 0.0).rgb +
+		           textureLod(uInput, uv + vec2(h.x, -h.y), 0.0).rgb +
+		           textureLod(uInput, uv + vec2(-h.x, h.y), 0.0).rgb +
+		           textureLod(uInput, uv + vec2(h.x, h.y), 0.0).rgb;
+		imageStore(uLevel, p, vec4(acc * 0.25, 1.0));
+	}
+	else
+	{
+		vec2 t = registers.inv_input;
+		vec3 acc = textureLod(uInput, uv, 0.0).rgb * 4.0;
+		acc += (textureLod(uInput, uv + vec2(-t.x, 0.0), 0.0).rgb + textureLod(uInput, uv + vec2(t.x, 0.0), 0.0).rgb +
+		        textureLod(uInput, uv + vec2(0.0, -t.y), 0.0).rgb + textureLod(uInput, uv + vec2(0.0, t.y), 0.0).rgb) * 2.0;
+		acc += textureLod(uInput, uv + vec2(-t.x, -t.y), 0.0).rgb + textureLod(uInput, uv + vec2(t.x, -t.y), 0.0).rgb +
+		       textureLod(uInput, uv + vec2(-t.x, t.y), 0.0).rgb + textureLod(uInput, uv + vec2(t.x, t.y), 0.0).rgb;
+		vec3 here = imageLoad(uLevel, p).rgb;
+		imageStore(uLevel, p, vec4(here + acc / 16.0, 1.0));
+	}
+}

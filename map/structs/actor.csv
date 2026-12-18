@@ -1,0 +1,84 @@
+offset,type,name,meaning,evidence,confidence
+0x0,u16,chr_id,"character / model id (party 1-8; 0x65-0x6c their cutscene models)",logFacePoses in port/ffx_overrides.cpp; ev_DisposeMotionGroup,medium
+0x10,f32[4],pos,"world position x, y, z (w)",ActorSetPos ActorsNavAndCollide ActorMatrixUpdate,medium
+0x20,f32[4],pos_prev,"position at the start of the frame (copied from +0x10 by ActorsMotionTick / ActorSetPos)",ActorsMotionTick ActorSetPos,medium
+0x30,f32[4],pos_draw,"position copy used for drawing (ActorsDraw copies +0x10)",ActorsDraw,medium
+0x40,f32,nav_a,"navigation value (x side)",NavWalk ActorNavUpdate,low
+0x44,f32,nav_b,"navigation value (height side)",NavWalk ActorNavUpdate,low
+0x48,f32,nav_c,"navigation value (z side)",NavWalk ActorNavUpdate,low
+0x50,f32,vel_x,"velocity x (added to the position by ActorsNavAndCollide)",ActorsNavAndCollide ActorsMotionTick,medium
+0x54,f32,vel_y,"velocity y (pos y += it)",ActorsNavAndCollide,medium
+0x58,f32,vel_z,velocity z,ActorsNavAndCollide ActorsMotionTick,medium
+0x60,f32,scale_x,scale x,ActorSetScale ActorSetScaleXYZ ActorScaleX (native ScaleActor),high
+0x64,f32,scale_y,scale y,ActorSetScaleXYZ ActorScaleY,high
+0x68,f32,scale_z,scale z,ActorSetScaleXYZ ActorScaleZ,high
+0x70,f32,offset_x,draw offset x,ActorSetOffset (native SetOffset),high
+0x74,f32,offset_y,draw offset y,ActorSetOffset,high
+0x78,f32,offset_z,draw offset z,ActorSetOffset,high
+0x160,f32,speed,movement speed,ActorSetSpeed ActorGetSpeed,high
+0x164,f32,yaw_target,target yaw,ActorSetYaw (native SetRotationYaw),high
+0x174,f32,yaw,current yaw,ActorSetYaw ActorBaseMotion,medium
+0x178,f32,ground_height,ground height,ActorSetGroundHeight,high
+0x17c,f32,run_threshold,walk -> run speed threshold,ActorSetRunThreshold (native SetMoveSetChangeRun),high
+0x180,f32,clip_z,clip distance (stored x10),ActorSetClipZ,high
+0x188,f32,shadow_height,shadow height,ActorSetShadowHeight,high
+0x18c,u8,flags18c,flags (bit 0 tested),0x110758 0x110760 0x110908,medium
+0x18d,u8,hide_calc,hide-calc,ActorSetHideCalc,high
+0x18e,u8,gravity_mode,gravity mode,ActorSetGravityMode,high
+0x18f,u8,shadow_mode,shadow mode,ActorSetShadowMode,high
+0x190,u8,chr_linked,set when a model is loaded / linked to a battle chr,ActorSetChrByte190,medium
+0x191,u8,field_mode,field mode (also picks the default motion),ActorSetFieldMode 0x105320,high
+0x192,u8,motion_type,motion type: picks the base-motion routine (0x107600 / 0x1078c0),ActorSetMotionType ActorsMotionTick,high
+0x193,u8,byte193,set by 0x10c790,0x10c790,medium
+0x194,u8,plight_mask,point-light mask,ActorSetPLight ActorSetPLightMask ActorGetPLight,high
+0x198,u32,word198,set by 0x110b50,0x110b50,medium
+0x1a0,u64,flags,"flag word: bit 0 calc normals, 11 clip, 18 shade, 19 draw cull, 20 keep fps, 22 cloth, 24-26 per-frame, 30 overlap hit, 35 VU1 clip mode (map/actor.md)",ActorSetCalcNormals ActorSetClip ActorSetShadeFlag ActorsClearFrameFlags,high
+0x1a8,ptr,attached_to,actor this one is attached to (copies its +0x1c4),ActorSetAttachedTo,high
+0x1c0,f32,bind_scale,bind scale,ActorSetBindScale,high
+0x1c8,ptr,parts,"model parts, 0x30 bytes each: +4, +8, +0x14 alpha, +0x18 hide",ActorPartSetHide ActorPartSetAlpha,high
+0x1cc,ptr,model_header,model header (+4 version; +6/+0xa read when version > 0x830),0x10b920 0x10b948,medium
+0x1d0,ptr,model_defaults,"model defaults: +0x14 motion data, +0x1c..+0x30 default thickness / camera height",0x110910 0x1109e0 0x110af0,medium
+0x320,ptr,bones,"bone records, 0x140 bytes each (+0x90 matrix, +0xd4, +0xe8)",ActorPartMatrixGet 0x107408 0x108db8,high
+0x34c,f32,fade_target,transparency fade target,ActorSetTransparency,medium
+0x350,u32,fade_frames,transparency fade frames,ActorSetTransparency,medium
+0x358,u8[16],shade,shade parameters,ActorSetShade,medium
+0x370,f32,fade2_target,second fade block (same shape as +0x34c),0x110548,medium
+0x404,u32,word404,set/read by 0x110b80 / 0x110b78,0x110b80 0x110b78,medium
+0x411,u8,neck_mode,"neck mode: 1 off, 2 face an actor, 3 face a point, 4 fixed angles",ActorNeck*,high
+0x424,f32,neck_speed,neck turn speed (0 -> 6.0),ActorSetNeckSpeed,high
+0x428,f32,neck_limit_a,neck limit,0x10a270,medium
+0x42c,f32,neck_limit_b,neck limit,0x10a270,medium
+0x4d0,u8[16],neck_target,"neck target (actor, point or angles)",ActorNeck*,medium
+0x4e0,u8,mouth_movement,mouth (lip) movement on,ActorSetMouthMovement,high
+0x4e4,u32,copy_5605e0,copy of 0x5605e0,0x109bf8,medium
+0x4f0,f32,thickness_a,thickness (<= 0 -> model default),ActorSetThickness,high
+0x4f8,f32,thickness_b,thickness (<= 0 -> model default),ActorSetThickness,high
+0x4fc,f32,thickness_c,thickness (<= 0 -> model default),ActorSetThickness,high
+0x500,f32,cam_height,camera height (battle),ActorCamHeight,high
+0x504,u32,word504,set by 0x110848,0x110848,medium
+0x50c,f32,weight,weight,ActorSetWeight,high
+0x510,f32,accum510,accumulator (0x110160 adds to it),0x110160,medium
+0x6e0,s32,draw_sort_key,draw sort key (0x10c768 compares two actors by it),0x10c768,medium
+0x6f0,ptr,clut_list,CLUT list,ActorTexSetClutBase,high
+0x6f4,u16,clut_count,CLUT count,ActorTexSetClutBase,high
+0x6f8,ptr,image_list,image list (0x70 bytes each),ActorTexSetImageBase 0x10d2c0,high
+0x6fc,u16,image_count,image count,ActorTexSetImageBase,high
+0x708,u32,texanim_on,texture animation present,ActorTexAnimStart,medium
+0x70c,u32,texanim_id,texture animation id,ActorTexAnimStart,medium
+0x710,ptr,records710,"0x10-byte records (+0, +4)",0x117bf8 0x117c18,medium
+0x730,u16,motion_flags,motion flags,0x105e18,medium
+0x732,u16,motion_loop,motion loop,ActorSetMotionLoop,high
+0x738,u32,motion_state,motion state (cleared with +0x720 and +0x7f4 by 0x105e08),ActorMotionState,high
+0x742,u8,oneshot_motion,one-shot (scripted) motion playing,ActorMotionPlaying ActorPlayAnim,high
+0x743,u8,byte743,set by 0x105750,0x105750,medium
+0x746,u16,motion_blend,motion blend (interpolation) frames,ActorSetMotionBlend (native SetMotionHokan),high
+0x748,u16,next_motion_blend,next motion blend frames,ActorSetNextMotionBlend,high
+0x74c,f32,motion_frame,current motion frame,ActorMotionFrame,high
+0x75c,u16,motion_speed,motion speed,ActorSetMotionSpeed,high
+0x768,u32,motion_idle,idle motion,ActorSetMotionMoves ActorBaseMotion,high
+0x76c,u32,motion_walk,walk motion,ActorSetMotionMoves ActorBaseMotion,high
+0x770,u32,motion_run,run motion,ActorSetMotionMoves ActorBaseMotion,high
+0x810,u8[16],wind,wind parameters (battle),ActorSetWind,medium
+0x828,u64,cloth_flags,cloth flags (bit 32 gravity),ActorSetClothGravity,high
+0x82e,u16,nav_82e,"u16 inside the +0x828 word (0xffff = none; nav / guide data)",ActorNavUpdate ActorSetPos ActorGet82e GuideDataSet NavWalk,medium
+0x830,u64,sound_colour,"sound / colour bits (bits 7-8, 9-10, 11-12, 15-16; bits 17+ a 15-bit colour, default 0x4210)",0x121aa0..0x121c08 0x1229d0,medium

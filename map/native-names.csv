@@ -1,0 +1,1493 @@
+id,name,meaning,confidence,evidence
+0x0000,ev_Wait,"wait N frames: start pops N, poll counts down once per run",high,"start 0x126cf8 stores pop; poll 0x126d28 decrements, done at <1; community name wait"
+0x0001,ev_LoadModel,loadModel(model),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0002,ev_AttachToCamera,"attachToCamera(ID:int,int,unused:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0003,ev_AttachToSomething,attachToSomething?(int); arg always zero?,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0004,ev_AttachToMapGroup,attachToMapGroup(groupIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0005,ev_UnloadActor,unloadActor(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0006,ev_AttachChrToSelf,"(point, chr, slot): releases the slot (0007), loads the chr model into attachment slot (worker +0xaf4[slot]), attaches it to the worker's actor at the point; slot mask +0xb14",medium,read from the code 2026-12-15 (finish 0x127238)
+0x0007,ev_DetachChr,(slot): releases the chr in attachment slot (worker +0xaf4[slot]) and clears its bit in +0xb14,medium,read from the code 2026-12-15 (finish 0x126d40)
+0x0008,ev_Nop0008,(): returns 0,high,read from the code 2026-12-15 (finish 0x127548)
+0x0009,ev_GetOwnActor,() -> the worker's actor (ev_WorkerActor),medium,read from the code 2026-12-15 (finish 0x127598)
+0x000a,ev_GetWorkerActorKind,() -> worker byte +0xaa (1 = the worker has an actor),low,read from the code 2026-12-15 (finish 0x1275b8)
+0x000b,ev_GetWorkerA8,() -> worker +0xa8 (attachment type; 7 hides part 1 of the actor on attach),low,read from the code 2026-12-15 (finish 0x1275c0)
+0x000c,ev_SetControlledActor,"(actor): 0x563450 = the actor the pad moves (0x145170 sets it), clears 0x563454-0x563460",medium,read from the code 2026-12-15 (finish 0x1275e8)
+0x000d,ev_GetPrevEvent,push the previous event id (save RAM +2),high,finish 0x127a90 -> 0x124bc0
+0x000e,ev_GetPrevEntrance,push the previous entrance (save RAM +0xd),high,finish 0x127ab0 -> 0x124c20
+0x000f,ev_GetEvent,push the current event id (save RAM +0),high,finish 0x127ad0 -> 0x124c40
+0x0010,ev_GetEntrance,push the entrance id (save RAM +0xc),high,finish 0x127af0 -> 0x124ca0; community name getEntranceIndex
+0x0011,ev_ChangeAreaFade,change area: pops entrance then event; countdown from save RAM +0x12 and fade,high,"finish 0x128010 -> ChangeArea(event, entrance, 1); community name transitionToRoom?"
+0x0012,ev_SetPosXZ,"(x, z): position (x, 0, z) and actor update (0x13b7d0)",medium,read from the code 2026-12-15 (finish 0x127620)
+0x0013,ev_SetPosition,"setPosition(x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0014,ev_SetMoveTargetXZ,"(x, z): current thread's move record: target (x, 0, z) at +0x28, start = current position at +0x1c (0x13bb98)",medium,read from the code 2026-12-15 (finish 0x1277f8)
+0x0015,ev_SetDestination,"setDestination(x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0016,ev_SetMovementSpeed,setMovementSpeed(speed:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0017,ev_SetMoveRadius,"(r) float: current thread's move record +0x38 (records at worker +0x5b8, 0x4c each): how close a move must get to its target; community comment: also used for collision",medium,read from the code 2026-12-15 (finishf 0x127550)
+0x0018,ev_MoveStart,"(mode, ?, ?): start the thread's actor move controller (worker+0x5b8+thread*0x4c, also slot +0x44); mode low 7 bits (7 and 9 have special set-up)",medium,finish 0x127b50 -> 0x13bf98 stores mode at +2; 001A waits on +2 & 0x7f; community name startMotion
+0x0019,ev_TurnStart,"(?, mode, ?): start the turn controller (slot +0x48); mode low 5 bits; angles wrap at 2*pi",medium,finish 0x127d18 (6.2831855 constants); 001B waits on +2 & 0x1f; community name startRotation
+0x001a,ev_WaitMove,wait until the thread's actor move (0018) finishes,high,poll 0x127ee0: record +2 & 0x7f; skip profile 12-15: blocks in 63% of ticks of the first Zanarkand scene; community name waitForMotion
+0x001b,ev_WaitTurn,wait until the thread's actor turn (0019) finishes,high,poll 0x127f08: *(slot+0x48)+2 & 0x1f; community name waitForRotation
+0x001c,ev_MoveSetParams,"(a, b) floats -> move record +8 / +0xc (0018 inverts +0xc as a speed)",medium,finishf 0x127948; community name setMotionTiming
+0x001d,ev_SetRotationTiming,"setRotationTiming(currTime?:float,duration?:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x001e,ev_Nop001e,(2 floats): pops,high,read from the code 2026-12-15 (finishf 0x127a50)
+0x001f,ev_MoveTargetValue,float from the actor position and the move target (+0x28/+0x30) via 0x2d15f8 (probably distance or angle),low,finishf 0x128190; community name destinationToYaw
+0x0020,ev_DestinationToPitch,destinationToPitch() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0021,ev_SetMoveYaw,"(angle) float, wrapped to +-pi: current thread's move record +0x44",low,read from the code 2026-12-15 (finishf 0x128400)
+0x0022,ev_SetMoveYaw2,(angle): wrapped -> current thread's move record +0x48,low,read from the code 2026-12-15 (finishf 0x128448)
+0x0023,ev_SetVelocityYaw,setVelocityYaw(angle:float); Never used by the game,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0024,ev_SetVelocityPitch,setVelocityPitch(angle:float); Never used by the game,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0025,ev_SetRotYawValue,"(angle): transform +0x34 (rotation yaw) only; no turn, no actor update (0095 does both)",medium,read from the code 2026-12-15 (finishf 0x128628)
+0x0026,ev_SetRotPitchValue,(angle): transform +0x30 (rotation pitch) only,medium,read from the code 2026-12-15 (finishf 0x128680)
+0x0027,ev_SetRotRollValue,(angle): transform +0x38 (rotation roll) only,medium,read from the code 2026-12-15 (finishf 0x1286d8)
+0x0028,ev_SetRotationTarget1,setRotationTarget1(angle:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0029,ev_SetRotationTarget2,setRotationTarget2(angle:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x002a,ev_SetRotationTarget3,setRotationTarget3(angle:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x002b,ev_SetYawTurnStep,setYawTurnStep(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x002c,ev_SetPitchTurnStep,setPitchTurnStep(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x002d,ev_SetMoveRadiusAll,(r): move record +0x38 of all 9 threads (see 0017),medium,read from the code 2026-12-15 (finishf 0x127fc8)
+0x002e,ev_SetRotationSpeed1,setRotationSpeed1(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x002f,ev_SetRotationSpeed2,setRotationSpeed2(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0030,ev_SetRotationSpeed3,setRotationSpeed3(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0031,ev_PlayerControlOn,(): 0060 with 1,medium,read from the code 2026-12-15 (finish 0x129b50)
+0x0032,ev_PlayerControlOff,(): 0060 with 0,medium,read from the code 2026-12-15 (finish 0x129b78)
+0x0033,ev_GetWorkerIndex,getWorkerIndex(workerOrSelf) -> worker,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0034,ev_EnableFieldInteraction,enableFieldInteraction(type:fieldInteraction),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0035,ev_DisableFieldInteraction,disableFieldInteraction(type:fieldInteraction),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0036,ev_StopMotion,stopMotion(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0037,ev_CancelWorkerTurns,(worker): 0x13bd10 on each of its 9 threads (each thread gets its own turn record back; 0095 does this for one thread before setting the yaw),low,read from the code 2026-12-15 (finish 0x128ac8)
+0x0038,ev_GetWorkerX,getWorkerX(worker) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0039,ev_GetWorkerY,getWorkerY(worker) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x003a,ev_GetWorkerZ,getWorkerZ(worker) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x003b,ev_SetMoveTargetWorker,"(worker): move record target = the worker's position, its index at thread slot +0x44",medium,read from the code 2026-12-15 (finish 0x1278d8)
+0x003c,ev_SetTurnTargetWorker,"(worker): turn target = the worker's position (0x13ea40), index at slot +0x48",medium,read from the code 2026-12-15 (finish 0x127910)
+0x003d,ev_SaveRotation,saveRotation(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x003e,ev_TurnTargetFromRotation,(mask): turn record +0x38/+0x3c/+0x40 = current yaw/pitch/roll (mask bits 0-2),low,read from the code 2026-12-15 (finish 0x128ce0)
+0x003f,ev_SavedRotation1,SavedRotation1(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0040,ev_GetTurnTargetPitch,() -> current thread's turn record +0x3c,low,read from the code 2026-12-15 (finishf 0x128d40)
+0x0041,ev_GetTurnTargetRoll,() -> current thread's turn record +0x40,low,read from the code 2026-12-15 (finishf 0x128d68)
+0x0042,ev_LinkWorkerToChr,linkWorkerToChr(btlChr),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0043,ev_SetWorkerAsPlayer,setWorkerAsPlayer(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0044,ev_PressedButtonsBitfield,"PressedButtonsBitfield?(); used in some trials, not sure the condition exactly",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0045,ev_PadWordB,() -> pad word B (0x57278c = pad record +0xa) after the button remap,medium,read from the code 2026-12-15 (finish 0x129000)
+0x0046,ev_HeldButtonsBitfield,HeldButtonsBitfield() -> bitfieldFrom_controllerButton,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0047,ev_PadWordD,() -> pad word D (0x572792 = pad record +8) after the remap,medium,read from the code 2026-12-15 (finish 0x129090)
+0x0048,ev_PadWordARaw,() -> pad word A (0x572788 = pad record +4),medium,read from the code 2026-12-15 (finish 0x1290c0)
+0x0049,ev_PadWordBRaw,() -> pad word B (0x57278c),medium,read from the code 2026-12-15 (finish 0x1290e0)
+0x004a,ev_PadWordCRaw,() -> pad word C (0x572790 = pad record +6; 0046 HeldButtonsBitfield remaps it),medium,read from the code 2026-12-15 (finish 0x129120)
+0x004b,ev_PadWordDRaw,() -> pad word D (0x572792),medium,read from the code 2026-12-15 (finish 0x129140)
+0x004c,ev_ControllerButtonPressed1,controllerButtonPressed1?(controllerButton) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x004d,ev_ControllerButtonPressed2,controllerButtonPressed2?(controllerButton) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x004e,ev_PadButtonD,(button) -> bit of pad word D after the remap,medium,read from the code 2026-12-15 (finish 0x129280)
+0x004f,ev_PadButtonB,(button) -> bit of pad word B after the remap,medium,read from the code 2026-12-15 (finish 0x1291a8)
+0x0050,ev_PadButtonARaw,"(bit) -> bit of pad word A (0x572788 = pad record +4 of port 0, gathered each frame by 0x13a7f8), not remapped",medium,read from the code 2026-12-15 (finish 0x1292c8)
+0x0051,ev_ControllerButtonPressed3,controllerButtonPressed3?(controllerButton) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0052,ev_PadButtonDRaw,(bit) -> bit of pad word D,medium,read from the code 2026-12-15 (finish 0x1293a8)
+0x0053,ev_PadButtonBRaw,(bit) -> bit of pad word B,medium,read from the code 2026-12-15 (finish 0x129300)
+0x0054,ev_SetCollisionEdgePosition,"setCollisionEdgePosition(x1:float,y1:float,z1:float,x2:float,y2:float,z2:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0055,ev_SetCollisionHeightRange,setCollisionHeightRange(range:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0056,ev_SetCollisionShapeActive,setCollisionShapeActive(active:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0057,ev_SetCollisionZoneCenter,"setCollisionZoneCenter(x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0058,ev_SetCollisionZoneSize,"setCollisionZoneSize(xRange:float,zRange:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0059,ev_SetCollisionZoneSize_0059,"setCollisionZoneSize(xRange:float,yRange:float,zRange:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x005a,ev_SetZoneYaw,"(angle): only for worker kinds 3 and 6: transform +0x34, marks the shape changed (+0x34 bit 16); community: collision detection",low,read from the code 2026-12-15 (finish 0x1299d0)
+0x005b,ev_SetTouchRadius_005b,same as 0085 setTouchRadius,medium,read from the code 2026-12-15 (finish 0x129ab0)
+0x005c,ev_SetCollisionShapeActive_005C,setCollisionShapeActive(active:bool); same as 006C,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x005d,ev_EnablePlayerControl,enablePlayerControl?(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x005e,ev_DisablePlayerControl,disablePlayerControl?(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x005f,ev_WaitForever,block the thread until something else ends it (poll never reports done) [internal name halt],high,poll 0x126cf0 returns 0; community name halt
+0x0060,ev_SetPlayerControlled,"(on) -> worker flags +0x34 bit 9, then re-picks the pad-controlled actor (0x1452b8: 0x145170 gives control to an actor worker with this bit and a party chr); keeps context bit 1",medium,read from the code 2026-12-15 (finish 0x129b10)
+0x0061,ev_SetTalkRange,setTalkRange(range:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0062,ev_SetRangeB,(r): transform +0x44 (between talk range +0x40 and touch radius +0x48); marks the shape changed; community: collision detection,low,read from the code 2026-12-15 (finishf 0x129c10)
+0x0063,ev_SetTalkAngleTolerance,setTalkAngleTolerance(tolerance:float); noclip: collision detection,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0064,ev_TextSetMessage,"(window, message): text pointers +8/+0xc from the message id, +0x16 from 0x13a7b8",medium,finish 0x129d40; community name displayFieldString
+0x0065,ev_TextSetPos,"(window, x, y, byte): +0 = x, +2 = y, +0x1c = byte (probably alignment)",medium,finish 0x129f38; community name positionMessage
+0x0066,ev_TextSetField20,"(window, byte) -> +0x20",high,finish 0x129fd0; community name setMessageBoxTransparent
+0x0067,ev_SetTextWindowPosPacked,"(window, v): 0068 with (v & 0xffff, v >> 16)",low,read from the code 2026-12-15 (finish 0x12a110)
+0x0068,ev_SetTextWindowXY,"(window, a, b): window +4 = b, +6 = a (16-bit)",low,read from the code 2026-12-15 (finish 0x12a090)
+0x0069,ev_TextSetChoiceRange,"(window, a, b): +0x1e = b, +0x1f = a; both reset to 0xff when the box closes",medium,finish 0x12a190; close 0x13a590
+0x006a,ev_TextOpen,"(window, flags): state = 1 (opening), flags into +0x1d, starts drawing (0x207b08, 0x209178)",high,finish 0x12a210; community name ?showMessage
+0x006b,ev_TextClose,(window): state 3 (closing) unless closed,high,finish 0x12a3a8 -> 0x13a590; community name ?closeMessage
+0x006c,ev_SetMovementSpeed_006C,setMovementSpeed(speed:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x006d,ev_SetYawTurnStepAllLevels,"setYawTurnStepAllLevels(float); affects *all* motions on this worker, not just the current one",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x006e,ev_SetPitchTurnStepAllLevels,setPitchTurnStepAllLevels(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x006f,ev_SetAllRotationRate1,setAllRotationRate1(rate:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0070,ev_SetAllRotationRate2,setAllRotationRate2(rate:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0071,ev_SetAllRotationRate3,setAllRotationRate3(rate:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0072,ev_SetMoveField04,(v): current thread's move record +4,low,read from the code 2026-12-15 (finish 0x12a980)
+0x0073,ev_SetTurnField04,(v): current thread's turn record +4,low,read from the code 2026-12-15 (finish 0x12a9c8)
+0x0074,ev_SetTurningDuration,setTurningDuration(frames:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0075,ev_SetTurnField04All,(v): turn record +4 of all 9 threads,low,read from the code 2026-12-15 (finish 0x12aa58)
+0x0076,ev_GetWorkerType,getWorkerType() -> eventWorkerType,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0077,ev_StopWorkerMotion,stopWorkerMotion(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0078,ev_StopWorkerRotation,stopWorkerRotation(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0079,ev_Nop0079,(i): pops,high,read from the code 2026-12-15 (finish 0x12aaa0)
+0x007a,ev_SetCollisionEdgeLength,"setCollisionEdgeLength(leftLength:float,rightLength:float); distance along line defined by positions",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x007b,ev_TextById7b,"(id): text lookup by id (alternate data aware: 0x13a758 / 0x13a798), then 0x2041e0",low,read from the code 2026-12-15 (finish 0x129ee0)
+0x007c,ev_TextWaitConfirmFirst,"pushes mode 0, then runs 0084",high,start 0x12a8f0 pushes 0 then calls 0084's start; community name waitForText
+0x007d,ev_TextWaitAnswer,"(window[, up to 2 args]): wait until the dialogue box closes; pushes the chosen answer (0xffff if none)",high,poll 0x12a5b0: state 2 + print state 3 + choice state 2 -> answer byte from 0x203ea0; community name ?awaitPlayerDialogueChoice
+0x007e,ev_GetPlayerWorker,() -> event context +0x14 (worker the pad controls; 0xffff -> -1),medium,read from the code 2026-12-15 (finish 0x12ac58)
+0x007f,ev_SetWorkerBits13,"(v): worker kinds 2,3,5,6 only: worker +0x34 bits 13-14 = v & 3",low,read from the code 2026-12-15 (finish 0x12ac78)
+0x0080,ev_GetCurrentSpawnpointX,getCurrentSpawnpointX() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0081,ev_GetCurrentSpawnpointY,getCurrentSpawnpointY() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0082,ev_GetCurrentSpawnpointZ,getCurrentSpawnpointZ() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0083,ev_GetCurrentSpawnpointYaw,getCurrentSpawnpointYaw() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0084,ev_TextWaitConfirm,"(window, mode): wait on dialogue box 0-7; once its text is fully shown (print state 3) and confirm is pressed (context bit 4) close it; mode 0 = done as soon as closing starts, else when closed",high,"poll 0x12a7b8 reads window state +0x14 (0x572444 = box 0: 1 opening, 2 waiting for a button, 3 closing; ffx_overrides kTextBoxState); closes via 0x13a590. Was wrongly named ev_WaitActorMotion on 12-14; community name waitForText"
+0x0085,ev_SetTouchRadius,setTouchRadius(radius:float); noclip: setCollisionRadius(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0086,ev_GetMap,push the field map id (save RAM +4),high,finish 0x12ad70 -> 0x124c60; community name CurrentMap
+0x0087,ev_GetEventB,same as 000F,high,finish 0x12ad90 -> 0x124c40; community name CurrentRoom
+0x0088,ev_GetPrevMap,push the previous field map id (save RAM +6),high,finish 0x12adb0 -> 0x124be0; community name LastMap
+0x0089,ev_GetPrevEventB,same as 000D,high,finish 0x12add0 -> 0x124bc0; community name LastRoom
+0x008a,ev_GetEventData18,() -> word +0x18 of the event data (*(context + 0x48)),low,read from the code 2026-12-15 (finish 0x12adf0)
+0x008b,ev_LineCrossSide,"() -> side of the worker's line (0x143d90), else +0x34 bits 17-18 (3 -> -1); community: checking line crossing",low,read from the code 2026-12-15 (finish 0x12ae10)
+0x008c,ev_GetContext1F4_008c,same as C030,low,read from the code 2026-12-15 (finish 0x12aee8)
+0x008d,ev_SetRangeC,"(r): transform +0x4c, marks the shape changed",low,read from the code 2026-12-15 (finishf 0x129ce0)
+0x008e,ev_SetCollisionHeight,(h): transform +0x1c (community: setCollisionHeight),medium,read from the code 2026-12-15 (finishf 0x12af08)
+0x008f,ev_CanTextAdvance,?canTextAdvance(msgWindow:int) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0090,ev_GetYaw,?getYaw() -> float,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0091,ev_GetRotYaw,() -> transform +0x34 (rotation yaw),medium,read from the code 2026-12-15 (finishf 0x12b030)
+0x0092,ev_GetWorkerYaw,?getWorkerYaw(worker) -> float,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0093,ev_GetWorkerRotYaw,(worker) -> its transform +0x34,medium,read from the code 2026-12-15 (finishf 0x12b0d0)
+0x0094,ev_SetGravity,setGravity(g:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0095,ev_SetRotationYaw,setRotationYaw(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0096,ev_SetRotationPitch,setRotationPitch(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0097,ev_GetMessageWindowState,getMessageWindowState(msgWindow:int) -> messageWindowState,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0098,ev_SetMotionSpline,"setMotionSpline(duration:int,spline:pointer)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0099,ev_SetPosLerp,"(var, t): position = interpolation of the vectors in a variable (0x2d2258, t clamped 0-1)",low,read from the code 2026-12-15 (finish 0x12b578)
+0x009a,ev_SetTransform28,(v): worker kinds 5-6 only: transform +0x28 (16-bit),low,read from the code 2026-12-15 (finish 0x12b688)
+0x009b,ev_SetCollisionEdgeVars,"(var1, var2): 0054 setCollisionEdgePosition with two vector variables",medium,read from the code 2026-12-15 (finish 0x129500)
+0x009c,ev_SetPosCurve,"(var, t): as 0099 with 0x2d2520 (curve interpolation)",low,read from the code 2026-12-15 (finish 0x12b600)
+0x009d,ev_TextSetField18,"(window, word) -> +0x18",high,finish 0x12a030; community name setTextFlags
+0x009e,ev_SetStringVariable,"setStringVariable(msgWindow:int,varIndex:int,stringVarType,value:unknown)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x009f,ev_SetStringVariableValue,"setStringVariableValue(msgWindow:int,varIndex:int,value:unknown); Unused by the game",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a0,ev_SetStringVariableType,"setStringVariableType(msgWindow:int,varIndex:int,stringVarType); Unused by the game",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a1,ev_SetTextWindowColor,"(window, rgba): window +0x10",low,read from the code 2026-12-15 (finish 0x12b890)
+0x00a2,ev_SetTextWindowRGBA,"(window, r, g, b, a): packs the bytes, then 00A1",low,read from the code 2026-12-15 (finish 0x12b8f0)
+0x00a3,ev_GetWorkerPosition,"getWorkerPosition(worker,xDest:pointer,yDest:pointer,zDest:pointer)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a4,ev_WorkerDist,"workerDist(workerA:worker,workerB:worker)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a5,ev_HorizontalWorkerDist,"horizontalWorkerDist(workerA:worker,workerB:worker)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a6,ev_GetRandomInRange,GetRandomInRange(maxExclusive:int) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a7,ev_Deactivate,deactivate(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a8,ev_Activate,activate(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00a9,ev_GetRandomValue,GetRandomValue() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00aa,ev_SetRandomEncountersActive,SetRandomEncountersActive(active:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00ab,ev_ChangeAreaFadeB,same code as 0011,high,"finish 0x128070 -> ChangeArea(event, entrance, 1)"
+0x00ac,ev_SetLocationName,(id): save RAM +0xe = location name id (menus and save files show it),medium,read from the code 2026-12-15 (finish 0x12bdb0)
+0x00ad,ev_SetLocationNameFromMap,(i): location name from entry i of the event data's table (+0x28; flag 0x8000 in +0x1e),medium,read from the code 2026-12-15 (finish 0x12bde8)
+0x00ae,ev_GetLocationName,"() -> +0xd4 when the override flag +0xd6 is set, else +0xe",medium,read from the code 2026-12-15 (finish 0x12be20)
+0x00af,ev_SetSave10,(v): save RAM +0x10 word,low,read from the code 2026-12-15 (finish 0x12be40)
+0x00b0,ev_GetSave10,() -> save RAM +0x10 word,low,read from the code 2026-12-15 (finish 0x12be78)
+0x00b1,ev_SetInitialYVel,setInitialYVel(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00b2,ev_SetFlag564924,(on): one-bit flag 0x564924 (used with the 0x564918 vector by 0x11fc58),low,read from the code 2026-12-15 (finish 0x12be98)
+0x00b3,ev_SetVec564918X,"(v): first of the three words at 0x564918 (0x11fd18), used by 0x11fc58",low,read from the code 2026-12-15 (finish 0x12bec0)
+0x00b4,ev_SetVec564918Y,(v): second of the three words at 0x564918,low,read from the code 2026-12-15 (finish 0x12bf20)
+0x00b5,ev_SetVec564918Z,(v): third word of 0x564918,low,read from the code 2026-12-15 (finish 0x12bf80)
+0x00b6,ev_GetVec564918X,() -> first word of 0x564918,low,read from the code 2026-12-15 (finish 0x12bfe0)
+0x00b7,ev_GetVec564918Y,() -> second word,low,read from the code 2026-12-15 (finish 0x12c008)
+0x00b8,ev_GetVec564918Z,() -> third word,low,read from the code 2026-12-15 (finish 0x12c030)
+0x00b9,ev_GetFlag564924,() -> 0x564924,low,read from the code 2026-12-15 (finish 0x12c058)
+0x00ba,ev_ClearWorker44,(): worker +0x44 = 0,low,read from the code 2026-12-15 (finish 0x12c090)
+0x00bb,ev_SetRoomFadeoutTime,setRoomFadeoutTime(frames:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00bc,ev_SetRoomFadeoutMode,setRoomFadeoutMode(fadeMode),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00bd,ev_RequestThreadLevel,"(n >= 1): 0x142840(self, n-1, 1): starts queued requests of the worker up to that level",low,read from the code 2026-12-15 (finish 0x12c110)
+0x00be,ev_SetAreaChangeReady,(on): event context bit 7; ChangeArea and 0x13a068 act only while it is set (they clear it),medium,read from the code 2026-12-15 (finish 0x12c160)
+0x00bf,ev_GetSpawnpointX,getSpawnpointX(spawnpoint:int) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c0,ev_GetSpawnpointY,getSpawnpointY(spawnpoint:int) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c1,ev_GetSpawnpointZ,getSpawnpointZ(spawnpoint:int) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c2,ev_GetSpawnpointYaw,getSpawnpointYaw(spawnpoint:int) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c3,ev_IsTurning,() -> current thread's turn record +2 & 0x1f nonzero (what 001B waits on),medium,read from the code 2026-12-15 (finish 0x12c2a8)
+0x00c4,ev_IsMoving,() -> current thread's move record +2 & 0x7f nonzero (the test 001A waits on),medium,read from the code 2026-12-15 (finish 0x12c2d8)
+0x00c5,ev_RegisterTurnMotions,"registerTurnMotions?(p1:motion,p2:motion,p3:motion,p4:motion)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c6,ev_TurnMotionIndex,"() -> 0-3 for the current thread's turn: bit 0 = remaining angle > 0, bit 1 = |angle| >= the threshold 0x573738 (degrees); picks one of the 4 turn motions (00C5, 00C7)",medium,read from the code 2026-12-15 (finish 0x12c388)
+0x00c7,ev_GetTurnMotion,"(i) -> turn motion i (worker +0xae0[i], set by 00C5 registerTurnMotions)",medium,read from the code 2026-12-15 (finish 0x12c428)
+0x00c8,ev_ComputeRotationDuration,"computeRotationDuration(flags:int,shortDuration:int,longDuration:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00c9,ev_GetWorkerFunctionForSpawnpoint,getWorkerFunctionForSpawnpoint(spawnpoint:int) -> int; a signal is sent for this function of an event-defined worker when the map loads,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00ca,ev_AddPartyMember,addPartyMember(playerChar),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00cb,ev_RemovePartyMember,removePartyMember(playerChar); Party member is greyed out in the list,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00cc,ev_PlyFlag2C,(chr) -> PlyFlag2C(chr) == 1,low,read from the code 2026-12-15 (finish 0x12c820)
+0x00cd,ev_InBattleParty,() -> the worker's party chr is one of the three battle party slots (0x1bd3c0),medium,read from the code 2026-12-15 (finish 0x12c850)
+0x00ce,ev_SetWorkerB16,(v): worker +0xb16 (16-bit),low,read from the code 2026-12-15 (finish 0x12c990)
+0x00cf,ev_SaveMotion,saveMotion(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00d0,ev_SavedMotion,SavedMotion(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00d1,ev_StopWorkerMotion_00D1,stopWorkerMotion(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00d2,ev_StopWorkerRotation_00D2,stopWorkerRotation(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00d3,ev_StopMotionSelf,(): 00D1 with the own worker index,medium,read from the code 2026-12-15 (finish 0x12caa8)
+0x00d4,ev_StopRotationSelf,(): 00D2 with the own worker index,medium,read from the code 2026-12-15 (finish 0x12cb00)
+0x00d5,ev_PlayVoiceWhenFree,"pop a voice id; wait until voice, stream and movie are idle, then start the voice line",high,poll 0x12cb88 checks FUN_002d3880/FUN_0015a298; finish calls voice start FUN_002d4738; community name playFieldVoiceLine
+0x00d6,ev_PlayQueuedVoiceWhenFree,"take the pending voice (state +0x214), wait until sound is free, then play it",medium,"start 0x12cc78, finish calls FUN_002d4930"
+0x00d7,ev_AbortFieldVoiceLine,?abortFieldVoiceLine(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00d8,ev_IsVoicePlaying,() -> voice line busy (VoiceBusy),high,read from the code 2026-12-15 (finish 0x12ce10)
+0x00d9,ev_WaitVoiceEnd,wait until the voice line has finished,high,poll 0x12ce30 done when FUN_002d4a20 (voice status words 0x76f6c8|0x76f6cc) is 0
+0x00da,ev_GetContext210Bit0,() -> event context +0x210 bit 0,low,read from the code 2026-12-15 (finish 0x12bd38)
+0x00db,ev_WaitModuleLoaded,wait until the code-module loader is idle (state 0x646408 == 1),medium,poll 0x12ce90 -> FUN_001cd660; community name loadAndPlayMagic
+0x00dc,ev_ModuleStart,"start the loaded code module: poll steps the loader (state 3 -> 4, ModuleLoaderStep) and is done once the module runs (state 5)",medium,poll 0x12cee0 -> 0x14a260 (ModuleLoaderState / ModuleLoaderStep with worker +0x2e); community name awaitLoadingOfMagic
+0x00dd,ev_ModuleLoaderBusy,"() -> 1 while ModuleLoaderState is 1, 3 or 5",medium,read from the code 2026-12-15 (finish 0x12cf20)
+0x00de,ev_WaitModuleDone,wait until the code module's effect program sends its terminate id (loader state 6); a module whose effect is cut short never finishes,medium,poll 0x12cf78 -> 0x14a2e8
+0x00df,ev_PlaySfx,playSfx(sfx),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00e0,ev_StopSfx,"(sfx): sound command 0x25 (bank bit 31, number) - stops that sound effect",medium,read from the code 2026-12-15 (finish 0x12d438)
+0x00e1,ev_GetSaveFlag10_25,() -> save RAM +0x10 bit 25 (00E2 sets it),low,read from the code 2026-12-15 (finish 0x12bd90)
+0x00e2,ev_SetSaveFlag10_25,(on): save RAM +0x10 bit 25,low,read from the code 2026-12-15 (finish 0x12bd58)
+0x00e3,ev_SetTurnParam14,"(v) float: current thread's turn record +0x14 (records at worker +0x864, 0x44 each)",low,read from the code 2026-12-15 (finishf 0x1287d8)
+0x00e4,ev_SetTurnParam14All,(v): turn record +0x14 of all 9 threads (see 00E3),low,read from the code 2026-12-15 (finishf 0x128958)
+0x00e5,ev_SetEventFlag11,(on): event context bit 11,low,read from the code 2026-12-15 (finish 0x12d470)
+0x00e6,ev_ChrInBattleParty,(chr) -> 1 if the chr is in one of the three battle party slots,medium,read from the code 2026-12-15 (finish 0x12c920)
+0x00e7,ev_PutPartyMemberInSlot,"putPartyMemberInSlot(slot:int,playerChar)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00e8,ev_StoreFrontlineInArray,"storeFrontlineInArray(slot1:pointer,slot2:pointer,slot3:pointer)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00e9,ev_SetMenuEnabled,setMenuEnabled(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00ea,ev_IsMenuEnabled,() -> event context bit 12 (00E9 setMenuEnabled),medium,read from the code 2026-12-15 (finish 0x12d638)
+0x00eb,ev_GetThreadIndex,() -> current thread index (worker +0x32),high,read from the code 2026-12-15 (finish 0x12d660)
+0x00ec,ev_FindPartyMemberFormationIndex,findPartyMemberFormationIndex(playerChar) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00ed,ev_GetWorkerLinkedChr,getWorkerLinkedChr() -> btlChr,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00ee,ev_WorkerHasPadControl,(worker) -> its +0x34 bit 5 (set by 0x145170 on the actor the pad controls),medium,read from the code 2026-12-15 (finish 0x12d6f0)
+0x00ef,ev_SetWorkerFlag27,(on): worker +0x34 bit 27,low,read from the code 2026-12-15 (finish 0x12d720)
+0x00f0,ev_SetWorkerLineVar,"(var): worker kinds 5-6: line data pointer (word 0xb9) = the variable, then 0x143cd0/0x143d30",low,read from the code 2026-12-15 (finish 0x12d768)
+0x00f1,ev_LineCrossSideOf,"(id) -> side for that line id (0x143d90), else as 008B",low,read from the code 2026-12-15 (finish 0x12ae58)
+0x00f2,ev_SetEventFlag29,(on): event context bit 29 (returns the old bit),low,read from the code 2026-12-15 (finish 0x12d7b0)
+0x00f3,ev_MapGuideCall,(v): 0x1972e8 on the map guide object (*(0x310710)+4),low,read from the code 2026-12-15 (finish 0x12d828)
+0x00f4,ev_PointToYaw,"pointToYaw?(x:float,y:float,z:float) -> float; y is unused",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00f5,ev_PointToPitch,"pointToPitch?(x:float,y:float,z:float) -> float",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00f6,ev_WaitRequestDone,wait while a worker still has the given request queued or running,medium,poll 0x12d8d0 -> FUN_00142660 walks the worker queue; community name waitForWorker
+0x00f7,ev_WaitRequestDone2,"as 00f6 (same poll), other start arguments",medium,poll 0x12d988 -> 0x12d8d0
+0x00f8,ev_DbgMemset,"(var, byte, n): debug unit: memset of a variable",high,read from the code 2026-12-15 (finish 0x12d9a8)
+0x00f9,ev_GetSaveByte2b,push save RAM +0x2b,high,finish 0x12da38 -> 0x124640
+0x00fa,ev_SetSaveByte2b,set save RAM +0x2b,high,finish 0x12da70 -> 0x124660
+0x00fb,ev_GetCurrentHoveredDialogueChoice,getCurrentHoveredDialogueChoice(msgWindow:int) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00fc,ev_SetSaveBit18,(n 0-63): sets bit n of save RAM +0x18 (two words),low,read from the code 2026-12-15 (finish 0x12dae0)
+0x00fd,ev_PlaySfxWithParams,playSfxWithParams?(sfx),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x00fe,ev_SfxCmd2B,"(sfx, v): sound command 0x2b on a sound effect (probably volume)",low,read from the code 2026-12-15 (finish 0x12d288)
+0x00ff,ev_SfxCmd2D,"(sfx, v): sound command 0x2d on a sound effect (probably pan)",low,read from the code 2026-12-15 (finish 0x12d2e8)
+0x0100,ev_SfxCmd2C,"(sfx, a, b): sound command 0x2c on a sound effect (0x149cd8 uses it with (sfx, 0xc, 0x7f/0x3f): probably a volume change over time)",low,read from the code 2026-12-15 (finish 0x12d348)
+0x0101,ev_SfxCmd2E,"(sfx, a, b): sound command 0x2e on a sound effect (probably pan over time)",low,read from the code 2026-12-15 (finish 0x12d3c0)
+0x0102,ev_LoadBgm,"(bgm) waits until the disc and the sound loader are idle, then sends sound command 0x15 (load music) with the popped id",high,start 0x12db08 pops; poll 0x12db38 FileBusy + 0x2d3880; finish 0x12db90 -> Snd_15 (0x2d51f8); community name setBgmToLoad?
+0x0103,ev_UnloadBgm,unloadBgm?(bgm),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0104,ev_PlayBgm,playBgm?(bgm),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0105,ev_LoadBgm_0105,loadBgm?(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0106,ev_SetSoundSource,"(slot, value, var): sound source slot 0-15 (table 0x570ff0, 0x24 each): sound and its target word (renamed 2026-12-16 from VarWatch: 0x135ec8 sets volume and pan by distance)",low,read from the code 2026-12-15 (finish 0x12dda0)
+0x0107,ev_SetSoundSourceValue,"(slot, v): sound source slot +8 = v and bit 1 of its target word (renamed 2026-12-16 from VarWatch: 0x135ec8 sets volume and pan by distance)",low,read from the code 2026-12-15 (finish 0x12de30)
+0x0108,ev_SetSoundSourcePos,"(slot, which, x, y, z): sound source point (which 0, +8..) or second end (+0x14..) (renamed 2026-12-16 from VarWatch: 0x135ec8 sets volume and pan by distance)",low,read from the code 2026-12-15 (finish 0x12dea8)
+0x0109,ev_StartSoundSource,"(slot): starts the positional sound of the slot (0x135ec8(slot, 1, 0x100)) (renamed 2026-12-16 from VarWatch: 0x135ec8 sets volume and pan by distance)",low,read from the code 2026-12-15 (finish 0x12dfd8)
+0x010a,ev_StopSoundSource,(slot): stops the slot's sound and clears it (renamed 2026-12-16 from VarWatch: 0x135ec8 sets volume and pan by distance),low,read from the code 2026-12-15 (finish 0x12df88)
+0x010b,ev_ChangeArea,change area with no countdown or fade,high,"finish 0x1280d0 -> ChangeArea(event, entrance, 0); community name warpToRoom?"
+0x010c,ev_ChangeAreaB,same code as 010B,high,"finish 0x128130 -> ChangeArea(event, entrance, 0)"
+0x010d,ev_SetPrimerCollected,SetPrimerCollected(primerIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x010e,ev_CollectedPrimersBitfield,CollectedPrimersBitfield() -> bitfield,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x010f,ev_TextSetField22,"(window, a, b, word): +0x22 = a, +0x23 = b, +0x24 = word",high,finish 0x12e078
+0x0110,ev_GetTable64d820_0C,(i) -> word +0xc of the record pointed to by 0x64d820[i],low,read from the code 2026-12-15 (finish 0x12e118)
+0x0111,ev_StorePartyMemberSetup,StorePartyMemberSetup(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0112,ev_RestorePartyMemberSetup,RestorePartyMemberSetup(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0113,ev_GetSave20,() -> save RAM +0x20 word,low,read from the code 2026-12-15 (finish 0x12e180)
+0x0114,ev_SetMapSoundMode,"(override, on): event context bits 17 and 18; 0x149eb8 uses bit 17 instead of its own choice when bit 18 is set",low,read from the code 2026-12-15 (finish 0x12e1a0)
+0x0115,ev_SetMapSoundMute,(on): event context bit 19; 0x149cd8 quiets map sound sources flagged 0x100/0x200 while set,low,read from the code 2026-12-15 (finish 0x12e248)
+0x0116,ev_SetWorkerMode1,(worker): worker +0x34 bits 25-26 = 1 (0117 = 9 with bit 28),low,read from the code 2026-12-15 (finish 0x12e2b0)
+0x0117,ev_SetWorkerMode1b,(worker): worker +0x34 bits 25-26 = 1 and bit 28 set,low,read from the code 2026-12-15 (finish 0x12e360)
+0x0118,ev_SetWorkerMode2,(worker): worker +0x34 bits 25-26 = 2 (see 0116),low,read from the code 2026-12-15 (finish 0x12e308)
+0x0119,ev_GetEquipModel,(0 weapon / 1 armour) -> field +0xc of the equipment record the worker's party chr has in that slot,medium,read from the code 2026-12-15 (finish 0x12e3c0)
+0x011a,ev_SetVarRange,"(var1, n, var2): 0x14c648: stores the two variable addresses and n at 0x5735e8..0x5735f4",low,read from the code 2026-12-15 (finish 0x12e4a8)
+0x011b,ev_SetSplashSprite,"setSplashSprite(splashIndex:int,pointer)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x011c,ev_HideSplash,hideSplash(splashIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x011d,ev_SetSplashAlpha,"?setSplashAlpha(splashIndex:int,alpha:int)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x011e,ev_SetChrByte5727e9,"(i 0-127, v 0-255): byte 0x5727e9 + i*0x1c",low,read from the code 2026-12-15 (finish 0x12e740)
+0x011f,ev_SetSplashPosition,"setSplashPosition(splashIndex:int,x?:int,y?:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0120,ev_ScaleSplash,"scaleSplash(splashIndex:int,scaleX?:float,scaleY?:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0121,ev_MovementStickTilt,movementStickTilt?(axis:int) -> int,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0122,ev_PadRecordByte,"(i 0-13) -> byte 0x76ea0c + i of the port-0 pad record (0x76ea00, 0xc0 per port; probably button pressure)",low,read from the code 2026-12-15 (finish 0x12e8f0)
+0x0123,ev_Nop0123,(i): pops,high,read from the code 2026-12-15 (finish 0x12e930)
+0x0124,ev_Nop0124,(i): pops,high,read from the code 2026-12-15 (finish 0x12e950)
+0x0125,ev_SetPosXZNoGround,"(x, z): 0012 with mode 1",low,read from the code 2026-12-15 (finish 0x127710)
+0x0126,ev_WarpToPoint,"warpToPoint(x:float,y:float,z:float) -> float",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0127,ev_WorkerWithinTouchRadius,(worker) -> 0128 workerWithinRadius with the own touch radius (+0x48),medium,read from the code 2026-12-15 (finish 0x12ea08)
+0x0128,ev_WorkerWithinRadius,"workerWithinRadius(worker,radius:float) -> bool",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0129,ev_SetSplashColor,"setSplashColor(splashIndex:int,r:int,b:int,g:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x012a,ev_SetChrFlag5727eb,"(i 0-127, on): byte 0x5727eb + i*0x1c",low,read from the code 2026-12-15 (finish 0x12e6e0)
+0x012b,ev_SetEventFlag22,(on): event context bit 22 (0x139450 checks it),low,read from the code 2026-12-15 (finish 0x12ea68)
+0x012c,ev_SetContext04,"(a, b): event context +4 = a, +6 = b (16-bit)",low,read from the code 2026-12-15 (finish 0x12ead0)
+0x012d,ev_GetAffectionValue,GetAffectionValue(playerChar) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x012e,ev_IncreaseAffectionValue,"IncreaseAffectionValue(playerChar,amount:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x012f,ev_DecreaseAffectionValue,"DecreaseAffectionValue(playerChar,amount:int); Never used, will set to 0 if it would go negative",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0130,ev_SetAffectionValue,"SetAffectionValue(playerChar,amount:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0131,ev_ClearSaveBit4c,(n): clears bit n of the save RAM +0x4c bit array (0239 sets),medium,read from the code 2026-12-15 (finish 0x12ed50)
+0x0132,ev_SetActorCollisionActive,"setActorCollisionActive(worker,active:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0133,ev_SetActorCollisionActive2,"setActorCollisionActive2(worker,active:bool); same as 0132",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0134,ev_LoadModel2,loadModel2(model); same as 0001,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0135,ev_PlayerTotalGil,PlayerTotalGil() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0136,ev_ObtainGil,obtainGil(amount:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0137,ev_TryPayGil,tryPayGil(amount:int) -> bool,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0138,ev_SetGil,"(n): gil (0x31a028), clamped to 999999999",high,read from the code 2026-12-15 (finish 0x12ef48)
+0x0139,ev_TextAskA,"whole dialogue in one call: pos, message, field 22 set, open with flags 0x42, then wait for the answer (007D)",high,"start 0x12f240 calls 0065,0066,0064,009D,010F,006A,007D starts; community name requestNumericInput?"
+0x013a,ev_TextAskB,as 0139 with open flags 0x4a,high,start 0x12f288
+0x013b,ev_TextAskChoices,"pos, message, choice range (0069), open with flags 2, wait for the answer",high,start 0x12f518; community name displayFieldChoice
+0x013c,ev_TextAskChoicesB,variant of 013B,medium,start 0x12f560
+0x013d,ev_DiscBgmWait,"(n): waits for the disc and the sound loader, loads (0x149010), then counts n",low,"read from the code 2026-12-15 (start 0x12f5a8, poll 0x12f5e0)"
+0x013e,ev_SetWorkerFlag31,(on): worker +0x34 bit 31,low,read from the code 2026-12-15 (finish 0x12f718)
+0x013f,ev_ResolveStringMacro,"resolveStringMacro(section:stringVarType,entryIndex:unknown) -> macroString",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0140,ev_BuildChoiceText,(6 args): builds a text string into a script variable from text entries with per-entry color codes (0x54e4e0/e8 markers),low,read from the code 2026-12-15 (finish 0x12f7e0)
+0x0141,ev_SetMessageToConstructedString,"?setMessageToConstructedString(msgWindow:int,constructedString:unknown,pointer?:pointer)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0142,ev_NthSetBit,"(mask, n) -> index of the n-th set bit of mask, else 0",high,read from the code 2026-12-15 (finish 0x12f9d8)
+0x0143,ev_FadeOutSoundsTo,"(frames): sets the global sound fade step -1/(frames/2) (0x570fe8) and quiets map sounds (0x139d40(frames, 0))",low,read from the code 2026-12-15 (finish 0x12fa68)
+0x0144,ev_FadeInSoundsTo,"(frames): step +1/(frames/2), map sounds back to 0x7f",low,read from the code 2026-12-15 (finish 0x12fae8)
+0x0145,ev_MapGuideSet2,"(a, b): 0x197410 on the map guide object",low,read from the code 2026-12-15 (finish 0x12fb68)
+0x0146,ev_MapGuideSet1,(a): 0x197400 on the map guide object,low,read from the code 2026-12-15 (finish 0x12fbc8)
+0x0147,ev_SetWorkerBCSelf,(v): own worker +0xbc = v | 0x80000000 (0 clears); 0148 does it for another worker,low,read from the code 2026-12-15 (finish 0x12fc00)
+0x0148,ev_SetWorkerBC,"(worker, v): worker +0xbc = v | 0x80000000 (0 = clear)",low,read from the code 2026-12-15 (finish 0x12fc48)
+0x0149,ev_SetEventFlag23,(on): event context bit 23 (0x149650 checks it),low,read from the code 2026-12-15 (finish 0x12fcb8)
+0x014a,ev_SetBattleFlags,SetBattleFlags(p1:battleFlags1Bitfield),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x014b,ev_SetChrSoundMask6e8,(on): bit of the worker's party chr in 0x76f6e8,low,read from the code 2026-12-15 (finish 0x12fd88)
+0x014c,ev_SetSoundMask6e8Bit,"(bit, on): 0x76f6e8",low,read from the code 2026-12-15 (finish 0x12fde0)
+0x014d,ev_HighestAffectionChar,HighestAffectionChar() -> playerChar,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x014e,ev_AnalogStickAngle,"analogStickAngle(deadzone:float,x:float,y:float) -> float",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x014f,ev_AngleWithin,"(a, b, tol) -> |wrap(b - a)| < tol",high,read from the code 2026-12-15 (finish 0x12ff30)
+0x0150,ev_ChrSoundMask6e8On,(): sets the worker's party chr bit in 0x76f6e8,low,read from the code 2026-12-15 (finish 0x12ffc8)
+0x0151,ev_SetSoundMask6e8,(bit): sets bit in 0x76f6e8 (sound driver channel mask),low,read from the code 2026-12-15 (finish 0x12fff0)
+0x0152,ev_ChrSoundMask6e8Off,(): clears it,low,read from the code 2026-12-15 (finish 0x130020)
+0x0153,ev_ClearSoundMask6e8,(bit): clears it in 0x76f6e8,low,read from the code 2026-12-15 (finish 0x130048)
+0x0154,ev_SetChrSoundMask,"(): 0x2d3dd8(linked chr, 1): sets the worker's party chr bit in 0x76f6f0",low,read from the code 2026-12-15 (finish 0x130078)
+0x0155,ev_SetFootSoundFlag,SetFootSoundFlag(flag:footSoundFlag),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0156,ev_ClearChrSoundMask,(): clears it,low,read from the code 2026-12-15 (finish 0x1300b0)
+0x0157,ev_UnsetFootSoundFlag,UnsetFootSoundFlag(flag:footSoundFlag),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0158,ev_SetChrSoundBank,"(v): worker byte +0xaf = v, the actor's +0x190 byte, and sound slot 0x76f758[worker]",low,read from the code 2026-12-15 (finish 0x128ea0)
+0x0159,ev_SetWorkerChrSoundBank,"(worker, v): as 0158 for another worker",low,read from the code 2026-12-15 (finish 0x128f20)
+0x015a,ev_SetTextWindowSize,"(window, a, b): window +0x16 = b, +8 and +0xc = a",low,read from the code 2026-12-15 (finish 0x129e60)
+0x015b,ev_GiveRewardMsg,"give the pending reward (item+count at 0x31cad4/0x31cae4, key item 0x31caec, equipment 0x31caee; flags 0x31cad0) with an 'obtained' message; poll waits for the message, then opens the spoils screen (MenuRequest 0x10001) if the equipment did not fit",medium,"start 0x1303d8: ItemAdd, KeyItemGive, EquipAdd; poll 0x130740; community name obtainTreasure"
+0x015c,ev_SetSoundFlag708,(on): 0x76f708,low,read from the code 2026-12-15 (finish 0x130820)
+0x015d,ev_SetEventFlag27,(on): event context bit 27,low,read from the code 2026-12-15 (finish 0x12d800)
+0x015e,ev_SetEventFlag30,(on): event context bit 30,low,read from the code 2026-12-15 (finish 0x12d7d8)
+0x015f,ev_AddKeyItem,?addKeyItem(keyItem),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0160,ev_HasKeyItem,hasKeyItem(keyItem) -> bool,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0161,ev_KeyItemClear,(id): clears key item bit (id & 0xfff) in 0x31a76c,medium,read from the code 2026-12-15 (finish 0x130890)
+0x0162,ev_ChrSoundMask6f8On,(): sets the worker's party chr bit in 0x76f6f8,low,read from the code 2026-12-15 (finish 0x130148)
+0x0163,ev_SoundMask6f8On,(bit): sets it in 0x76f6f8,low,read from the code 2026-12-15 (finish 0x1301b8)
+0x0164,ev_ChrSoundMask6f8Off,(): clears the worker's party chr bit in 0x76f6f8,low,read from the code 2026-12-15 (finish 0x130180)
+0x0165,ev_SoundMask6f8Off,(bit): clears it,low,read from the code 2026-12-15 (finish 0x1301e8)
+0x0166,ev_PlayBgmNow,"(bgm): sound command 0x16 (stops/resets, plays, volume 0x7f) and remembers it as the current BGM (0x573740)",medium,read from the code 2026-12-15 (finish 0x12dcd8)
+0x0167,ev_SoundCmd1B,(): sound command 0x1b,low,read from the code 2026-12-15 (finish 0x12dd18)
+0x0168,ev_SoundCmd23,(a): sound command 0x23,low,read from the code 2026-12-15 (finish 0x1308f0)
+0x0169,ev_SoundCmd22,"(a, b): sound command 0x22",low,read from the code 2026-12-15 (finish 0x130928)
+0x016a,ev_SetBgmVolume,"(bgm, vol): sound command 0x1c",medium,read from the code 2026-12-15 (finish 0x130988)
+0x016b,ev_BgmVolumeTo,"(bgm, vol, frames): sound command 0x1d (volume change over time)",medium,read from the code 2026-12-15 (finish 0x130a38)
+0x016c,ev_StopCurrentBgm,(): stops the current BGM (command 0x12) and forgets it,medium,read from the code 2026-12-15 (finish 0x12dc10)
+0x016d,ev_StopBgmIfCurrent,(bgm): stops it only if it is the current BGM,medium,read from the code 2026-12-15 (finish 0x12dc48)
+0x016e,ev_SetSaveB4B6,"(a, b): save RAM +0xb4 / +0xb6 (16-bit)",low,read from the code 2026-12-15 (finish 0x130b20)
+0x016f,ev_UpdateSavedRoomAndSpawnpoint,updateSavedRoomAndSpawnpoint(spawnpoint:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0170,ev_UpdateSavedRoomAndSpawnpoint_0170,"updateSavedRoomAndSpawnpoint(room,spawnpoint:int); Never used",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0171,ev_FillPartyMemberHp,fillPartyMemberHp(playerChar),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0172,ev_FillPartyMemberMp,fillPartyMemberMp(playerChar),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0173,ev_GetPitch,() -> transform +0x24,medium,read from the code 2026-12-15 (finishf 0x12b0b0)
+0x0174,ev_VelocityPitch,VelocityPitch(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0175,ev_GetWorkerPitch,(worker) -> its transform +0x24,medium,read from the code 2026-12-15 (finishf 0x12b210)
+0x0176,ev_GetWorkerVelocityPitch,(worker) -> VelocityPitch of the worker,medium,read from the code 2026-12-15 (finishf 0x12b170)
+0x0177,ev_SetWorkerFlag22,(on): worker +0x34 bit 22 (also sets bit 31 when on),low,read from the code 2026-12-15 (finish 0x130d08)
+0x0178,ev_GetMask2218Bit,(bit) -> bit of 0x572218 (017A/017B set and clear),low,read from the code 2026-12-15 (finish 0x130d68)
+0x0179,ev_WaitMask2218Clear,(bit): waits until that bit of 0x572218 is clear,low,"read from the code 2026-12-15 (start 0x130d90, poll 0x130dc0)"
+0x017a,ev_SetMask2218,(bit): sets bit in 0x572218,low,read from the code 2026-12-15 (finish 0x130df0)
+0x017b,ev_ClearMask2218,(bit): clears bit in 0x572218,low,read from the code 2026-12-15 (finish 0x130e28)
+0x017c,ev_PlayBgm18,"(bgm): command 0x1a, then 0x18 (another play mode), remembered as current",low,read from the code 2026-12-15 (finish 0x130e60)
+0x017d,ev_PlayBgm18Now,"(bgm): sound command 0x18, remembered as current",low,read from the code 2026-12-15 (finish 0x130ea8)
+0x017e,ev_PlayBgmWithVol,playBgmWithVol?(bgm),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x017f,ev_SetCurrentBgmVolume,(vol): command 0x1c on the current BGM,medium,read from the code 2026-12-15 (finish 0x1309e8)
+0x0180,ev_ChangeCurrentBgmVol,"changeCurrentBgmVol?(oldVol?:int,newVol?:int)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0181,ev_GetRotRoll,() -> transform +0x38,medium,read from the code 2026-12-15 (finishf 0x12b090)
+0x0182,ev_GetWorkerRotRoll,(worker) -> its transform +0x38,medium,read from the code 2026-12-15 (finishf 0x12b1c0)
+0x0183,ev_SetRotationRoll,"(angle): as setRotationYaw (0095) for transform +0x38: cancels the thread's turn, sets roll, updates the actor",medium,read from the code 2026-12-15 (finishf 0x12b418)
+0x0184,ev_SoundCmd1E,(v -128..127): sound command 0x1e,low,read from the code 2026-12-15 (finish 0x130f70)
+0x0185,ev_SoundCmd1F,"(a, v -128..127): sound command 0x1f",low,read from the code 2026-12-15 (finish 0x130fb8)
+0x0186,ev_SoundCmd20,"(v -128..127, w 0-255): sound command 0x20",low,read from the code 2026-12-15 (finish 0x131030)
+0x0187,ev_SoundCmd21,"(a, v -128..127, w 0-255): sound command 0x21",low,read from the code 2026-12-15 (finish 0x1310b8)
+0x0188,ev_FadeoutBgm,fadeoutBgm?(frames:int),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0189,ev_SetMapVariantNext,"(v): 0x573730 = 2, 0x573732 = v (consumed by SetMapVariant)",low,"read from the code 2026-12-15 (start 0x131288, poll 0x1312a8)"
+0x018a,ev_SetMask221c,(bit): sets bit in 0x57221c,low,read from the code 2026-12-15 (finish 0x1312b0)
+0x018b,ev_ClearMask221c,(bit): clears bit in 0x57221c (018A sets),low,read from the code 2026-12-15 (finish 0x1312e8)
+0x018c,ev_SfxCmd2F,"(sfx, a, b): sound command 0x2f",low,read from the code 2026-12-15 (finish 0x131320)
+0x018d,ev_SfxCmd30,"(sfx, a, b, c): sound command 0x30",low,read from the code 2026-12-15 (finish 0x131398)
+0x018e,ev_VoiceCmd3A,"(v): remembers v (0x573744), sound command 0x3a if voices are on",low,read from the code 2026-12-15 (finish 0x131430)
+0x018f,ev_VoiceCmd3B,"(a, b): remembers b (0x573744), sound command 0x3b if voices are on",low,read from the code 2026-12-15 (finish 0x131470)
+0x0190,ev_SoundCmd3C,"(v): 0x573745 = v, sound command 0x3c",low,read from the code 2026-12-15 (finish 0x1314d8)
+0x0191,ev_SoundCmd3D,"(a, v): 0x573745 = v, sound command 0x3d",low,read from the code 2026-12-15 (finish 0x131518)
+0x0192,ev_SetContext1F0,(f): event context +0x1f0 float,low,read from the code 2026-12-15 (finishf 0x131580)
+0x0193,ev_PlayMapSfx,"(sfx): plays it; if it is one of the map's sound sources, adjusts its volume (0x2c) instead",low,read from the code 2026-12-15 (finish 0x12cfd0)
+0x0194,ev_SetSaveD1,(on): save RAM byte +0xd1,low,read from the code 2026-12-15 (finish 0x1315d0)
+0x0195,ev_WaitFlag2200,(): waits while 0x572200 is zero; community: a wait related to move animation/magic,low,read from the code 2026-12-15 (poll 0x131608)
+0x0196,ev_BindGfxToSelf,bindGfxToSelf(gfxIndex:int); only works for level geometry,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0197,ev_AttachToMapPart,attachToMapPart(partIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0198,ev_EnableVisualEffectIndex,"enableVisualEffectIndex(mapPartIndex:int,effectType,runOnce:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0199,ev_EnableOwnVisualEffectIndex,"enableOwnVisualEffectIndex(effectType,runOnce:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x019a,ev_MapFxAttach,"(a, ?, b): 0x1877a0(0x57bd00, b, own actor, a)",low,read from the code 2026-12-15 (finish 0x1318c8)
+0x019b,ev_MapFxAttachSelf,"(a, b): 019A with the worker's attach type",low,read from the code 2026-12-15 (finish 0x131938)
+0x019c,ev_ConfBit9,"() -> conf bit 9 when conf bit 8 is set, else 0",medium,read from the code 2026-12-15 (finish 0x1319e0)
+0x019d,ev_Detach,detach(unloadModel:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x019e,ev_PadControlFree,(): 019F with 0,low,read from the code 2026-12-15 (finish 0x131a48)
+0x019f,ev_PadControlState,(strict) -> context has control bits 0x22 and (strict = 0 or none of 0x84000400),low,read from the code 2026-12-15 (finish 0x131a20)
+0x01a0,ev_PlayMapSfxVol,"(sfx, a, b): plays with 0x2d4aa0, or adjusts the map sound source's volume",low,read from the code 2026-12-15 (finish 0x12d0c0)
+0x01a1,ev_SetMapFxColor,"(i, 4 floats): 0x5e4558 + i*0x30 (map effect table, i < 0x5e44b8)",low,read from the code 2026-12-15 (finish 0x131aa0)
+0x01a2,ev_SetMapFxColor0,(4 floats): 01A1 with 0,low,read from the code 2026-12-15 (finish 0x131b58)
+0x01a3,ev_SetMapFxColor00,": 01A1 with 0, 0",low,read from the code 2026-12-15 (finish 0x131bb0)
+0x01a4,ev_SetVisualEffectParameter,"setVisualEffectParameter(partIndex:int,value:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01a5,ev_SetAnimatedTextureFrame,"setAnimatedTextureFrame(textureIndex:int,frame:int); used for blitzball scoreboard",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01a6,ev_ReserveChrMask,"() -> party chrs with PlyFlag2C == 1, minus the three battle party slots (bit mask)",medium,read from the code 2026-12-15 (finish 0x131cf0)
+0x01a7,ev_GiveReward,"give the pending reward without a message; if the equipment did not fit, opens the spoils screen (MenuRequest 0x10001) and waits",medium,"start 0x131e38, poll 0x131f20; community name obtainTreasureSilently"
+0x01a8,ev_PlyData54,(chr) -> party record +0x54,low,read from the code 2026-12-15 (finish 0x131fc0)
+0x01a9,ev_PlyData50,(chr) -> party record +0x50,low,read from the code 2026-12-15 (finish 0x131fe8)
+0x01aa,ev_PlyData58,(chr) -> party record +0x58,low,read from the code 2026-12-15 (finish 0x132010)
+0x01ab,ev_TotalBattlesFought,TotalBattlesFought() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01ac,ev_GetMonsterArenaCaptures,getMonsterArenaCaptures(monsterArenaIndex:int) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01ad,ev_IncrementMonsterArenaCaptures,incrementMonsterArenaCaptures(monsterArenaIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01ae,ev_DecrementMonsterArenaCaptures,decrementMonsterArenaCaptures(monsterArenaIndex:int); never used in game,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01af,ev_ChangeMonsterArenaCaptures,"changeMonsterArenaCaptures(monsterArenaIndex:int,add:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01b0,ev_MapVariantSet2,"(a, b): map-variant state machine 0x14dd60",low,read from the code 2026-12-15 (finish 0x132128)
+0x01b1,ev_MapVariantReset,"(): state 6, value -1",low,read from the code 2026-12-15 (finish 0x132188)
+0x01b2,ev_GetItemCount,getItemCount(item:command) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01b4,ev_SoundFlag6d0,() -> 0x76f6d0 nonzero,low,read from the code 2026-12-15 (finish 0x1321d0)
+0x01b5,ev_MapVariantApply,(): applies the pending variant (0x159a30) in states 2-4,low,read from the code 2026-12-15 (finish 0x1321f0)
+0x01b6,ev_IsBrotherhoodUnpowered,?isBrotherhoodUnpowered() -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01b7,ev_ApplyBrotherhoodPowerup,applyBrotherhoodPowerup(treasure),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01b8,ev_EnableBrotherhood,enableBrotherhood(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01b9,ev_FindItemSlot,(): 0x1dfbd8(0): scans the item list 0x31a77c,low,read from the code 2026-12-15 (finish 0x1322a0)
+0x01ba,ev_GetWorkerEquipModel,"(worker, 0 weapon / 1 armour) -> equipment record +0xc of that worker's party chr",medium,read from the code 2026-12-15 (finish 0x12e410)
+0x01bb,ev_SoundCmd2F20,(): 0x24fbb0 (sound request),low,read from the code 2026-12-15 (finish 0x1322c0)
+0x01bc,ev_SetLocationNameOverride,"(id): save RAM +0xd4 = id, +0xd6 = 1: the location name shown in menus and save files comes from here instead of +0xe",medium,read from the code 2026-12-15 (finish 0x1322e0)
+0x01bd,ev_SetSaveD7,(on): save RAM byte +0xd7,low,read from the code 2026-12-15 (finish 0x132308)
+0x01be,ev_GetSaveD7,() -> save RAM byte +0xd7 (01BD sets),low,read from the code 2026-12-15 (finish 0x132330)
+0x01bf,ev_SetFlag2229,(): 0x572229 = 1,low,read from the code 2026-12-15 (finish 0x132350)
+0x01c0,ev_SetTable2398,"(i 0-3, v): 0x572398[i]",low,read from the code 2026-12-15 (finish 0x132370)
+0x01c1,ev_MapVariantState4,(): state 4 if in 2-5,low,read from the code 2026-12-15 (finish 0x1323e8)
+0x01c2,ev_MapVariantState1,(): state 1 if in 2-5,low,read from the code 2026-12-15 (finish 0x132408)
+0x01c3,ev_SetSaveE4,(v): save RAM +0xe4,low,read from the code 2026-12-15 (finish 0x132428)
+0x01c4,ev_SetSaveE8,(on): save RAM +0xe8,low,read from the code 2026-12-15 (finish 0x132460)
+0x01c5,ev_McCheck,"(port?, mode): memory card check state machine (0x2d5ba0 / sceMc), result flags in context +0x210",low,"read from the code 2026-12-15 (start 0x1324b8, poll 0x132560, finish 0x132c90)"
+0x01c6,ev_TakeFlag3059b5,"() -> byte 0x3059b5, then clears it",low,read from the code 2026-12-15 (finish 0x132d48)
+0x01c7,ev_File2aSizeKb,"() -> size of file (0x2a, 0) in KB + 0x1f, cached at 0x308b74",low,read from the code 2026-12-15 (finish 0x132d68)
+0x01c8,ev_DisableOwnVisualEffect,disableOwnVisualEffect(effectType:int); Never used by the game,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01c9,ev_DisableVisualEffect,"disableVisualEffect(mapPartIndex:int,effectType)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01ca,ev_Call01CBSelf,(): 01CB with the own worker index,low,read from the code 2026-12-15 (finish 0x132dc0)
+0x01cb,ev_SetWorkerFlag38_2,(worker): its +0x38 bit 2,low,read from the code 2026-12-15 (finish 0x132d88)
+0x01cc,ev_CurrentPlayingMusic,CurrentPlayingMusic() -> bgm,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01cd,ev_GetCurrentBgm,() -> current BGM (0x573740),medium,read from the code 2026-12-15 (finish 0x132e38)
+0x01ce,ev_BindEffectOn,"(): own actor: op_bind_effect_on, 0x296750; worker +0x38 bit 4",low,read from the code 2026-12-15 (finish 0x132e58)
+0x01cf,ev_BindEffectOff,(): 0x296770; clears worker +0x38 bit 4,low,read from the code 2026-12-15 (finish 0x132eb8)
+0x01d0,ev_Call01DFSelf,(): 01DF with the own worker index,low,read from the code 2026-12-15 (finish 0x1330d8)
+0x01d1,ev_WaitFramesInMode,"wait N frames, counted only while flag 0x55a289 is set and 0x54a2f4 clear (else done at once)",medium,poll 0x133160
+0x01d2,ev_EnteredAirshipPasswordEquals,enteredAirshipPasswordEquals(string:localString) -> bool,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01d3,ev_SoundCmd0C,(on): sound command 0xc,low,read from the code 2026-12-15 (finish 0x133220)
+0x01d4,ev_SetAttachedClip,"(slot, on): ActorSetClip on the chr in attachment slot; kept in +0xb08 bit 0",medium,read from the code 2026-12-15 (finish 0x133258)
+0x01d5,ev_FileIface88,"(a, b): FileIface entry +0x88",low,read from the code 2026-12-15 (finish 0x1333a8)
+0x01d6,ev_SfxFileLoad,"(sfx): finds the sound effect's file (0x2d4508, 0x2d4298) and loads it (FileIface +0x8c)",low,read from the code 2026-12-15 (finish 0x133420)
+0x01d7,ev_FileIface8c,(v): FileIface entry +0x8c,low,read from the code 2026-12-15 (finish 0x1334c8)
+0x01d8,ev_SoundChannelSet,"(5 args): channel 0-7, on, value 0-0x7f, value 0-0x7f, ... (clamped)",low,read from the code 2026-12-15 (finish 0x133528)
+0x01d9,ev_ActivateRikkuName,?ActivateRikkuName(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01da,ev_ScreenFade3,"(a, b, c, d): 0x14d148(3, ...): fade layer 3",low,read from the code 2026-12-15 (finish 0x133638)
+0x01db,ev_ScreenFadeReset,(n): resets the fade layers (0x14d2b8),low,read from the code 2026-12-15 (finish 0x1336d0)
+0x01dc,ev_Call01DB3,(): 01DB with 3,low,read from the code 2026-12-15 (finish 0x133708)
+0x01dd,ev_WaitScreenFade,(n): waits until fade layer state +0x22 is 0,low,"read from the code 2026-12-15 (start 0x133810, poll 0x133840)"
+0x01de,ev_Wait01DD3,(): 01DD with 3,low,"read from the code 2026-12-15 (start 0x133870, poll 0x1338c0)"
+0x01df,ev_SetWorkerFlag38_3,(worker): its +0x38 bit 3 (actor workers only),low,read from the code 2026-12-15 (finish 0x133090)
+0x01e0,ev_SetActor404,(v): own actor +0x404,low,read from the code 2026-12-15 (finish 0x133ac8)
+0x01e1,ev_GetActor404,() -> own actor +0x404 (01E0 sets),low,read from the code 2026-12-15 (finish 0x133b20)
+0x01e2,ev_MapFxOff1000000,"(): 0x1733a8(0x1000000), clears 0x5e3c40 and 0x63cb10",low,read from the code 2026-12-15 (finish 0x133b60)
+0x01e3,ev_MapFxOn1000000,"(): 0x1733c8(0x1000000), clears 0x5e3c40",low,read from the code 2026-12-15 (finish 0x133b80)
+0x01e4,ev_SetMapFx63caf8,"(a, b, c, n): 0x63caf8..0x63cb08",low,read from the code 2026-12-15 (finish 0x133ba0)
+0x01e5,ev_SetMapFx63cb0c,"(a, b, c): bytes 0x63cb0c..0x63cb0e",low,read from the code 2026-12-15 (finish 0x133c50)
+0x01e6,ev_SetMapFx63cae4,"(a, b, on): 0x63cae4, 0x63cb04, flags 0x63cae0 (1, or 3 when on)",low,read from the code 2026-12-15 (finish 0x133cc8)
+0x01e7,ev_PlayBgm17,"(bgm, v): command 0x1a, then 0x17 (bgm, v); remembered as current",low,read from the code 2026-12-15 (finish 0x133d48)
+0x01e8,ev_SfxCmd24fc40,(sfx): 0x24fc40 for a bank-1 sound effect,low,read from the code 2026-12-15 (finish 0x133db8)
+0x01e9,ev_CloseTextWindowWait,"(window, wait): closes the window; waits until its state is 0 or 4 (or not 3 when not waiting) -> window",medium,"read from the code 2026-12-15 (start 0x12a3e0, poll 0x12a448, finish 0x12a4b8)"
+0x01ea,ev_SetEventVarPtr,(var): event context +0x44 = the variable's address,low,read from the code 2026-12-15 (finish 0x1338e0)
+0x01eb,ev_ScreenFadeSet,"(v): 0x14d240(1, v, 0x56ccc0)",low,read from the code 2026-12-15 (finish 0x1339e8)
+0x01ec,ev_ScreenFadeIfVar,"(a, b): 0x14d240(a, b) when context +0x44 is set",low,read from the code 2026-12-15 (finish 0x133920)
+0x01ed,ev_Broken01ed,(): pushes forever (infinite loop; never used),high,read from the code 2026-12-15 (finish 0x133990)
+0x01ee,ev_Call01DB1,(): 01DB with 1,low,read from the code 2026-12-15 (finish 0x1337b8)
+0x01ef,ev_Call01DB2,(): 01DB with 2,low,read from the code 2026-12-15 (finish 0x133760)
+0x01f0,ev_SetTurnThreshold,"(deg) float: 0x573738, used by 00C6",medium,read from the code 2026-12-15 (finishf 0x133de0)
+0x01f1,ev_GetTurnThreshold,() -> 0x573738 (01F0 sets),medium,read from the code 2026-12-15 (finishf 0x133e18)
+0x01f2,ev_GetActiveAeonsBitfield,getActiveAeonsBitfield() -> aeonsBitfield,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01f3,ev_ConstructAeonChoiceString,"?constructAeonChoiceString(choosableAeons:aeonsBitfield,totalAeons:aeonsBitfield,pointer)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01f4,ev_GetAeonFromChoice,"?getAeonFromChoice(choice:int,aeonsBitfield) -> playerChar",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01f5,ev_SetFlag67e4ac,(on): 0x67e4ac (menu),low,read from the code 2026-12-15 (finish 0x1340b8)
+0x01f6,ev_PressControllerButton,pressControllerButton(controllerButton),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01f7,ev_SetVec57222c,"(a, b, c): 0x57222c..0x572234",low,read from the code 2026-12-15 (finish 0x1341b0)
+0x01f8,ev_FadeOutBgm2,"(bgm, frames): frames < 1 stops and unloads the current BGM, else command 0x24 (fade out)",medium,read from the code 2026-12-15 (finish 0x1311f8)
+0x01f9,ev_RemovePartyMemberCompletely,removePartyMemberCompletely(playerChar); Party member is hidden in the list,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01fa,ev_Get3225b0,() -> 0x3225b0,low,read from the code 2026-12-15 (finish 0x1342c8)
+0x01fb,ev_Get3225ac,() -> 0x3225ac,low,read from the code 2026-12-15 (finish 0x1342a8)
+0x01fc,ev_TeachAbilityToPartyMemberSilently,"teachAbilityToPartyMemberSilently(playerChar,charCommand)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x01fd,ev_GiveCommand,"(chr, command): 0x1be618(chr, command & 0xfff | 0x3000)",low,read from the code 2026-12-15 (finish 0x1346a0)
+0x01fe,ev_ChrHasCommand,"(chr, command) -> ChrHasCommand",medium,read from the code 2026-12-15 (finish 0x134700)
+0x01ff,ev_ChrSoundMasksOn,(): 0154 and 0162,low,read from the code 2026-12-15 (finish 0x130218)
+0x0200,ev_FootSoundOn,(v): SetFootSoundFlag and 0163 with v,low,read from the code 2026-12-15 (finish 0x130268)
+0x0201,ev_FootSoundStop,(): 0156 and 0164,low,read from the code 2026-12-15 (finish 0x1302f8)
+0x0202,ev_FootSoundOff,(v): UnsetFootSoundFlag and 0165 with v,low,read from the code 2026-12-15 (finish 0x130348)
+0x0203,ev_WaitAreaReady,"(n): waits until the disc, sound, movie are idle, then sets a bit in 0x572240 (0x138510) and loads",low,"read from the code 2026-12-15 (start 0x127080, poll 0x1270b0, finish 0x1271d0)"
+0x0204,ev_SetTransform2C,(f): transform +0x2c,low,read from the code 2026-12-15 (finishf 0x12af58)
+0x0205,ev_BindEffect2On0,"(): 0x138788(self, 0): effect-2 bind variant 0 (worker +0x38 bit 5..)",low,read from the code 2026-12-15 (finish 0x132f10)
+0x0206,ev_BindEffect2Off0,"(): 0x138838(self, 0)",low,read from the code 2026-12-15 (finish 0x132f50)
+0x0207,ev_BindEffect2On1,"(): 0x138788(self, 1)",low,read from the code 2026-12-15 (finish 0x132f90)
+0x0208,ev_BindEffect2Off1,"(): 0x138838(self, 1)",low,read from the code 2026-12-15 (finish 0x132fd0)
+0x0209,ev_BindEffect2On2,"(): 0x138788(self, 2)",low,read from the code 2026-12-15 (finish 0x133010)
+0x020a,ev_BindEffect2Off2,"(): 0x138838(self, 2)",low,read from the code 2026-12-15 (finish 0x133050)
+0x020b,ev_SetWorkerFlag38_8,"(): worker +0x38 bit 8, then 01CA",low,read from the code 2026-12-15 (finish 0x1347d8)
+0x020c,ev_SetWorkerFlag38_8Of,"(worker): its +0x38 bit 8, then 01CB",low,read from the code 2026-12-15 (finish 0x134758)
+0x020d,ev_SetSaveEA,(v): save RAM +0xea (16-bit),low,read from the code 2026-12-15 (finish 0x134800)
+0x020e,ev_GetSaveEA,() -> save RAM +0xea (020D sets),low,read from the code 2026-12-15 (finish 0x134838)
+0x020f,ev_SetMapIdOverride,"(v): 0x308938 = v, then reloads the battle-area table for the current map (0x1ad1b8)",low,read from the code 2026-12-15 (finish 0x134858)
+0x0210,ev_SetMonsterArenaUnlocked,setMonsterArenaUnlocked(monsterArenaUnlock),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0211,ev_AbilityBitClear,"(n): clears bit n of the bit array 0x1be518 (0x14ae40(n, 0))",low,read from the code 2026-12-15 (finish 0x134988)
+0x0212,ev_SetEventFlag16,"(on, f): event context bit 16 and context +0x208 = f (0x1431e8 compares a distance with it)",low,read from the code 2026-12-15 (finish 0x1349c0)
+0x0213,ev_Call0214Self,(v): 0214 with the own worker index and v,low,read from the code 2026-12-15 (finish 0x134ad0)
+0x0214,ev_WorkerActorMotionInfo,"(worker, i) -> 0x108798 lookup on the worker's actor",low,read from the code 2026-12-15 (finish 0x134a48)
+0x0215,ev_GrantCelestialUpgrade,"grantCelestialUpgrade(playerChar,level:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0216,ev_TeachAbilityToPartyMemberWithMsg,"teachAbilityToPartyMemberWithMsg(msgWindow?:int,playerChar,charCommand)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0217,ev_Call1db6c8,"(): 0x1db6d8(0x31ca00, 7)",low,read from the code 2026-12-15 (finish 0x134bd8)
+0x0218,ev_GetTable31a4ec,(i) -> byte 0x31a4ec[i & 0xfff],low,read from the code 2026-12-15 (finish 0x134bf8)
+0x0219,ev_ChangeMonsterArenaCaptures2,"changeMonsterArenaCaptures2(monsterArenaIndex:int,add:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x021a,ev_CountItem0,"(a, b): 0x14eee0(0, a, b)",low,read from the code 2026-12-15 (finish 0x134c78)
+0x021b,ev_CountItem1,"(a, b): 0x14eee0(1, a, b)",low,read from the code 2026-12-15 (finish 0x134cd8)
+0x021c,ev_CountItem2,"(n): 0x14eee0(2, 0, n)",low,read from the code 2026-12-15 (finish 0x134d38)
+0x021d,ev_EquipBrotherhoodToTidus,equipBrotherhoodToTidus(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x021e,ev_MapFxCall188798,(): 0x188798(0x57bd00),low,read from the code 2026-12-15 (finish 0x133c30)
+0x021f,ev_ClearChrMask2238,(chr 0-7): clears bit in 0x572238 (0220 sets),low,read from the code 2026-12-15 (finish 0x134e28)
+0x0220,ev_SetChrMask2238,(chr 0-7): sets bit in 0x572238,low,read from the code 2026-12-15 (finish 0x134e60)
+0x0221,ev_GetTable352b68,(i) -> word 0x352b68[i],low,read from the code 2026-12-15 (finish 0x134e98)
+0x0222,ev_GetTable3532b0,(i) -> word 0x3532b0[i],low,read from the code 2026-12-15 (finish 0x134ec8)
+0x0223,ev_SetPadConfBit4,"(on): conf bit 4, copied to the pad record +0x25 (0x14aa98; probably vibration)",low,read from the code 2026-12-15 (finish 0x134ef8)
+0x0224,ev_GetPadConfBit4,() -> conf bit 4,low,read from the code 2026-12-15 (finish 0x134f68)
+0x0225,ev_SetShopPrices,setShopPrices(percentage:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0226,ev_SetGfxEnabled,(on): 0x354a88 (same as 800C setGfxEnabledGlobal),medium,read from the code 2026-12-15 (finish 0x134fc8)
+0x0227,ev_Call01C4,(): 01C4,low,read from the code 2026-12-15 (finish 0x132498)
+0x0228,ev_TurnDuration,"(flags, a, b) -> duration scaled by the remaining turn angle (by pi/2 or pi per flags bit 1)",low,read from the code 2026-12-15 (finish 0x12c5e8)
+0x0229,ev_SetWorkerFlag38_9,(): worker +0x38 bit 9,low,read from the code 2026-12-15 (finish 0x135000)
+0x022a,ev_SetWorkerFlag38_10,(): worker +0x38 bit 10,low,read from the code 2026-12-15 (finish 0x135018)
+0x022b,ev_WaitFlag3246f0,"(): waits 10 frames, then until 0x3246f0 is zero",low,"read from the code 2026-12-15 (start 0x135030, poll 0x135040)"
+0x022c,ev_SetMenuByte67e4a,"(which 0-3, v): bytes 0x67e4a1/a3/a9/ab",low,read from the code 2026-12-15 (finish 0x1350c0)
+0x022d,ev_WaitButtonsReleased,"(mask): waits until none of the masked buttons are held (pad word C, remapped)",medium,"read from the code 2026-12-15 (start 0x135120, poll 0x135150)"
+0x022e,ev_SetVec5723a8,"(a, b, c, d): 0x5723a8..0x5723b4",low,read from the code 2026-12-15 (finish 0x135190)
+0x022f,ev_SetAttachedVu1Clip,"(slot, on): ActorSetVu1ClipMode on the chr in attachment slot; kept in +0xb08 bit 1",medium,read from the code 2026-12-15 (finish 0x133300)
+0x0230,ev_SetWorkerFlag38_11Self,(): worker +0x38 bit 11,low,read from the code 2026-12-15 (finish 0x135228)
+0x0231,ev_SetWorkerFlag38_11,(worker): its +0x38 bit 11,low,read from the code 2026-12-15 (finish 0x135240)
+0x0232,ev_PressControllerButton2,pressControllerButton2(controllerButton),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0233,ev_MenuSetFadeStep,(v): MenuSetFadeStep,medium,read from the code 2026-12-15 (finish 0x135278)
+0x0234,ev_GiveKeyItemsPending,"(): gives the key items in the pending mask (0x571240, ids 0xa004+) and clears it",medium,read from the code 2026-12-15 (finish 0x1352b0)
+0x0235,ev_PendingKeyItems,() -> pending key item mask (0x571240) or 0,medium,read from the code 2026-12-15 (finish 0x1352d0)
+0x0236,ev_GetStringAsChoice,?getStringAsChoice(string:localString),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0237,ev_ConstructChoiceStringFromChoiceArray,"?constructChoiceStringFromChoiceArray(choiceCount:int,?availableChoiceBitfield:bitfield,pointerToChoiceArray:pointer,pointer2:pointer)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0238,ev_TestSaveBit4c,(n) -> bit n of the save RAM +0x4c bit array,medium,read from the code 2026-12-15 (finish 0x12ee50)
+0x0239,ev_SetSaveBit4c,(n): sets bit n of the 0x14-word bit array at save RAM +0x4c,medium,read from the code 2026-12-15 (finish 0x12edd0)
+0x023a,ev_SetConfBit7,"(on): conf bit 7, then 0x14aac8",low,read from the code 2026-12-15 (finish 0x1354f8)
+0x023b,ev_CheckMonsterArenaUnlock,?checkMonsterArenaUnlock(monsterArenaUnlock) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x023c,ev_CheckMultipleMonsterArenaUnlocks,"?checkMultipleMonsterArenaUnlocks(from:monsterArenaUnlock,next:int) -> bool",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x023d,ev_NewGameInit,reset the save RAM to new-game defaults,high,finish 0x135520 -> SaveRam_NewGame
+0x023e,ev_SetSoundFlag85d,(on): 0x76f85d,low,read from the code 2026-12-15 (finish 0x135550)
+0x023f,ev_SetVarRangeFlag,(v): 0x5735f4 (see 011A),low,read from the code 2026-12-15 (finish 0x135588)
+0x0240,ev_SetPartyMemberEquipmentHidden,"setPartyMemberEquipmentHidden(playerChar,hide:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0241,ev_SetContext210Bit3,(on): event context +0x210 bit 3,low,read from the code 2026-12-15 (finish 0x135628)
+0x0242,ev_Get30aeec,"() -> 2 when 0x30aea0 is set, else 0x30aeec",low,read from the code 2026-12-15 (finish 0x1356c8)
+0x0243,ev_Get30aee8,() -> 0x30aee8,low,read from the code 2026-12-15 (finish 0x1356e8)
+0x0244,ev_ClearFlag6e7cd0,"(): clears bit 11 of 0x6e7cd0, 0x296f80",low,read from the code 2026-12-15 (finish 0x135708)
+0x0245,ev_SetFlag6e7cd0,(): sets bit 11 of 0x6e7cd0,low,read from the code 2026-12-15 (finish 0x135728)
+0x0246,ev_ClearFlag6e7cd0b13,(): clears bit 13 of 0x6e7cd0,low,read from the code 2026-12-15 (finish 0x135748)
+0x0247,ev_SetFlag6e7cd0b13,(): sets bit 13 of 0x6e7cd0,low,read from the code 2026-12-15 (finish 0x135768)
+0x0248,ev_ClearFlag6e7cd0b12,(): clears bit 12 of 0x6e7cd0,low,read from the code 2026-12-15 (finish 0x135788)
+0x0249,ev_SetFlag6e7cd0b12,(): sets bit 12 of 0x6e7cd0,low,read from the code 2026-12-15 (finish 0x1357a8)
+0x024a,ev_SetConfBit13,"(on): conf bit 13, then 0x14b0b0 (copies it to 0x54a2f4 unless ...)",low,read from the code 2026-12-15 (finish 0x1357c8)
+0x024b,ev_SetAttachedHidden,"(slot, on): ActorSetHidden on the chr in attachment slot",medium,read from the code 2026-12-15 (finish 0x135838)
+0x024c,ev_SetWorkerFlag38_12,(): worker +0x38 bit 12,low,read from the code 2026-12-15 (finish 0x1358d8)
+0x024d,ev_SetContext210Bit6,(on): event context +0x210 bit 6,low,read from the code 2026-12-15 (finish 0x135678)
+0x024e,ev_SetContext214,(v): event context +0x214,low,read from the code 2026-12-15 (finish 0x12cc28)
+0x024f,ev_PadWordE,() -> pad word E (0x57278e) after the remap,medium,read from the code 2026-12-15 (finish 0x129030)
+0x0250,ev_PadWordERaw,() -> pad word E,medium,read from the code 2026-12-15 (finish 0x129100)
+0x0251,ev_PadButtonE,(button) -> bit of pad word E (0x57278e = pad record +0x1c) after the button remap (0x2cf7a0),medium,read from the code 2026-12-15 (finish 0x1291f0)
+0x0252,ev_PadButtonERaw,(bit) -> bit of pad word E,medium,read from the code 2026-12-15 (finish 0x129338)
+0x0253,ev_GetModeFlag,() -> ModeFlag byte 0x54bfb0,medium,read from the code 2026-12-15 (finish 0x1358f0)
+0x0254,ev_SetSphereGrid,setSphereGrid(sphereGrid),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x0255,ev_GetSphereGridKind,() -> conf bits 14-15 (0254 setSphereGrid),medium,read from the code 2026-12-15 (finish 0x135910)
+0x0256,ev_TextWindowFlag8000On,(window): window +0x28 = 0x8000,low,read from the code 2026-12-15 (finish 0x1359b8)
+0x0257,ev_TextWindowFlag8000Off,(window): window +0x28 = 0,low,read from the code 2026-12-15 (finish 0x1359f8)
+0x0258,ev_SetAltData,"(on): switches the alternate data folder (conf bit 16 unless ModeFlag), resets the text layout and waits for the reload",medium,"read from the code 2026-12-15 (start 0x135a30, poll 0x135aa0)"
+0x1000,ev_SetContextSlotA4,"(slot 0-31, a, b, v): event context +0xa4 + slot*8: byte0 = a/8 | 0x80, byte1 = b/4, +2 = own worker index, +4 = v; a or b < 0 clears the slot",low,read from the code 2026-12-15 (finish 0x126200)
+0x1001,ev_Sin,sin(float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1002,ev_Cos,cos(float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1003,ev_Tan,(f) -> 0x2e5b58 (math library; probably tan),low,read from the code 2026-12-15 (finishf 0x126358)
+0x1004,ev_Atan,(f) -> atanf (0x2e5418),medium,read from the code 2026-12-15 (finishf 0x126380)
+0x1005,ev_Atan2,"atan2(y?:float,x?:float) -> float",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1006,ev_Sqrt,sqrt(float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1007,ev_InvSqrt,(f) -> 1/sqrt(f),high,read from the code 2026-12-15 (finishf 0x126448)
+0x1008,ev_SinFixed,(a) -> 0x2d1530(a): sine of a 16-bit fixed angle,low,read from the code 2026-12-15 (finish 0x1264a0)
+0x1009,ev_CosFixed,(a) -> 0x2d1530(a + 0x2000),low,read from the code 2026-12-15 (finish 0x1264c8)
+0x100a,ev_ToInteger,toInteger(float) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x100b,ev_IntToFixed15,(i) -> i << 15,high,read from the code 2026-12-15 (finish 0x126110)
+0x100c,ev_FloatToFixed15,(f) -> f * 32768 as int,high,read from the code 2026-12-15 (finish 0x126130)
+0x100d,ev_AngleToFixed15,(radians) -> 0..0x7fff (0x8000 per turn),high,read from the code 2026-12-15 (finish 0x126160)
+0x100e,ev_AngleToFixed12,(radians) -> 0..0xfff (0x1000 per turn),high,read from the code 2026-12-15 (finish 0x126188)
+0x100f,ev_Fixed15ToAngle,(i) -> radians via AngleWrapPi_w,low,read from the code 2026-12-15 (finishf 0x1261b0)
+0x1010,ev_Fixed12ToAngle,(i) -> radians via 0x2d1a80,low,read from the code 2026-12-15 (finishf 0x1261d8)
+0x1011,ev_AngleBetween,"(x1, z1, x2, z2) -> angle of the direction from point 1 to point 2 (0x2d15f8)",medium,read from the code 2026-12-15 (finishf 0x1264f0)
+0x1012,ev_YawPitchBetween,"(var yaw, var pitch, x1,y1,z1, x2,y2,z2): yaw and pitch from point 1 to 2 into two variables",medium,read from the code 2026-12-15 (finishf 0x126580)
+0x1013,ev_NormalizeAngle,normalizeAngle(angle:float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1014,ev_AngleApproach,"(a, b, step) -> a moved toward b by at most step, wrapped",medium,read from the code 2026-12-15 (finishf 0x1266c8)
+0x1015,ev_CheckIsFacingTarget,"checkIsFacingTarget?(yaw:float,tolerance?:float,x:float,z:float,targetX:float,targetZ:float) -> bool",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x1016,ev_PointsWithin,"(r, x1,y1,z1, x2,y2,z2) -> distance <= r",high,read from the code 2026-12-15 (finish 0x126808)
+0x1017,ev_LerpVector,"(var out, var in, mode, t): interpolates between the two vectors of 'in' (t clamped 0-1)",low,read from the code 2026-12-15 (finishf 0x1268e0)
+0x1018,ev_EulerToVector,"(var out, a, b, c): 0x2d1e30 (pitch folded to +-pi/2) -> 4-float vector, w = 1",low,read from the code 2026-12-15 (finishf 0x126998)
+0x1019,ev_Abs,abs(float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x101a,ev_Distance,"distance(x1:float,y1:float,x2:float,y2:float) -> float",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x101b,ev_Nop6f,"(6 floats): pops them, does nothing (a removed debug call)",high,read from the code 2026-12-15 (finishf 0x126b10)
+0x101c,ev_VarSlotOff,"(slot 0-7, var): context +0x1a4 slot gets the variable address, +4 = 0",low,read from the code 2026-12-15 (finish 0x126c90)
+0x101d,ev_VarSlotOn,"(slot 0-7, var): as 101C with +4 = 1",low,read from the code 2026-12-15 (finish 0x126cb8)
+0x4000,ev_Nop4000,(): returns 0,high,read from the code 2026-12-15 (finish 0x14f238)
+0x4001,ev_SetMotionSpeedScale,"(f): converted by 0x2ea0e0, stored at 0x5627d0 and 0x5627d4 (read by ActorsMotionTick)",medium,read from the code 2026-12-15 (finish 0x150450)
+0x4003,ev_FadeinFromColor,"fadeinFromColor(frames:int,red:int,green:int,blue:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4004,ev_FadeinFromBlack,fadeinFromBlack?(frames:int),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4005,ev_FadeoutToBlack,fadeoutToBlack?(frames:int),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4006,ev_FadeinFromWhite,fadeinFromWhite(frames:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4007,ev_FadeoutToWhite,fadeoutToWhite(frames:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4008,ev_SetScreenOverlayColor,"setScreenOverlayColor(red:int,green:int,blue:int,alpha:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4009,ev_DimScreen,"dimScreen(red:int,green:int,blue:int,factor:int); blends (screen - color)*factor, super weird if color isn't close to black",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x400a,ev_MotionBlurEffect,motionBlurEffect(alpha:int); alpha for overlaying previous frame,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x400b,ev_DisableFade,disableFade(); only for the black and white fades,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x400c,ev_DisableScreenOverlayColor,disableScreenOverlayColor(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x400d,ev_WaitForFade,waitForFade(); only for the black and white fades,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x400e,ev_SetMapEnabled,(on) -> old: 0x564629; GameFrame ticks and draws the map only while set,high,read from the code 2026-12-15 (finish 0x14f558)
+0x400f,ev_SetActorsDrawn,(on) -> old: 0x56462a; GameFrame draws the actors only while set,high,read from the code 2026-12-15 (finish 0x14f580)
+0x4010,ev_Nop4010,"(f, f, i): pops, does nothing",high,read from the code 2026-12-15 (finish 0x14f5a8)
+0x4011,ev_ActorLightVec1,"(x, y, z, i): 0x106508(i, vector)",low,read from the code 2026-12-15 (finish 0x14f5f8)
+0x4012,ev_ActorLightVec2,"(x, y, z, i): 0x106610(i, vector)",low,read from the code 2026-12-15 (finish 0x14f690)
+0x4013,ev_SetActorLight,"setActorLight(lightIndex:int,r:int,b:int,g:int,polar:float,azimuth:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4014,ev_SetScreenFxEnabled,"(on) -> old: 0x564244, the screen effect pass 0x118470",medium,read from the code 2026-12-15 (finish 0x14f7f8)
+0x4015,ev_SetScreenFxSlot,"(slot, kind): 0x564230[slot] = kind, enables the pass",medium,read from the code 2026-12-15 (finish 0x14f820)
+0x4016,ev_SetMainCharMoveSpeed,"setMainCharMoveSpeed(moveType,speed:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4017,ev_SetInvisibleWallState,"setInvisibleWallState(polygonGroup:int,state:invisWallState)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4018,ev_GetTable564938,(i) -> 0x564938[i - 0x30],low,read from the code 2026-12-15 (finish 0x14f938)
+0x4019,ev_RedrawSavedFrame,(): 0x304f2c = 1: next frame 0x118bc0 draws the saved frame buffer (0x5641d0) over the screen once,low,read from the code 2026-12-15 (finish 0x14f960)
+0x401a,ev_CameraCrossFade,"cameraCrossFade(alpha:int,frames:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x401b,ev_SetByte56424e,(v): 0x56424e,low,read from the code 2026-12-15 (finish 0x14f9e8)
+0x401c,ev_SetByte56424f,(v): 0x56424f,low,read from the code 2026-12-15 (finish 0x14fa10)
+0x401d,ev_OpenMenu,"open a menu: start passes the popped mode to MenuRequest (title Load uses 0x40100000), poll waits one tick (the menu runs inside the main loop), finish returns MenuResult",high,start 0x14fa38 -> MenuRequest; live trace 2026-12-15: title Load -> mode 0x40100000 -> LoadScreen; community name showModularMenu
+0x401e,ev_DebugTool11ecd0,"(op): dev tool 0x11ecd0 (0 registers ""sugimoto""/""kaisou"", 2 allocs 64 KB, 3 frees)",low,read from the code 2026-12-15 (finish 0x14faa8)
+0x401f,ev_ChrsRelease,(): 0x110d38 on each of the 100 chr slots in use,low,read from the code 2026-12-15 (finish 0x14fad0)
+0x4020,ev_ChrsReleaseMost,(): as 401F but keeps chrs of kinds 5 and 7,low,read from the code 2026-12-15 (finish 0x14faf0)
+0x4021,ev_ChrCacheDrop,(id): 0x110e38 for the id and its 0x10000/0x20000/0x30000 variants,low,read from the code 2026-12-15 (finish 0x14fb10)
+0x4022,ev_Set5646b4,(v) -> old: 0x5646b4,low,read from the code 2026-12-15 (finish 0x14fb38)
+0x4023,ev_LightsAlloc,"(n): frees the light table, allocates n lights (0x30 bytes each, 0x5628fc)",medium,read from the code 2026-12-15 (finish 0x14fb60)
+0x4024,ev_LightsFree,(): frees the light table,medium,read from the code 2026-12-15 (finish 0x14fb88)
+0x4025,ev_LightSetup,"(light, x, y, z, r, g, b, kind, range...): position, color, settings, on",low,read from the code 2026-12-15 (finish 0x14fba8)
+0x4026,ev_LightSetPos,"(light, mask, x, y, z): position words (mask bits pick x/y/z)",medium,read from the code 2026-12-15 (finish 0x14fcc8)
+0x4027,ev_LightGetPos,"(light, vars): position",low,read from the code 2026-12-15 (finish 0x14fd78)
+0x4028,ev_LightSetColor,"(light, r, g, b) 0-255 -> floats",medium,read from the code 2026-12-15 (finish 0x14fe10)
+0x4029,ev_LightGetColor,"(light, vars) -> color 0-255",low,read from the code 2026-12-15 (finish 0x14fea8)
+0x402a,ev_LightSetOn,"(light, on): +0x28",medium,read from the code 2026-12-15 (finish 0x14ff40)
+0x402b,ev_LightIsOn,(light) -> +0x28,medium,read from the code 2026-12-15 (finish 0x14ffa0)
+0x402c,ev_LightSet20,"(light, f): +0x20",low,read from the code 2026-12-15 (finish 0x14ffc8)
+0x402d,ev_LightGet20,(light) -> +0x20,low,read from the code 2026-12-15 (finishf 0x150028)
+0x402e,ev_LightSetKind,"(light, v): +0x29",low,read from the code 2026-12-15 (finish 0x150050)
+0x402f,ev_LightGetKind,(light) -> +0x29,low,read from the code 2026-12-15 (finish 0x1500b0)
+0x4030,ev_SetFlag300964b1,(on): bit 1 of 0x300964,low,read from the code 2026-12-15 (finish 0x1500d8)
+0x4031,ev_GetFlag300964b1,() -> bit 1 of 0x300964,low,read from the code 2026-12-15 (finish 0x150100)
+0x4032,ev_LightSet24,"(light, f): +0x24",low,read from the code 2026-12-15 (finish 0x150120)
+0x4033,ev_LightGet24,(light) -> +0x24,low,read from the code 2026-12-15 (finishf 0x150180)
+0x4034,ev_SetMapPass1BeforeActors,(on): 0x56462e; when set GameFrame draws map pass 1 before the actors,medium,read from the code 2026-12-15 (finishf 0x1501a8)
+0x4035,ev_GetMapPass1BeforeActors,() -> 0x56462e as float,medium,read from the code 2026-12-15 (finishf 0x1501d0)
+0x4036,ev_SetWindParams,"setWindParams(strength?:float,pitch:float,yaw:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x4037,ev_GetVec563434,"(vars x, y, z): 0x563434..0x56343c",low,read from the code 2026-12-15 (finish 0x150270)
+0x4038,ev_MemCacheDump,(): MemCacheDump (debug),high,read from the code 2026-12-15 (finish 0x1502e8)
+0x4039,ev_SetBytes564249,"(a, b, c, d): bytes 0x564249..0x56424c",low,read from the code 2026-12-15 (finishf 0x150308)
+0x403a,ev_SetByte564250,(v): 0x564250,low,read from the code 2026-12-15 (finish 0x1503a0)
+0x403b,ev_SetTable564998,"(i, v): 0x564998[i + 4 * 0x5649a0]",low,read from the code 2026-12-15 (finish 0x1503c8)
+0x403c,ev_SetMotionSpeedScaleB,(f): 0x5627d4 only (see 4001),medium,read from the code 2026-12-15 (finish 0x150428)
+0x403d,ev_SetByte564715,(v): 0x564715,low,read from the code 2026-12-15 (finish 0x150480)
+0x403e,ev_SetAngle56349c,"(deg, v): 0x563498 = v, 0x56349c = deg as radians wrapped",low,read from the code 2026-12-15 (finish 0x1504a8)
+0x403f,ev_Reset563464,"(): 0x563464 from 0x119810, clears 0x300970",low,read from the code 2026-12-15 (finish 0x150508)
+0x4040,ev_SetAngle300970,(deg): 0x300970 = 0x563470 + deg as radians wrapped,low,read from the code 2026-12-15 (finish 0x150528)
+0x4041,ev_Nop4041,(): returns 0,high,read from the code 2026-12-15 (finish 0x150550)
+0x4042,ev_Nop4042,(): returns 0,high,read from the code 2026-12-15 (finish 0x150558)
+0x4043,ev_Set5628f0,"(a, b): 0x5628f0 / 0x5628f4",low,read from the code 2026-12-15 (finish 0x150560)
+0x4044,ev_Nop4044,"(3 ints): pops, does nothing",high,read from the code 2026-12-15 (finish 0x1505c0)
+0x4045,ev_Set5634a0,(v): 0x5634a0,low,read from the code 2026-12-15 (finish 0x150610)
+0x4046,ev_SetEffectsFrozen,(on): 0x564625; GameFrame runs the effect logic loop only while it is clear,medium,read from the code 2026-12-15 (finish 0x150638)
+0x5000,ev_PlayCharMotion,playCharMotion(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5001,ev_LoadMapMotionBundle,loadMapMotionBundle(int); loads a file with animations that only appear on this map (i.e. for cutscenes),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5002,ev_PlayCharMotion2,playCharMotion2(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5003,ev_WaitActorAnim,"wait while the thread's actor plays a scripted one-shot animation (actor +0x742, cleared when it returns to its idle/walk/run animation)",high,"poll 0x1506b8; +0x742 set by 0x105500 after 0x112a70, cleared in 0x107600/0x1078c0 when the base motion (0x768/0x76c/0x770) resumes. Skip profile: 34-36% of ticks; community name ?awaitMotion"
+0x5004,ev_ShouldAwaitMotion,?shouldAwaitMotion() -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5005,ev_ResetMotion,resetMotion(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5006,ev_ScaleActor,scaleActor(scaleXYZ:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5007,ev_ScaleActor_5007,"scaleActor(scaledDimensions:dimensionsBitfield,scaleX:float,scaleY:float,scaleZ:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5008,ev_SetHidden,?setHidden(hidden:bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5009,ev_SetActorWeight,setActorWeight(weight:float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x500a,ev_SetActor504,(f): own actor +0x504 = f converted by 0x2ea0e0,low,read from the code 2026-12-15 (finish 0x150988)
+0x500b,ev_SetActorGroundHeight,setActorGroundHeight(height:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x500c,ev_ChEnGravity,"(on): pops and does nothing; community: developer name chEnGravity, reported invalid by a debug print",medium,read from the code 2026-12-15 (finish 0x150a50)
+0x500d,ev_SetHidden2,?setHidden2(bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x500e,ev_SetIgnoreNavmesh,setIgnoreNavmesh(ignore:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x500f,ev_SetCollisionDisabled,?setCollisionDisabled(disabled:bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5010,ev_LoadModelMotionGroup,"loadModelMotionGroup(model,motionType)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5011,ev_DisposeMotionGroup,disposeMotionGroup(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5013,ev_SetFieldModeAndMotionType,setFieldModeAndMotionType(motionType),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5014,ev_SetShade,"setShade(target?:float,latch?:unknown)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5015,ev_SetShade_5015,"setShade(targetR:float,targetG:float,targetB:float,latch?:unknown)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5016,ev_SetOffset,"setOffset(x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5017,ev_SetGravityMode,setGravityMode(gravityMode) [internal name chSetGravMode],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5018,ev_SetMotionSpeed,setMotionSpeed(motionSpeed:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5019,ev_PlayMotionKeyed,"(5 ints): own actor, mode 0 (0x105670): start/end frames taken from the motion's key table",medium,read from the code 2026-12-15 (finish 0x150eb0)
+0x501a,ev_PlayMotion,"(5 ints): own actor, ActorPlayAnim (mode 1); the most used motion call in field scripts",medium,read from the code 2026-12-15 (finish 0x150ed8)
+0x501b,ev_PlayCharMotion3,playCharMotion3(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x501d,ev_PlayCharMotion4,playCharMotion4(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x501e,ev_WaitActorAnimB,"as 5003, other start",medium,poll 0x150f58; community name ?awaitMotion2
+0x501f,ev_ShouldAwaitMotion2,?shouldAwaitMotion2() -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5020,ev_ResetMotion2,resetMotion2(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5021,ev_SetMotionSpeed2,setMotionSpeed2(motionSpeed:float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5022,ev_SetMotionBranch,"(v): own actor +0x743, the value the actor's motion script (0x105760) compares against; reset to 0xff when a motion starts",medium,read from the code 2026-12-15 (finish 0x151050)
+0x5023,ev_Nop5023,"(i): pops, does nothing",high,read from the code 2026-12-15 (finish 0x1510b0)
+0x5024,ev_Nop5024,"(i): pops, does nothing",high,read from the code 2026-12-15 (finish 0x151100)
+0x5025,ev_SetMotionMoves,setMotionMoves(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5026,ev_GetActorBonePos,"(worker, bone, var x, var y, var z): bone position of the worker's actor (0x107428) into three variables",medium,read from the code 2026-12-15 (finish 0x1511c8)
+0x5027,ev_GetActorBonePosOffset,(8 args): as 5026 with an offset vector,low,read from the code 2026-12-15 (finish 0x1512e0)
+0x5028,ev_SetMoveSetChangeRun,?setMoveSetChangeRun(float),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5029,ev_SetShadowMode,setShadowMode(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x502a,ev_SetClip,?setClip(bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x502b,ev_Nop502b,"(): looks up the own actor, does nothing",high,read from the code 2026-12-15 (finish 0x151580)
+0x502c,ev_AttachToWorkerActor,"(worker or -1, point): attaches the own actor to the worker's actor (0x107210); -1 detaches",medium,read from the code 2026-12-15 (finish 0x1515a0)
+0x502d,ev_SetAttachedToWorker,"setAttachedToWorker(worker,attachmentPoint:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x502e,ev_GetActorSoundKind,() -> own actor +0x830 low 7 bits (0x30-0x3f mapped through 0x564938),low,read from the code 2026-12-15 (finish 0x151700)
+0x502f,ev_GetWorkerActorSoundKind,(worker) -> as 502E for the worker's actor,low,read from the code 2026-12-15 (finish 0x151738)
+0x5030,ev_GetSound,?getSound(); Never used by the game so not sure how it would be used with other functions,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5031,ev_GetActorSound,?getActorSound(worker); Never used by the game so not sure how it would be used with other functions,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5032,ev_PlayDefaultCharMotion,playDefaultCharMotion(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5033,ev_SetTransparent,"?setTransparent(?target,?latch)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5034,ev_SetMotionHokan,?setMotionHokan(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5035,ev_GetSequenceFrame,getSequenceFrame() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5036,ev_GetBonePosVars5,(5 args): 0x151940 (bone/point query into variables),low,read from the code 2026-12-15 (finish 0x151ab8)
+0x5037,ev_GetBonePosVars4,(4 args): 0x151940,low,read from the code 2026-12-15 (finish 0x151ad8)
+0x5038,ev_GetBonePosVars4b,(4 args): 0x151940,low,read from the code 2026-12-15 (finish 0x151af8)
+0x5039,ev_SetThickness,setThickness(thickness:float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x503a,ev_SetClipZ,setClipZ(clipZ:float) -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x503b,ev_DisposeActorMotionGroup,disposeActorMotionGroup(btlChr),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x503c,ev_ChrDataRelease,"(chr): 0x104b58(1, chr, 0): releases a chr's data and the actors using it",low,read from the code 2026-12-15 (finish 0x151c60)
+0x503d,ev_ChrDataDispose,"(chr): ChN_DataDispose(chr, 1)",medium,read from the code 2026-12-15 (finish 0x151c88)
+0x503e,ev_ChrDataDispose2,"(chr, mode): ChN_DataDispose(chr, mode)",medium,read from the code 2026-12-15 (finish 0x151cb8)
+0x503f,ev_PlayCharMotion4_503F,playCharMotion4(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5040,ev_PlayCharMotion5,playCharMotion5(motion),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5041,ev_PlayMotionKeyed_5041,(5 ints): same as 5019,medium,read from the code 2026-12-15 (finish 0x151f38)
+0x5042,ev_PlayMotion_5042,(5 ints): same as 501A,medium,read from the code 2026-12-15 (finish 0x151f60)
+0x5043,ev_WorkerPlayMotionKeyed,"(worker, 5 ints): mode 0 on the worker's actor",medium,read from the code 2026-12-15 (finish 0x151f88)
+0x5044,ev_WorkerPlayMotion,"(worker, 5 ints): ActorPlayAnim on the worker's actor",medium,read from the code 2026-12-15 (finish 0x151fb0)
+0x5045,ev_WorkerPlayMotionKeyed_5045,same as 5043,medium,read from the code 2026-12-15 (finish 0x151fd8)
+0x5046,ev_WorkerPlayMotion_5046,same as 5044,medium,read from the code 2026-12-15 (finish 0x152000)
+0x5047,ev_PlayActorMotion,"playActorMotion(worker,motion)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5048,ev_PlayActorMotion2,"playActorMotion2(worker,motion)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5049,ev_WaitActorAnimC,as 5003 for an actor given by the start,medium,poll 0x152138; community name ?awaitActorMotion
+0x504a,ev_ShouldAwaitActorMotion,?shouldAwaitActorMotion(worker) -> bool,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x504b,ev_ResetActorMotion,resetActorMotion(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x504c,ev_SetActorMotionSpeed,"setActorMotionSpeed(worker,motionSpeed:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x504d,ev_ActorsSetThickness,(t): ActorSetThickness on every actor,medium,read from the code 2026-12-15 (finishf 0x152248)
+0x504e,ev_LoadModelAsync,?loadModelAsync(model),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x504f,ev_WaitChrLoaded,(chr): wait until character data chr is read (load queue kind 1); pushes the status,high,"poll 0x152c60 -> 0x152b58 -> 0x113608 -> 0x1112a8(1, chr); message 'CH Data Read Sync'; community name ?loadModelSync"
+0x5050,ev_SetWorkerMotionBranch,"(worker, v): as 5022 for the worker's actor",medium,read from the code 2026-12-15 (finish 0x152270)
+0x5051,ev_GetMotionFrame,getMotionFrame() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5052,ev_AttachToWorkerActorAt,"(worker or -1, point, x, y, z): attach with an offset (0x107250)",low,read from the code 2026-12-15 (finish 0x152318)
+0x5053,ev_WorkerActorHasMotion,"(worker, motion) -> motion entry of that id in the actor's model (0x108750), 0 if none",low,read from the code 2026-12-15 (finish 0x152428)
+0x5054,ev_ModelSetHide,modelSetHide(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5055,ev_ModelGetHide,modelGetHide(); never used by the game,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5056,ev_SetCalcNorm,setCalcNorm(bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5057,ev_SetCalcNorm_5057,"setCalcNorm(worker,bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5058,ev_ActorsSetCalcNormals,(on): ActorSetCalcNormals on every actor,medium,read from the code 2026-12-15 (finish 0x152648)
+0x5059,ev_ActorSetMotionPair,"(a, b): 0x1051a0 on the own actor",low,read from the code 2026-12-15 (finish 0x152670)
+0x505a,ev_TextureSetImageBase,textureSetImageBase(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x505b,ev_TextureSetClutBase,textureSetClutBase(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x505c,ev_SetMotionNextHokan,?setMotionNextHokan(); animation transition duration,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x505d,ev_GetMotionState,"() -> own actor +0x738 (motion state, cleared with +0x720)",low,read from the code 2026-12-15 (finish 0x152848)
+0x505e,ev_GetChrSpeed,getChrSpeed() -> float,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x505f,ev_MotionSetLoop,motionSetLoop(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5060,ev_IdEnableShade,?idEnableShade(bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5061,ev_LoadMotionGroups,?loadMotionGroups(model),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5062,ev_ChrMotionLoaded,"(chr, n, mode): motion file n of chr: mode 0 = wait until read, else push the status without waiting",high,"poll 0x152a40 -> 0x105020 -> 0x1112a8(2, n<<16|chr)"
+0x5063,ev_WaitChrMotionLoaded,"(chr, n): wait until motion file n of chr is read",high,poll 0x152b00 -> 0x105020
+0x5064,ev_WaitChrModelLoad,"(chr, ?): waits until ChrModelLoadStatus is done -> status",medium,"read from the code 2026-12-15 (start 0x152ba8, poll 0x152c00, finish 0x152c20)"
+0x5065,ev_StartReadMotionGroup,?startReadMotionGroup(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5066,ev_SyncReadMotionGroup,?syncReadMotionGroup(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5067,ev_SetDrawCull,?setDrawCull(bool),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5068,ev_WaitFileIdle,(): waits until no disc read is queued (FileBusy via *0x772160),high,read from the code 2026-12-15 (poll 0x152d70)
+0x5069,ev_SetKeepFps,setKeepFps(bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506a,ev_SetPLight,setPLight(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506b,ev_GetPLight,getPLight() -> bool,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506c,ev_SetPLightMask,"setPLightMask(enabled:bool,mask:unknown); never used by the game",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506d,ev_SetPitch,?setPitch(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506e,ev_BindSetScale,bindSetScale(scale:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x506f,ev_SetHideCalc,setHideCalc(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5070,ev_ActorIsStill,() -> 0x110b08: 1 unless the own actor is moving (+0x34c speed nonzero),low,read from the code 2026-12-15 (finish 0x1531f0)
+0x5071,ev_TextureLoadImage,?textureLoadImage(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5072,ev_GetActor82e,() -> own actor +0x82e (16-bit),low,read from the code 2026-12-15 (finish 0x153288)
+0x5073,ev_SetOverlapHit,setOverlapHit(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5074,ev_GetOverlapHit,getOverlapHit() -> bool,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5075,ev_GetActorMotionFrame,getActorMotionFrame(worker) -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5076,ev_SetMouthMovement,(on): ActorSetMouthMovement on the own actor (lip flap),high,read from the code 2026-12-15 (finish 0x1533a0)
+0x5077,ev_GetMouthMovement,() -> own actor +0x4e0 (lip flap on),high,read from the code 2026-12-15 (finish 0x153400)
+0x5078,ev_TextureSetAnim,?textureSetAnim(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5079,ev_SetNeck,setNeck(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x507a,ev_SetNeckFaceActor,setNeckFaceActor(worker),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x507b,ev_SetNeckFacePoint,"setNeckFacePoint(x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x507c,ev_ActorNeckOff,(): ActorNeckOff on the own actor,medium,read from the code 2026-12-15 (finish 0x153600)
+0x507d,ev_SetNeckRotation,setNeckRotation(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x507e,ev_SetWorkerMouthMovement,"(worker, on): ActorSetMouthMovement on the worker's actor; the most used native in field scripts after the stack ops (lip flap around voice lines)",high,read from the code 2026-12-15 (finish 0x1537d8)
+0x507f,ev_SetModelAlpha,setModelAlpha(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5080,ev_SetActor528,(f): own actor +0x528 (0x122450 compares the actor height with it),low,read from the code 2026-12-15 (finish 0x1538b8)
+0x5081,ev_SetActorFlag34,(on): own actor flag word +0x1a0 bit 34,low,read from the code 2026-12-15 (finish 0x153908)
+0x5082,ev_SetCloth,setCloth(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5083,ev_VulSetClipMode,vulSetClipMode(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5084,ev_SetNeckSpeed,setNeckSpeed(speed:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5085,ev_SetShadowHeight,setShadowHeight(height:float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5086,ev_ActorCalcNormalsOnce,"(): own actor: recompute normals once (+0x1a0 bit 3, consumed by 0x107ec8)",medium,read from the code 2026-12-15 (finish 0x153ac8)
+0x5087,ev_ActorsCalcNormalsOnce,(): every actor: recompute normals once,medium,read from the code 2026-12-15 (finish 0x153af8)
+0x5088,ev_SetShadeId,setShadeId(float),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x5089,ev_PlayMotionFrames,"(5 ints): own actor, mode 2 (0x1055b0): raw start/end frames",medium,read from the code 2026-12-15 (finish 0x153b90)
+0x508a,ev_WorkerPlayMotionFrames,"(worker, 5 ints): mode 2 on the worker's actor",medium,read from the code 2026-12-15 (finish 0x153bb8)
+0x508b,ev_PlayMotionFrames_508b,same as 5089,medium,read from the code 2026-12-15 (finish 0x153be0)
+0x508c,ev_WorkerPlayMotionFrames_508c,same as 508A,medium,read from the code 2026-12-15 (finish 0x153c08)
+0x508d,ev_TextureSetAnimTimer,?textureSetAnimTimer(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x508e,ev_SetClothGravity,setClothGravity(enabled:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6000,ev_CamSleep,camSleep(1) [internal name camSleep],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6001,ev_CamWakeUp,camWakeUp(1) [internal name camWakeUp],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6002,ev_CamSetPos,camSetPos(3) [internal name camSetPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6003,ev_CamGetPos,"camGetPos(xDest:pointer,yDest:pointer,zDest:pointer) [internal name camGetPos]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6004,ev_CamSetPolar,camSetPolar(3) [internal name camSetPolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6005,ev_CamSetPolarOffset,camSetPolarOffset(3) [internal name camSetPolarOffset],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6006,ev_CamSetHypot,camSetHypot(6) [internal name camSetHypot],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6007,ev_CamSetHypot2,camSetHypot2(6) [internal name camSetHypot2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6008,ev_CamSetHypot3,camSetHypot3(6) [internal name camSetHypot3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6009,ev_CamSetAct,camSetAct(3) [internal name camSetAct],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600a,ev_CamSetFilter,camSetFilter(5) [internal name camSetFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600b,ev_CamSetFilter2,camSetFilter2(5) [internal name camSetFilter2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600c,ev_CamSetFilterY,camSetFilterY(3) [internal name camSetFilterY],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600d,ev_CamSetFilterY2,camSetFilterY2(3) [internal name camSetFilterY2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600e,ev_CamSleepFilter,camSleepFilter(1) [internal name camSleepFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x600f,ev_CamResetFilter,camResetFilter(0) [internal name camResetFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6010,ev_CamMove,camMove(1) [internal name camMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6011,ev_CamMovePolar,camMovePolar(1) [internal name camMovePolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6012,ev_CamMoveCos,camMoveCos(1) [internal name camMoveCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6013,ev_CamMovePolarCos,camMovePolarCos(1) [internal name camMovePolarCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6014,ev_CamMoveAcc,camMoveAcc(4) [internal name camMoveAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6015,ev_CamMovePolarAcc,camMovePolarAcc(4) [internal name camMovePolarAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6016,ev_CamResetMove,camResetMove(0) [internal name camResetMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6017,ev_CamSetInertia,camSetInertia(4) [internal name camSetInertia],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6018,ev_CamSetDirVector,camSetDirVector(3) [internal name camSetDirVector],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6019,ev_CamResetDirVector,camResetDirVector(0) [internal name camResetDirVector],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x601a,ev_CamWaitPart1,wait until camera part 1 stops moving [internal name camWait],high,"poll 0x155330 -> 0x1a94f0(cam, 1); camera table 0x3117f0 ('cam reset' debug text in 0x1a9a40). Skip profile: 44% of ticks of the first scene; community name camWait"
+0x601b,ev_CamCheck,camCheck(0) [internal name camCheck],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x601c,ev_CamSetDataPoint,camSetDataPoint(2) [internal name camSetDataPoint],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x601d,ev_CamSetDataPointHypot,camSetDataPointHypot(4) [internal name camSetDataPointHypot],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x601e,ev_CamSetDataPoint2,camSetDataPoint2(2) [internal name camSetDataPoint2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x601f,ev_CamSetDataPointHypot2,camSetDataPointHypot2(4) [internal name camSetDataPointHypot2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6020,ev_RefSetPos,refSetPos(3) [internal name refSetPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6021,ev_RefGetPos,"refGetPos(xDest:pointer,yDest:pointer,zDest:pointer) [internal name refGetPos]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6022,ev_RefSetPolar,refSetPolar(3) [internal name refSetPolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6023,ev_RefSetPolarOffset,refSetPolarOffset(3) [internal name refSetPolarOffset],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6024,ev_RefSetHypot,refSetHypot(6) [internal name refSetHypot],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6025,ev_RefSetHypot2,refSetHypot2(6) [internal name refSetHypot2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6026,ev_RefSetHypot3,refSetHypot3(6) [internal name refSetHypot3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6027,ev_RefSetAct,refSetAct(3) [internal name refSetAct],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6028,ev_RefSetFilter,refSetFilter(5) [internal name refSetFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6029,ev_RefSetFilter2,refSetFilter2(5) [internal name refSetFilter2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602a,ev_RefSetFilterY,refSetFilterY(3) [internal name refSetFilterY],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602b,ev_RefSetFilterY2,refSetFilterY2(3) [internal name refSetFilterY2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602c,ev_RefSleepFilter,refSleepFilter(1) [internal name refSleepFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602d,ev_RefResetFilter,refResetFilter(0) [internal name refResetFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602e,ev_RefMove,refMove(1) [internal name refMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x602f,ev_RefMovePolar,refMovePolar(1) [internal name refMovePolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6030,ev_RefMoveCos,refMoveCos(1) [internal name refMoveCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6031,ev_RefMovePolarCos,refMovePolarCos(1) [internal name refMovePolarCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6032,ev_RefMoveAcc,refMoveAcc(4) [internal name refMoveAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6033,ev_RefMovePolarAcc,refMovePolarAcc(4) [internal name refMovePolarAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6034,ev_RefResetMove,refResetMove(0) [internal name refResetMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6035,ev_RefSetInertia,refSetInertia(4) [internal name refSetInertia],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6036,ev_RefSetDirVector,refSetDirVector(4) [internal name refSetDirVector],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6037,ev_RefResetDirVector,refResetDirVector(0) [internal name refResetDirVector],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6038,ev_CamWaitPart0,wait until camera part 0 stops moving [internal name refWait],high,"poll 0x155800 -> 0x1a94f0(cam, 0); community name refWait"
+0x6039,ev_RefCheck,refCheck(0) [internal name refCheck],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603a,ev_CamSetRoll,camSetRoll(1) [internal name camSetRoll],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603b,ev_CamSetScrDpt,camSetScrDpt(1) [internal name camSetScrDpt],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603c,ev_CamSetAct2,camSetAct2(4) [internal name camSetAct2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603d,ev_RefSetAct2,refSetAct2(4) [internal name refSetAct2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603e,ev_CamSetBtl,camSetBtl(3) [internal name camSetBtl],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x603f,ev_RefSetBtl,refSetBtl(3) [internal name refSetBtl],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6040,ev_CamSetBtlPolar,camSetBtlPolar(6) [internal name camSetBtlPolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6041,ev_RefSetBtlPolar,refSetBtlPolar(6) [internal name refSetBtlPolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6042,ev_RefMoveStat,refMoveStat(1) [internal name refMoveStat],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6043,ev_CamMoveStat,camMoveStat(1) [internal name camMoveStat],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6044,ev_CamSetBtlPolar2,camSetBtlPolar2(6) [internal name camSetBtlPolar2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6045,ev_RefSetBtlPolar2,refSetBtlPolar2(6) [internal name refSetBtlPolar2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6046,ev_CamSetSpline,camSetSpline(4) [internal name camSetSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6047,ev_RefSetSpline,refSetSpline(4) [internal name refSetSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6048,ev_CamStartSpline,camStartSpline(0) [internal name camStartSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6049,ev_CamRegSpline,camRegSpline(0) [internal name camRegSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604a,ev_RefStartSpline,refStartSpline(0) [internal name refStartSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604b,ev_RefRegSpline,refRegSpline(0) [internal name refRegSpline],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604c,ev_CamSetChrPolar,camSetChrPolar(6) [internal name camSetChrPolar],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604d,ev_CamSetChrPolar2,camSetChrPolar2(6) [internal name camSetChrPolar2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604e,ev_CamScrSet,camScrSet(6) [internal name camScrSet],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x604f,ev_CamScrOff,camScrOff(1) [internal name camScrOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6050,ev_CamDrawSet,camDrawSet(5) [internal name camDrawSet],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6051,ev_CamDrawLink,camDrawLink(2) [internal name camDrawLink],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6052,ev_CamScrLink,camScrLink(2) [internal name camScrLink],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6053,ev_CamScrMove,camScrMove(2) [internal name camScrMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6054,ev_CamScrMoveCos,camScrMoveCos(2) [internal name camScrMoveCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6055,ev_CamScrMoveAcc,camScrMoveAcc(4) [internal name camScrMoveAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6056,ev_CamDrawMove,camDrawMove(2) [internal name camDrawMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6057,ev_CamDrawMoveCos,camDrawMoveCos(2) [internal name camDrawMoveCos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6058,ev_CamDrawMoveAcc,camDrawMoveAcc(4) [internal name camDrawMoveAcc],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6059,ev_RefSetSplineFilter,refSetSplineFilter(2) [internal name refSetSplineFilter],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605a,ev_RefSetSplineFilter2,refSetSplineFilter2(3) [internal name refSetSplineFilter2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605b,ev_CamSetSpline2,camSetSpline2(2) [internal name camSetSpline2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605c,ev_RefSetShake,refSetShake(5) [internal name refSetShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605d,ev_CamSetShake,camSetShake(5) [internal name camSetShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605e,ev_CamSetScreenShake,camSetScreenShake(6) [internal name camSetScreenShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x605f,ev_RefResetShake,refResetShake(0) [internal name refResetShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6060,ev_CamResetShake,camResetShake(0) [internal name camResetShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6061,ev_CamResetScreenShake,camResetScreenShake(1) [internal name camResetScreenShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6062,ev_RefWaitShake,refWaitShake(0) [internal name refWaitShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6063,ev_CamWaitShake,camWaitShake(0) [internal name camWaitShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6064,ev_CamWaitScreenShake,camWaitScreenShake(1) [internal name camWaitScreenShake],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6065,ev_CamPriority,camPriority(1) [internal name camPriority],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6066,ev_RefSetShakeB,refSetShakeB(5) [internal name refSetShakeB],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6067,ev_CamSetShakeB,camSetShakeB(5) [internal name camSetShakeB],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6068,ev_CamSetScreenShakeB,camSetScreenShakeB(6) [internal name camSetScreenShakeB],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6069,ev_RefSetShake2,refSetShake2(5) [internal name refSetShake2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606a,ev_CamSetShake2,camSetShake2(5) [internal name camSetShake2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606b,ev_CamSetScreenShake2,camSetScreenShake2(6) [internal name camSetScreenShake2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606c,ev_RefSetShake2B,refSetShake2B(5) [internal name refSetShake2B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606d,ev_CamSetShake2B,camSetShake2B(5) [internal name camSetShake2B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606e,ev_CamSetScreenShake2B,camSetScreenShake2B(6) [internal name camSetScreenShake2B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x606f,ev_RefSetShake3,refSetShake3(5) [internal name refSetShake3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6070,ev_CamSetShake3,camSetShake3(5) [internal name camSetShake3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6071,ev_CamSetScreenShake3,camSetScreenShake3(6) [internal name camSetScreenShake3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6072,ev_RefSetShake3B,refSetShake3B(5) [internal name refSetShake3B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6073,ev_CamSetShake3B,camSetShake3B(5) [internal name camSetShake3B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6074,ev_CamSetScreenShake3B,camSetScreenShake3B(6) [internal name camSetScreenShake3B],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6075,ev_CamScrSetCam,camScrSetCam(2) [internal name camScrSetCam],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6076,ev_CamFreeBattle,camFreeBattle(0) [internal name camFreeBattle],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6077,ev_CamGetRoll,camGetRoll(0) [internal name camGetRoll],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6078,ev_CamGetScrDpt,camGetScrDpt(0) [internal name camGetScrDpt],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6079,ev_CamScrResetMove,camScrResetMove(1) [internal name camScrResetMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607a,ev_CamDrawResetMove,camDrawResetMove(1) [internal name camDrawResetMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607b,ev_CamScrWait,camScrWait(1) [internal name camScrWait],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607c,ev_CamDrawWait,camDrawWait(1) [internal name camDrawWait],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607d,ev_CamBlur,camBlur(1) [internal name camBlur],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607e,ev_CamFocus,camFocus(1) [internal name camFocus],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x607f,ev_CamSetFocus,camSetFocus(2) [internal name camSetFocus],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6080,ev_CamRand,camRand(1) [internal name camRand],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6081,ev_RefSetShake4,refSetShake4(5) [internal name refSetShake4],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6082,ev_CamSetShake4,camSetShake4(5) [internal name camSetShake4],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6083,ev_RefSetShake5,refSetShake5(5) [internal name refSetShake5],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6084,ev_CamSetShake5,camSetShake5(5) [internal name camSetShake5],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6085,ev_CamGetRealPos,"camGetRealPos(xDest:pointer,yDest:pointer,zDest:pointer) [internal name camGetRealPos]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6086,ev_RefGetRealPos,"refGetRealPos(xDest:pointer,yDest:pointer,zDest:pointer) [internal name refGetRealPos]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x6087,ev_CamReset0,reset camera part 0 to its stored position [internal name refReset],medium,finish 0x1561b8 -> 0x1a9a40 ('cam reset'); community name refReset
+0x6088,ev_CamReset1,reset camera part 1 [internal name camReset],medium,finish 0x1561f8 -> 0x1a9a40; community name camReset
+0x7000,ev_BtlTerminateAction,btlTerminateAction(0) [internal name btlTerminateAction],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7001,ev_BtlSetRandPosFlag,btlSetRandPosFlag(1) [internal name btlSetRandPosFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7002,ev_LaunchBattle,"launchBattle(battle,transition:battleTransition) [internal name btlExe]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7003,ev_BtlDirTarget,btlDirTarget(2) [internal name btlDirTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7004,ev_BtlSetDirRate,btlSetDirRate(1) [internal name btlSetDirRate],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7005,ev_IsWater,isWater?() -> int [internal name btlGetWater],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7006,ev_BtlDirBasic,btlDirBasic(2) [internal name btlDirBasic],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7007,ev_StartMotion,startMotion?(stdmotion) [internal name btlSetMotion],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7008,ev_AwaitMotion,awaitMotion?() [internal name btlWaitMotion],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7009,ev_BtlSetNoGravity,(on): own battle chr gravity mode off when bit 0 set (0x1b6290),low,read from the code 2026-12-15 (finish 0x1e5160)
+0x700a,ev_SetHeight,"setHeight?(int,float) [internal name btlSetHeight]",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x700b,ev_PerformCommand,"performCommand(target:btlChr,command) -> bool [internal name btlSetDirectCommand]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x700c,ev_BtlMove,btlMove(8) [internal name btlMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x700d,ev_BtlDirPos,btlDirPos(2) [internal name btlDirPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x700e,ev_BtlSetDamage,btlSetDamage(1) [internal name btlSetDamage],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x700f,ev_BtlGetChrValue,"(stat, target) -> value of a battle chr property (0x1d4610, the btlSearchChr property set)",low,read from the code 2026-12-15 (finish 0x1e9728)
+0x7010,ev_FindMatchingChr,"findMatchingChr(group:btlChr,property:btlChrProperty,unused:unknown,selector) -> btlChr [internal name btlSearchChr]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7011,ev_BtlCameraMode,btlCameraMode(1) [internal name btlCameraMode],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7012,ev_BtlTerminateEffect,btlTerminateEffect(0) [internal name btlTerminateEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7013,ev_BtlChrSp,btlChrSp(1) [internal name btlChrSp],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7014,ev_ChosenCommand,chosenCommand() -> command [internal name btlGetComNum],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7015,ev_Print,print?(int) [internal name btlPrint],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7016,ev_StopMotion_7016,stopMotion?(stdmotion) [internal name btlTerminateMotion],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7017,ev_BtlSetNormalEffect,btlSetNormalEffect(2) [internal name btlSetNormalEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7018,ev_BtlSetChrValue,"(stat, target, value): sets a battle chr property (0x1d59e8)",low,read from the code 2026-12-15 (finish 0x1e97f0)
+0x7019,ev_UsedCommand,usedCommand() -> command [internal name btlGetReCom],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x701a,ev_BtlCommandUsable,"(a, b): 0x1c1cf8(self, b, a) using the command's IdRecord",low,read from the code 2026-12-15 (finish 0x1e9ee0)
+0x701b,ev_OverrideAttemptedCommand,"overrideAttemptedCommand(target:btlChr,command) [internal name btlChangeReCom]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x701c,ev_BtlSetMotionLevel,btlSetMotionLevel(1) [internal name btlSetMotionLevel],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x701d,ev_BtlGetMotionLevel,btlGetMotionLevel(0) [internal name btlGetMotionLevel],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x701e,ev_CountChrOverlap,"countChrOverlap(group:btlChr,btlChr) -> int [internal name btlCountChr]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x701f,ev_BtlChgWaitMotion,btlChgWaitMotion(1) [internal name btlChgWaitMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7020,ev_BtlCheckStartEffect,btlCheckStartEffect(0) [internal name btlCheckStartEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7021,ev_DereferenceCharacter,dereferenceCharacter(btlChr) -> btlChr [internal name btlGetChrNum],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7022,ev_SetAmbushState,SetAmbushState(ambushState) [internal name btlSetFirstAttack],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7023,ev_BtlDistTarget,btlDistTarget(1) [internal name btlDistTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7024,ev_CurrentBattle,CurrentBattle() -> battle [internal name btlGetBtlScene],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7025,ev_FindMatchingChrIncludingUntargetable,"findMatchingChrIncludingUntargetable?(group:btlChr,property:btlChrProperty,unknown,selector) -> btlChr [internal name btlSearchChr2]",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7026,ev_BtlSetWeak,btlSetWeak(weakState) [internal name btlSetWeak],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7027,ev_BtlGetWeak,btlGetWeak(0) [internal name btlGetWeak],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7028,ev_ScaleOwnSize,"scaleOwnSize(x?:float,y?:float,z?:float) [internal name btlSetScale]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7029,ev_BtlSetFlag1c5,(on): own battle chr +0x1c5,low,read from the code 2026-12-15 (finish 0x1e52a0)
+0x702a,ev_BtlCheckBtlPos,btlCheckBtlPos(0) [internal name btlCheckBtlPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x702b,ev_BtlCheckMotion,btlCheckMotion(0) [internal name btlCheckMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x702c,ev_BtlSetHoming,btlSetHoming(9) [internal name btlSetHoming],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x702d,ev_BtlResetMove,btlResetMove(0) [internal name btlResetMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x702e,ev_BtlMoveTargetDist,btlMoveTargetDist(1) [internal name btlMoveTargetDist],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x702f,ev_BtlOut,btlOut(1) [internal name btlOut],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7030,ev_BtlGetMoveFlag,btlGetMoveFlag(0) [internal name btlGetMoveFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7031,ev_BtlStartMotion,btlStartMotion(0) [internal name btlStartMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7032,ev_BtlTurnTargets,"(target group, deg): rotates every chr of the group (0x1a5a98)",low,read from the code 2026-12-15 (finish 0x1e8020)
+0x7033,ev_BtlSetEnMapID,btlSetEnMapID(1) [internal name btlSetEnMapID],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7034,ev_EndBattle,endBattle(battleEndType) [internal name btlComplete],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7035,ev_BattleEndType,BattleEndType() -> battleEndType [internal name btlGetCompInfo],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7036,ev_BtlSetTrans,btlSetTrans(3) [internal name btlSetTrans],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7037,ev_AddCommand,"addCommand(btlChr,command) [internal name btlAddCom]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7038,ev_RemoveCommand,"removeCommand(btlChr,command) [internal name btlDelCom]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7039,ev_BtlTerminateDeath,btlTerminateDeath(0) [internal name btlTerminateDeath],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703a,ev_BtlSetSpeed,btlSetSpeed(1) [internal name btlSetSpeed],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703b,ev_SetCommandDisabled,"setCommandDisabled(btlChr,command,disabled:bool) [internal name btlSetCommandUse]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703c,ev_RunBtlSceneA,runBtlSceneA(btlScene:int) [internal name btlOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703d,ev_BtlOn,btlOn(0) [internal name btlOn],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703e,ev_BtlWait,btlWait(0) [internal name btlWait],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x703f,ev_CamReq,camReq(2) [internal name camReq],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7040,ev_BtlMagicStart,btlMagicStart(1) [internal name btlMagicStart],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7041,ev_BtlMagicEnd,btlMagicEnd(0) [internal name btlMagicEnd],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7042,ev_DisplayBattleString,"displayBattleString(msgWindow:int,string:localString,x?:int,y?:int,align:textAlignment) [internal name btlMes]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7043,ev_CloseTextOnConfirm,closeTextOnConfirm(msgWindow:int) [internal name btlMesWait],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7044,ev_CloseTextImmediately,closeTextImmediately(msgWindow:int) [internal name btlMesClose],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7045,ev_BtlDistTargetFrame,btlDistTargetFrame(1) [internal name btlDistTargetFrame],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7046,ev_BtlSplineStart,btlSplineStart(1) [internal name btlSplineStart],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7047,ev_BtlSplineRegist,btlSplineRegist(2) [internal name btlSplineRegist],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7048,ev_BtlSplineRegistPos,btlSplineRegistPos(4) [internal name btlSplineRegistPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7049,ev_BtlSplineMove,btlSplineMove(4) [internal name btlSplineMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704a,ev_BtlCheckMove,btlCheckMove(btlChr) [internal name btlCheckMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704b,ev_BtlReqMotion,"btlReqMotion(btlChr,motionIndex:int,?await:bool) [internal name btlReqMotion]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704c,ev_BtlWaitReqMotion,btlWaitReqMotion(btlChr) [internal name btlWaitReqMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704d,ev_BtlSetDeathLevel,btlSetDeathLevel(1) [internal name btlSetDeathLevel],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704e,ev_BtlSetDeathPattern,btlSetDeathPattern(1) [internal name btlSetDeathPattern],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x704f,ev_BtlSetEventChrFlag,btlSetEventChrFlag(2) [internal name btlSetEventChrFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7050,ev_Revivereinitialize,revive/reinitialize(btlChr) [internal name btlResetParam],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7051,ev_BtlWaitNormalEffect,btlWaitNormalEffect(0) [internal name btlWaitNormalEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7052,ev_AttachActor,attachActor() [internal name btlChrLink],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7053,ev_BtlMoveJump,btlMoveJump(9) [internal name btlMoveJump],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7054,ev_BtlSetChrPosElem,btlSetChrPosElem(btlChr) [internal name btlSetChrPosElem],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7055,ev_BtlSetBodyHit,btlSetBodyHit(1) [internal name btlSetBodyHit],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7056,ev_BtlSetSpecialBattle,btlSetSpecialBattle(specialBattleSetting) [internal name btlSetSpecialBattle],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7057,ev_BtlDirMove,btlDirMove(4) [internal name btlDirMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7058,ev_BtlCheckMotionNum,"btlCheckMotionNum(btlChr,stdmotion) [internal name btlCheckMotionNum]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7059,ev_BtlMoveTargetDist2D,btlMoveTargetDist2D(1) [internal name btlMoveTargetDist2D],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705a,ev_ForcePerformCommand,"forcePerformCommand(target:btlChr,command) -> bool [internal name btlSetAbsCommand]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705b,ev_BtlGetCamWidth,btlGetCamWidth(1) [internal name btlGetCamWidth],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705c,ev_BtlGetCamHeight,btlGetCamHeight(1) [internal name btlGetCamHeight],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705d,ev_BtlSetBindEffect,btlSetBindEffect(2) [internal name btlSetBindEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705e,ev_BtlResetBindEffect,btlResetBindEffect(0) [internal name btlResetBindEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x705f,ev_BtlPrintF,btlPrintF(1) [internal name btlPrintF],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7060,ev_BtlSetStatEff,btlSetStatEff(0) [internal name btlSetStatEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7061,ev_BtlClearStatEff,btlClearStatEff(0) [internal name btlClearStatEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7062,ev_BtlSetHitEffect,btlSetHitEffect(2) [internal name btlSetHitEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7063,ev_BtlWaitHitEffect,btlWaitHitEffect(0) [internal name btlWaitHitEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7064,ev_LoadBattleVoiceLine,loadBattleVoiceLine(voiceFile) [internal name btlVoiceStandby],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7065,ev_BtlVoiceStart,btlVoiceStart(0) [internal name btlVoiceStart],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7066,ev_BtlVoiceStop,btlVoiceStop(0) [internal name btlVoiceStop],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7067,ev_BtlGetVoiceStatus,btlGetVoiceStatus(0) [internal name btlGetVoiceStatus],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7068,ev_BtlVoiceSync,btlVoiceSync(0) [internal name btlVoiceSync],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7069,ev_BtlSearchChrCamera,btlSearchChrCamera(4) [internal name btlSearchChrCamera],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706a,ev_BtlCheckTargetOwn,btlCheckTargetOwn(1) [internal name btlCheckTargetOwn],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706b,ev_BtlSetModelHide,"btlSetModelHide(btlChr,part:int,show?:bool) [internal name btlSetModelHide]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706c,ev_BtlSoundEffectNormal,btlSoundEffectNormal(2) [internal name btlSoundEffectNormal],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706d,ev_BtlSoundStreamNormal,"btlSoundStreamNormal(btlChr,btlCharVoice) [internal name btlSoundStreamNormal]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706e,ev_BtlReqVoice,btlReqVoice(btlChr) [internal name btlReqVoice],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x706f,ev_BtlSetMotion2,btlSetMotion2(1) [internal name btlSetMotion2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7070,ev_BtlStatusOn,btlStatusOn(0) [internal name btlStatusOn],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7071,ev_BtlStatusOff,btlStatusOff(0) [internal name btlStatusOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7072,ev_DisplayBattleDialogString,"displayBattleDialogString(msgWindow:int,string:localString) [internal name btlmes2]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7073,ev_BtlAttachWeapon,btlAttachWeapon(1) [internal name btlAttachWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7074,ev_BtlDetachWeapon,btlDetachWeapon(1) [internal name btlDetachWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7075,ev_BtlReqWeaponMotion,btlReqWeaponMotion(btlChr) [internal name btlReqWeaponMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7076,ev_BtlBallSplineMove,btlBallSplineMove(3) [internal name btlBallSplineMove],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7077,ev_BtlDistTargetFrameBall,btlDistTargetFrameBall(2) [internal name btlDistTargetFrameBall],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7078,ev_BtlCommandUsableBy,"(target, a, b): as 701A for the first chr of a target group",low,read from the code 2026-12-15 (finish 0x1e9f50)
+0x7079,ev_BtlResetWeapon,btlResetWeapon(0) [internal name btlResetWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707a,ev_BtlGetCalcResult,btlGetCalcResult(btlChr) [internal name btlGetCalcResult],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707b,ev_BtlSoundEffect,"btlSoundEffect(btlChr,sfx:btlSoundEffect) [internal name btlSoundEffect]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707c,ev_BtlWaitSound,btlWaitSound(0) [internal name btlWaitSound],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707d,ev_SetDebugFlag,"setDebugFlag(battleDebugFlag,active:bool) [internal name btlSetDebug]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707e,ev_CheckDebugFlagEnabled,?checkDebugFlagEnabled(battleDebugFlag) -> bool [internal name btlGetDebug],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x707f,ev_BtlSetBtlPos,btlSetBtlPos(btlChr) [internal name btlSetBtlPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7080,ev_BtlChangeAuron,btlChangeAuron(1) [internal name btlChangeAuron],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7081,ev_BtlWaitExe,btlWaitExe(0) [internal name btlWaitExe],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7082,ev_BtlSetFreeEffect,btlSetFreeEffect(2) [internal name btlSetFreeEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7083,ev_BtlSetAfterImage,btlSetAfterImage(2) [internal name btlSetAfterImage],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7084,ev_BtlResetAfterImage,btlResetAfterImage(0) [internal name btlResetAfterImage],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7085,ev_BtlMoveAttack,btlMoveAttack(8) [internal name btlMoveAttack],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7086,ev_BtlUseChrMpLimit,btlUseChrMpLimit(0) [internal name btlUseChrMpLimit],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7087,ev_BtlSoundEffectFade,"btlSoundEffectFade(btlChr,sfx:btlSoundEffect) [internal name btlSoundEffectFade]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7088,ev_BtlRegSoundEffect,btlRegSoundEffect(btlChr) [internal name btlRegSoundEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7089,ev_BtlRegSoundEffectFade,btlRegSoundEffectFade(3) [internal name btlRegSoundEffectFade],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708a,ev_BtlInitEncount,btlInitEncount(battle) [internal name btlInitEncount],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708b,ev_BtlGetEncount,btlGetEncount(battle) [internal name btlGetEncount],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708c,ev_SetEncounterEnabled,"setEncounterEnabled(battle,active:bool) [internal name btlSetEncount]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708d,ev_BtlGetLastActionChr,btlGetLastActionChr(0) [internal name btlGetLastActionChr],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708e,ev_BtlCheckBtlPos2,btlCheckBtlPos2(0) [internal name btlCheckBtlPos2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x708f,ev_BtlDirPosBasic,btlDirPosBasic(1) [internal name btlDirPosBasic],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7090,ev_BtlSetCriticalEffect,btlSetCriticalEffect(1) [internal name btlSetCriticalEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7091,ev_ChangeActorNameToCharName,"changeActorNameToCharName(btlChr,newName:playerChar) [internal name btlChangeChrName]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7092,ev_BtlGetGroundDist,btlGetGroundDist(btlChr) [internal name btlGetGroundDist],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7093,ev_BtlCheckDirFlag,btlCheckDirFlag(0) [internal name btlCheckDirFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7094,ev_BtlSetTransVisible,btlSetTransVisible(3) [internal name btlSetTransVisible],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7095,ev_BtlGetMoveFrameRest,btlGetMoveFrameRest(0) [internal name btlGetMoveFrameRest],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7096,ev_BtlGetReflect,btlGetReflect(0) [internal name btlGetReflect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7097,ev_RunBtlSceneB,runBtlSceneB(btlScene:int) [internal name btlOff2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7098,ev_BtlCheckDefenseMotion,btlCheckDefenseMotion(0) [internal name btlCheckDefenseMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7099,ev_BtlSetCursorType,btlSetCursorType(1) [internal name btlSetCursorType],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709a,ev_BtlCheckPoison,btlCheckPoison(0) [internal name btlCheckPoison],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709b,ev_BtlGetChrPosY,btlGetChrPosY(1) [internal name btlGetChrPosY],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709c,ev_BtlGetTargetDir,btlGetTargetDir(2) [internal name btlGetTargetDir],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709d,ev_BtlWaitMotion_avoid,btlWaitMotion_avoid(0) [internal name btlWaitMotion_avoid],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709e,ev_BtlSetMotionSignal,btlSetMotionSignal(btlChr) [internal name btlSetMotionSignal],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x709f,ev_BtlGetChrTargetDir,btlGetChrTargetDir(1) [internal name btlGetChrTargetDir],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a0,ev_BtlSetUpVectorFlag,btlSetUpVectorFlag(1) [internal name btlSetUpVectorFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a1,ev_DereferenceEnemy,dereferenceEnemy(btlChr) -> btlChr [internal name btlGetChrNum2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a2,ev_BtlMotionRead,btlMotionRead(1) [internal name btlMotionRead],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a3,ev_BtlSetMotionAbs,btlSetMotionAbs(1) [internal name btlSetMotionAbs],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a4,ev_BtlMotionDispose,btlMotionDispose(0) [internal name btlMotionDispose],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a5,ev_BtlSetMapCenter,"btlSetMapCenter(x:float,y:float,z:float) [internal name btlSetMapCenter]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a6,ev_BtlSetEscape,btlSetEscape(1) [internal name btlSetEscape],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a7,ev_BtlGetMotionData,btlGetMotionData(2) [internal name btlGetMotionData],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70a8,ev_BtlSetChrFloat,"(target, which, f): battle chr float field by index (0x1d6e90: +0x17c, +0x180, +0x188, ...)",low,read from the code 2026-12-15 (finish 0x1e99a8)
+0x70a9,ev_Btlmeswait_voice,btlmeswait_voice(1) [internal name btlmeswait_voice],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70aa,ev_BtlGetOwnValue,(stat) -> 700F for self,low,read from the code 2026-12-15 (finish 0x1e9798)
+0x70ab,ev_BtlSetOwnValue,"(stat, value): 7018 for self",low,read from the code 2026-12-15 (finish 0x1e9878)
+0x70ac,ev_BtlGetOwnFloat,(which) -> float field by index (0x1d6d68),low,read from the code 2026-12-15 (finishf 0x1e9960)
+0x70ad,ev_BtlCheckWakkaWeapon,btlCheckWakkaWeapon(0) [internal name btlCheckWakkaWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ae,ev_BtlGetLastDeathChr,btlGetLastDeathChr(0) [internal name btlGetLastDeathChr],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70af,ev_BtlGetVoiceFlag,btlGetVoiceFlag(0) [internal name btlGetVoiceFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b0,ev_BtlDistTargetFrame2,btlDistTargetFrame2(1) [internal name btlDistTargetFrame2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b1,ev_BtlPrintSp,btlPrintSp(1) [internal name btlPrintSp],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b2,ev_BtlSetOwnFloat,"(which, f): 70A8 for self",low,read from the code 2026-12-15 (finish 0x1e9a40)
+0x70b3,ev_SetCommandDialogVoiceLine,setCommandDialogVoiceLine(voiceFile) [internal name btlVoiceSet],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b4,ev_BtlFadeOutWeapon,btlFadeOutWeapon(0) [internal name btlFadeOutWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b5,ev_BtlResetMotionSpeed,btlResetMotionSpeed(0) [internal name btlResetMotionSpeed],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b6,ev_BtlDistTargetFrameSpd,btlDistTargetFrameSpd(btlChr) [internal name btlDistTargetFrameSpd],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b7,ev_Btlmesa,btlmesa(2) [internal name btlmesa],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b8,ev_SetDefendingEnabled,setDefendingEnabled(enabled:bool) [internal name btlSetSkipMode],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70b9,ev_BtlGetCamWidth2,btlGetCamWidth2(1) [internal name btlGetCamWidth2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ba,ev_BtlGetCamHeight2,btlGetCamHeight2(1) [internal name btlGetCamHeight2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70bb,ev_BtlMoveLeave,btlMoveLeave(1) [internal name btlMoveLeave],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70bc,ev_BtlWaitNomEff,btlWaitNomEff(1) [internal name btlWaitNomEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70bd,ev_BtlWaitHitEff,btlWaitHitEff(1) [internal name btlWaitHitEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70be,ev_BtlGetChrDir,btlGetChrDir(1) [internal name btlGetChrDir],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70bf,ev_BtlSetBindScale,btlSetBindScale(1) [internal name btlSetBindScale],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c0,ev_BtlGetHeight,btlGetHeight(1) [internal name btlGetHeight],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c1,ev_BtlDistTarget2,btlDistTarget2(2) [internal name btlDistTarget2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c2,ev_BtlGetTargetDirH,btlGetTargetDirH(2) [internal name btlGetTargetDirH],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c3,ev_BtlGetChrTargetDir2,btlGetChrTargetDir2(1) [internal name btlGetChrTargetDir2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c4,ev_BtlEquipWakkaWeapon,btlEquipWakkaWeapon(1) [internal name btlEquipWakkaWeapon],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c5,ev_BtlCheckRetBtlPos,btlCheckRetBtlPos(0) [internal name btlCheckRetBtlPos],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c6,ev_BtlGetCameraBuffer,btlGetCameraBuffer(1) [internal name btlGetCameraBuffer],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c7,ev_BtlGetCameraBufferFloat,btlGetCameraBufferFloat(1) [internal name btlGetCameraBufferFloat],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c8,ev_BtlSoundEffect2,btlSoundEffect2(2) [internal name btlSoundEffect2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70c9,ev_BtlSoundEffect3,"btlSoundEffect3(btlChr,sfx:btlSoundEffect) [internal name btlSoundEffect3]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ca,ev_BtlRegSoundEffect2,btlRegSoundEffect2(2) [internal name btlRegSoundEffect2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70cb,ev_BtlRegSoundEffect3,btlRegSoundEffect3(2) [internal name btlRegSoundEffect3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70cc,ev_InitializeMatchingGroupTo,initializeMatchingGroupTo(btlChr) [internal name btlSetOwnTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70cd,ev_AddToMatchingGroup,addToMatchingGroup(btlChr) [internal name btlAddOwnTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ce,ev_RemoveFromMatchingGroup,removeFromMatchingGroup(btlChr) [internal name btlSubOwnTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70cf,ev_BtlGetReverbe,btlGetReverbe() -> reverbeStatus [internal name btlGetReverbe],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d0,ev_BtlSetCameraSelectMode,btlSetCameraSelectMode(1) [internal name btlSetCameraSelectMode],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d1,ev_BtlGetNomEff,btlGetNomEff(btlChr) [internal name btlGetNomEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d2,ev_BtlGetHitEff,btlGetHitEff(1) [internal name btlGetHitEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d3,ev_BtlSetNomEff,btlSetNomEff(3) [internal name btlSetNomEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d4,ev_BtlSetHitEff,btlSetHitEff(3) [internal name btlSetHitEff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d5,ev_SetSummoner,setSummoner(btlChr) [internal name btlSetSummoner],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d6,ev_CalculateAverageDamage,"calculateAverageDamage(user:btlChr,target:btlChr,command) -> int [internal name btlGetAssumeDamage]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d7,ev_BtlSetDamageMotion,"btlSetDamageMotion(btlChr,stdmotion) [internal name btlSetDamageMotion]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d8,ev_BtlSetAnimaChainOff,btlSetAnimaChainOff(1) [internal name btlSetAnimaChainOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70d9,ev_BtlExeAnimaChainOff,btlExeAnimaChainOff(0) [internal name btlExeAnimaChainOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70da,ev_BtlGetFirstAttack,btlGetFirstAttack(0) [internal name btlGetFirstAttack],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70db,ev_BtlGetAnimaChainOff,btlGetAnimaChainOff(0) [internal name btlGetAnimaChainOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70dc,ev_ChangeChrName,"changeChrName(btlChr,string:localString) [internal name btlChangeChrNameID]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70dd,ev_BtlSetDebugCount,btlSetDebugCount(1) [internal name btlSetDebugCount],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70de,ev_SubtitlesEnabled,SubtitlesEnabled?() -> bool [internal name btlGetSubTitle],low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70df,ev_IsBattleInField,IsBattleInField(battle) [internal name btlCheckBtlScene],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e0,ev_IsCounterattackAllowed,isCounterattackAllowed() -> bool [internal name btlGetReaction],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e1,ev_BtlGetNormalAttack,btlGetNormalAttack(0) [internal name btlGetNormalAttack],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e2,ev_BtlSetTexAnime,btlSetTexAnime(btlChr) [internal name btlSetTexAnime],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e3,ev_BtlGetEffectMemory,btlGetEffectMemory(1) [internal name btlGetEffectMemory],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e4,ev_BtlGetCalcResultLimit,btlGetCalcResultLimit(2) [internal name btlGetCalcResultLimit],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e5,ev_BtlSetNomEffReg,btlSetNomEffReg(3) [internal name btlSetNomEffReg],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e6,ev_BtlSetHitEffReg,btlSetHitEffReg(btlChr) [internal name btlSetHitEffReg],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e7,ev_BtlSetRandomTarget,btlSetRandomTarget(1) [internal name btlSetRandomTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e8,ev_PlayerTotalGil_70E8,PlayerTotalGil() -> int [internal name btlGetGold],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70e9,ev_YojimboHireAnswer,YojimboHireAnswer() -> int [internal name btlGetYoujinboType],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ea,ev_SetYojimboHireAnswer,setYojimboHireAnswer(int) [internal name btlSetYoujinboType],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70eb,ev_BtlGetYoujinboRandom,btlGetYoujinboRandom(0) [internal name btlGetYoujinboRandom],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ec,ev_BtlGetItemNum,btlGetItemNum(1) [internal name btlGetItemNum],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ed,ev_GiveItem,"giveItem(item:command,amount:int) [internal name btlGetItem]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ee,ev_RollYojimboCommand,"RollYojimboCommand(motivation:int,unknown) -> command [internal name btlGetYoujinboCommand]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ef,ev_BtlSetEffSignal,btlSetEffSignal(btlChr) [internal name btlSetEffSignal],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f0,ev_BtlGetCameraCount,btlGetCameraCount(0) [internal name btlGetCameraCount],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f1,ev_ClearOwnCommands,clearOwnCommands() [internal name btlCommandClear],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f2,ev_AddCommandToSelf,addCommandToSelf(command) [internal name btlCommandSet],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f3,ev_RollMagusRandom,"RollMagusRandom(unknown,chance:int) -> bool [internal name btlCheckMegasRandom]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f4,ev_BtlGetCommandTarget,btlGetCommandTarget(2) [internal name btlGetCommandTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f5,ev_BtlCheckUseCommand,btlCheckUseCommand(2) [internal name btlCheckUseCommand],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f6,ev_BtlInitCommandBuffer,btlInitCommandBuffer(0) [internal name btlInitCommandBuffer],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f7,ev_BtlSetCommandBuffer,btlSetCommandBuffer(command) [internal name btlSetCommandBuffer],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f8,ev_BtlGetCommandBuffer,btlGetCommandBuffer(0) [internal name btlGetCommandBuffer],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70f9,ev_BtlSearchChr3,btlSearchChr3(5) [internal name btlSearchChr3],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70fa,ev_BtlSetMegasRandomCommand,btlSetMegasRandomCommand(1) [internal name btlSetMegasRandomCommand],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70fb,ev_BtlGetCommandTargetSearch,"btlGetCommandTargetSearch(command,targeting:magusTarget,property:btlChrProperty,selector,chance:int) -> btlChr [internal name btlGetCommandTargetSearch]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70fc,ev_BtlGetMegasRandomCommand,btlGetMegasRandomCommand(0) [internal name btlGetMegasRandomCommand],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70fd,ev_IncreaseMagusMotivationAndOverdrive,"increaseMagusMotivationAndOverdrive(overdrive:int,motivation:int) [internal name btlSetUpLimit]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70fe,ev_SetMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase,"setMagusMotivationAndOverdriveChangeInPositiveOrNegativeCase(overdrivePos:int,motivationPos:int,overdriveNeg:int,motivationNeg:int) [internal name btlSetUpLimit2]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x70ff,ev_BtlSetDeltaTarget,btlSetDeltaTarget(0) [internal name btlSetDeltaTarget],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7100,ev_BtlCheckReqMotion,btlCheckReqMotion(1) [internal name btlCheckReqMotion],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7101,ev_IsDebugBattleStart,isDebugBattleStart() [internal name btlGetFullCommand],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7102,ev_MakeChrHeadFaceChr,"makeChrHeadFaceChr?(btlChr,target:btlChr) [internal name btlFaseTarget]",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7103,ev_MakeChrHeadFacePoint,"makeChrHeadFacePoint?(btlChr,x:float,y:float,z:float) [internal name btlFaseTargetXYZ]",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7104,ev_ChangeCommandAnimation,"changeCommandAnimation(command,anim1:magicFile,anim2:magicFile) [internal name btlSetCommandEffect]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7105,ev_BtlWaitStone,btlWaitStone(0) [internal name btlWaitStone],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7106,ev_DoesChrKnowCommand,"doesChrKnowCommand(btlChr,command) -> bool [internal name btlCheckGetCommand]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7107,ev_BtlDirPosBasic2,btlDirPosBasic2(1) [internal name btlDirPosBasic2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7108,ev_BtlDirBasic2,btlDirBasic2(2) [internal name btlDirBasic2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7109,ev_BtlSetAppear,btlSetAppear(btlChr) [internal name btlSetAppear],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710a,ev_BtlSetSummonTiming,btlSetSummonTiming(0) [internal name btlSetSummonTiming],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710b,ev_BtlWaitSummonTiming,btlWaitSummonTiming(0) [internal name btlWaitSummonTiming],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710c,ev_BtlTerminateStone,btlTerminateStone(0) [internal name btlTerminateStone],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710d,ev_BtlDefensePosOff,btlDefensePosOff(0) [internal name btlDefensePosOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710e,ev_BtlGetWakkaLimitSkill,btlGetWakkaLimitSkill(0) [internal name btlGetWakkaLimitSkill],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x710f,ev_BtlGetWakkaLimitNum,btlGetWakkaLimitNum(0) [internal name btlGetWakkaLimitNum],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7110,ev_ActivateMouthMovement,activateMouthMovement(btlChr) [internal name btlMouseOn],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7111,ev_DeactivateMouthMovement,deactivateMouthMovement(btlChr) [internal name btlMouseOff],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7112,ev_BtlDirMove2,btlDirMove2(4) [internal name btlDirMove2],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7113,ev_BtlMonsterFarm,btlMonsterFarm(0) [internal name btlMonsterFarm],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7114,ev_BtlSphereMonitor,btlSphereMonitor(0) [internal name btlSphereMonitor],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7115,ev_BtlDirResetLeave,btlDirResetLeave(0) [internal name btlDirResetLeave],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7116,ev_BtlSetSummonDefenseEffect,btlSetSummonDefenseEffect(0) [internal name btlSetSummonDefenseEffect],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7117,ev_OverrideDeathAnimationWithCommand,"overrideDeathAnimationWithCommand(target:btlChr,command) [internal name btlSetDeathCommand]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7118,ev_BtlSetSummonGameOver,btlSetSummonGameOver(1) [internal name btlSetSummonGameOver],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7119,ev_BtlSetCounterFlag,btlSetCounterFlag(1) [internal name btlSetCounterFlag],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x711a,ev_BtlSetWind,btlSetWind(4) [internal name btlSetWind],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x711b,ev_BtlSetCameraStandard,btlSetCameraStandard(0) [internal name btlSetCameraStandard],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x711c,ev_BtlSetGameOverEffNum,btlSetGameOverEffNum(1) [internal name btlSetGameOverEffNum],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x711d,ev_BtlSetShadowHeight,btlSetShadowHeight(1) [internal name btlSetShadowHeight],medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x711e,ev_GetSaveF6D,() -> byte 0x31624d (save RAM +0xf6d),low,read from the code 2026-12-15 (finish 0x1ed900)
+0x711f,ev_BtlShowText5,"(window, 4 args): battle text window display (window clamped 0-6)",low,read from the code 2026-12-15 (finish 0x1e5b40)
+0x7120,ev_DisplayBattleSystem01String,"displayBattleSystem01String?(msgWindow:int,string:system01String)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7121,ev_BtlShowText,"(window, string): battle message (0x215748)",low,read from the code 2026-12-15 (finish 0x1e5dc8)
+0x7122,ev_BtlMouthOn,(target) -> chr: lip movement on for the first chr of a target group,medium,read from the code 2026-12-15 (finish 0x1e92b8)
+0x7123,ev_BtlAttachWeaponChr5,"(weapon): 0x1b4448(chr 5, weapon)",low,read from the code 2026-12-15 (finish 0x1e8b18)
+0x7124,ev_SetCommandDialogLineString,setCommandDialogLineString(string:localString),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x7125,ev_BtlAttachWeaponChr4,"(): when self is chr 4: 0x1b4448(4, 0)",low,read from the code 2026-12-15 (finish 0x1e8ad8)
+0x7126,ev_BtlSetChrFlag3e,(chr): battle chr +0x3e = 1 and the same for its two weapon records,low,read from the code 2026-12-15 (finish 0x1e65d8)
+0x8000,ev_SetMapLayerVisibility,"setMapLayerVisibility(layerIndex:int,visible:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8001,ev_SetSkyboxVisibility,setSkyboxVisibility(visible:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8002,ev_SetGfxActive,"setGfxActive?(gfxIndex:int,active:bool); GFX are either lights or particle effects",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8003,ev_StartGfxTimer,startGfxTimer(gfxIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8004,ev_WaitForGfxStopped,waitForGfxStopped(gfxIndex:int); equivalent to 8005 with true,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8005,ev_WaitForGfxEnding,"waitForGfxEnding(gfxIndex:int,waitForChildren:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8006,ev_SetMapVariant,set save RAM +8 and flags 0x573730..32,medium,start 0x18cc88 -> 0x14d4b8
+0x8007,ev_SetAllGfxActive,setAllGfxActive(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8008,ev_StopAllGfx,stopAllGfx(),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8009,ev_BindGfxToTarget,"bindGfxToTarget(gfxIndex:int,attachmentPoint:int); for actors, target is a bone index",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x800a,ev_BindGfxPosition,"bindGfxPosition(gfxIndex:int,x:float,y:float,z:float) [internal name mpfpbindpos]",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x800b,ev_UnbindGfx,unbindGfx(gfxIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x800c,ev_SetGfxEnabledGlobal,setGfxEnabledGlobal(enabled:bool); controls all gfx rendering/updates,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x800d,ev_SetGfxVisibility,"setGfxVisibility(gfxIndex:int,visible:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x800e,ev_Get2DLayerCount,() -> number of 2D image layers of the map (records 0xc0 bytes at map main +8),medium,read from the code 2026-12-15 (finish 0x18cec8)
+0x800f,ev_Show2DLayer,?show2DLayer(layerIndex:int); clear image hidden flag,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8010,ev_Hide2DLayer,?hide2DLayer(layerIndex:int); set image hidden flag,low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8011,ev_Set2DLayerPos,"?set2DLayerPos(layerIndex:int,?x:int,?y:int)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8012,ev_Get2DLayerX,(layer) -> +0xc (position x; 8011 sets x and y),medium,read from the code 2026-12-15 (finish 0x18cfb0)
+0x8013,ev_Get2DLayerY,(layer) -> +0x10,medium,read from the code 2026-12-15 (finish 0x18cfd8)
+0x8014,ev_Set2DLayerDepth,"(layer, f): +0x14 (community: image depth)",medium,read from the code 2026-12-15 (finish 0x18d000)
+0x8015,ev_Get2DLayerDepth,(layer) -> +0x14,medium,read from the code 2026-12-15 (finishf 0x18d060)
+0x8016,ev_Set2DLayer24,"(layer, a, b): +0x24 / +0x28",low,read from the code 2026-12-15 (finish 0x18d088)
+0x8017,ev_Get2DLayer24,(layer) -> +0x24,low,read from the code 2026-12-15 (finish 0x18d100)
+0x8018,ev_Get2DLayer28,(layer) -> +0x28,low,read from the code 2026-12-15 (finish 0x18d128)
+0x8019,ev_Set2DLayer04,"(layer, a, b): +4 / +8",low,read from the code 2026-12-15 (finish 0x18d150)
+0x801a,ev_Get2DLayer04,(layer) -> +4,low,read from the code 2026-12-15 (finish 0x18d1c8)
+0x801b,ev_Get2DLayer08,(layer) -> +8,low,read from the code 2026-12-15 (finish 0x18d1f0)
+0x801c,ev_Get2DLayerFrameCount,(layer) -> +0x98 (texture frame count; 802F jumps to the last),low,read from the code 2026-12-15 (finish 0x18d218)
+0x801d,ev_Set2DLayerTexture,"?set2DLayerTexture(layerIndex:int,textureIndex:int)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x801e,ev_Set2DLayerFlag0,(layer): sets bit 0 of +0x90,low,read from the code 2026-12-15 (finish 0x18d2a0)
+0x801f,ev_Clear2DLayerFlag0,(layer): clears bit 0 of +0x90,low,read from the code 2026-12-15 (finish 0x18d2c8)
+0x8020,ev_Set2DLayerFlag1,(layer): sets bit 1 of +0x90,low,read from the code 2026-12-15 (finish 0x18d2f0)
+0x8021,ev_Clear2DLayerFlag1,(layer): clears bit 1 of +0x90,low,read from the code 2026-12-15 (finish 0x18d318)
+0x8022,ev_Set2DLayerMode,"(layer, v): bits 8-11 of +0x90",low,read from the code 2026-12-15 (finish 0x18d340)
+0x8023,ev_Set2DScroll,"(a, b): map main +0xc0 / +0xc4, then 0x199550",low,read from the code 2026-12-15 (finish 0x18d3a0)
+0x8024,ev_Get2DScrollA,() -> map main +0xc0,low,read from the code 2026-12-15 (finishf 0x18d400)
+0x8025,ev_Get2DScrollB,() -> map main +0xc4,low,read from the code 2026-12-15 (finishf 0x18d420)
+0x8026,ev_Set2DParams,(5 args): map main +0xc8..+0xd8,low,read from the code 2026-12-15 (finish 0x18d440)
+0x8027,ev_2DApply993c0,(): 0x1993c0 on the map main,low,read from the code 2026-12-15 (finish 0x18d4f0)
+0x8028,ev_Set2DB4,"(f): map main +0xb4, then 0x199550",low,read from the code 2026-12-15 (finish 0x18d510)
+0x8029,ev_Get2DB4,() -> map main +0xb4,low,read from the code 2026-12-15 (finishf 0x18d538)
+0x802a,ev_Set2DE4,(4 args): map main +0xe4..+0xf0,low,read from the code 2026-12-15 (finish 0x18d558)
+0x802b,ev_2DApply994e0,(): 0x1994e0 on the map main,low,read from the code 2026-12-15 (finish 0x18d5f0)
+0x802c,ev_Set2DFlag0,(): sets bit 0 of the map main flag word,low,read from the code 2026-12-15 (finish 0x18d610)
+0x802d,ev_Clear2DFlag0,(): clears it,low,read from the code 2026-12-15 (finish 0x18d630)
+0x802e,ev_Set2DLayerA4,"(layer, v): +0xa4",low,read from the code 2026-12-15 (finish 0x18d650)
+0x802f,ev_2DLayerLastFrame,(layer): +0x96 = +0x98 - 1,low,read from the code 2026-12-15 (finish 0x18d6b0)
+0x8030,ev_Set2DLayerOpacity,"?set2DLayerOpacity(layerIndex:int,opacity:int); set image opacity",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8031,ev_Get2DLayerOpacity,(layer) -> +0x43 (8030 sets it),medium,read from the code 2026-12-15 (finish 0x18d738)
+0x8032,ev_SetMapGuide6c,(f): map guide object +0x6c (community: minimap related?),low,read from the code 2026-12-15 (finish 0x18d760)
+0x8033,ev_GetMapGuideValue,() -> 0x197540 on the map guide object,low,read from the code 2026-12-15 (finishf 0x18d788)
+0x8034,ev_GfxCall2674d0,(): 0x2674d0,low,read from the code 2026-12-15 (finish 0x18d7a8)
+0x8035,ev_SetGfxGroupActive,"setGfxGroupActive(group:int,active:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8036,ev_SetGfxGroupVisibility,"setGfxGroupVisibility(group:int,visible:bool)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8037,ev_SetFogParams,"setFogParams(near:float,far:float,maxAlpha:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8038,ev_SetFogNear,(f): first fog value,medium,read from the code 2026-12-15 (finish 0x18d920)
+0x8039,ev_GetFogNear,() -> fog near (first of 0x173160),medium,read from the code 2026-12-15 (finishf 0x18d980)
+0x803a,ev_SetFogFar,(f): second fog value,medium,read from the code 2026-12-15 (finish 0x18d9a8)
+0x803b,ev_GetFogFar,() -> fog far,medium,read from the code 2026-12-15 (finishf 0x18da08)
+0x803c,ev_SetFogMaxAlpha,(f): third fog value (0x173308),medium,read from the code 2026-12-15 (finish 0x18da30)
+0x803d,ev_GetFogMaxAlpha,() -> third fog value,medium,read from the code 2026-12-15 (finishf 0x18da90)
+0x803e,ev_SetFogColor,"setFogColor(red:int,green:int,blue:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x803f,ev_SetFogRed,setFogRed(red:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8040,ev_SetFogGreen,setFogGreen(green:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8041,ev_SetFogBlue,setFogBlue(blue:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8042,ev_GetFogRed,getFogRed() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8043,ev_GetFogGreen,getFogGreen() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8044,ev_GetFogBlue,getFogBlue() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8045,ev_SetClearColor,"setClearColor(red:int,green:int,blue:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8046,ev_SetClearRed,(v): clear color red (0x172f88),medium,read from the code 2026-12-15 (finish 0x18dcd8)
+0x8047,ev_SetClearGreen,(v),medium,read from the code 2026-12-15 (finish 0x18dd28)
+0x8048,ev_SetClearBlue,(v),medium,read from the code 2026-12-15 (finish 0x18dd78)
+0x8049,ev_GetClearRed,() -> clear color red (0x172e58),medium,read from the code 2026-12-15 (finish 0x18ddc8)
+0x804a,ev_GetClearGreen,(),medium,read from the code 2026-12-15 (finish 0x18dde8)
+0x804b,ev_GetClearBlue,(),medium,read from the code 2026-12-15 (finish 0x18de08)
+0x804c,ev_Set2DLayerScale,"(layer, s): +0x44 and +0x48 (0x19c170)",low,read from the code 2026-12-15 (finish 0x18de28)
+0x804d,ev_Set2DLayerScaleX,"(layer, s): +0x44",low,read from the code 2026-12-15 (finish 0x18de88)
+0x804e,ev_Set2DLayerScaleY,"(layer, s): +0x48",low,read from the code 2026-12-15 (finish 0x18dee8)
+0x804f,ev_2DLayerScaleTo,"(layer, s, frames): animates +0x44/+0x48 (0x19c210)",low,read from the code 2026-12-15 (finish 0x18df48)
+0x8050,ev_Get2DLayerScaleX,(layer) -> +0x44,low,read from the code 2026-12-15 (finishf 0x18dfc8)
+0x8051,ev_Get2DLayerScaleY,(layer) -> +0x48,low,read from the code 2026-12-15 (finishf 0x18dff0)
+0x8052,ev_Set2DLayerOffset,"(layer, a, b): +0x4c / +0x50",low,read from the code 2026-12-15 (finish 0x18e018)
+0x8053,ev_Set2DLayerOffsetA,"(layer, a): +0x4c (keeps +0x50)",low,read from the code 2026-12-15 (finish 0x18e090)
+0x8054,ev_Set2DLayerOffsetB,"(layer, b): +0x50 (keeps +0x4c)",low,read from the code 2026-12-15 (finish 0x18e100)
+0x8055,ev_2DLayerOffsetTo,"(layer, a, b, frames): animates +0x4c/+0x50 (0x19c428)",low,read from the code 2026-12-15 (finish 0x18e170)
+0x8056,ev_Get2DLayerOffsetA,(layer) -> +0x4c,low,read from the code 2026-12-15 (finishf 0x18e208)
+0x8057,ev_Get2DLayerOffsetB,(layer) -> +0x50,low,read from the code 2026-12-15 (finishf 0x18e230)
+0x8058,ev_BindGfxToWorkerActor,"(gfx, worker, point): binds an effect to the worker's actor (0x266fe8)",low,read from the code 2026-12-15 (finish 0x18e258)
+0x8059,ev_BindGfxToMapGroup,"bindGfxToMapGroup(gfxIndex:int,groupIndex:int)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x805a,ev_UnbindGfx_805a,(gfx): clears the effect's binding (0x2670f0),low,read from the code 2026-12-15 (finish 0x18e338)
+0x805b,ev_SetGfxPosition,"setGfxPosition(gfxIndex:int,x:float,y:float,z:float)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x805c,ev_SetMapObjFlag4,"(off): map object 0x5a/6/2 byte +0xe3 bit 2 (0 sets, else clears)",low,read from the code 2026-12-15 (finish 0x18e3d8)
+0x805d,ev_ResetGfxAndLayers,"(): clears the effect table, sets every 2D layer's texture to 0",low,read from the code 2026-12-15 (finish 0x18e418)
+0x805e,ev_SetMapGuideIndex,"(i): map main +0x1a = i, rcbgGuide_Set with entry i",medium,read from the code 2026-12-15 (finish 0x18e470)
+0x805f,ev_StopGfx,stopGfx(gfxIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8060,ev_StopGfxGroup,stopGfxGroup(groupIndex:int),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8061,ev_MapFxOn100,"(v): 0x1733a8(0x100), 0x5e3c44 = v",low,read from the code 2026-12-15 (finish 0x18e4e8)
+0x8062,ev_MapFxOff100,(): 0x1733c8(0x100),low,read from the code 2026-12-15 (finish 0x18e510)
+0x8063,ev_SetMapFx63884c,(4 floats): 0x63884c..0x638858,low,read from the code 2026-12-15 (finish 0x18e530)
+0x8064,ev_SetMapFx63885c,(6 floats): 0x63885c..0x638870,low,read from the code 2026-12-15 (finish 0x18e5c8)
+0x8065,ev_MapFxIndexValid,"(i) -> 0 if i < 0x5e44b8, else -1",low,read from the code 2026-12-15 (finish 0x18e698)
+0x8066,ev_SetGfxPausedGlobal,setGfxPausedGlobal(paused:bool),medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0x8067,ev_MapObjSet,"(a, b, c, d): map object 0x20008: 0x19b0a0 (two text-table lookups and a value)",low,read from the code 2026-12-15 (finish 0x18e6e8)
+0x8068,ev_MapObjReset,(): map object 0x20008: 0x19b108,low,read from the code 2026-12-15 (finish 0x18e780)
+0x8069,ev_GfxBindValue,"(gfx, v): effect record +4 = v, flag 8 (0x2670a8)",low,read from the code 2026-12-15 (finish 0x18e7a0)
+0x806a,ev_Set2DMapGroup,(v): map main +0x10c; community: sets an image plane's map group,medium,read from the code 2026-12-15 (finish 0x18e800)
+0x9000,ev_AtelTestPrint,"(): prints ""atel_test_print!"" (debug)",high,read from the code 2026-12-15 (finish 0x1ee3b8)
+0xb000,ev_LoadFmv,"loadFmv(fmv,flags:bitfield)",medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0xb001,ev_WaitMovieStarted,wait until the playing movie reports ready (flag 0x8000); also clears a pending state 0x30a450,medium,poll 0x15a0b0; community name ?unloadFmv
+0xb002,ev_MovieStatus,"() -> movie player status word (+0x505c0, or +0xf7140 for pictures)",medium,read from the code 2026-12-15 (finish 0x1585b0)
+0xb003,ev_CurrentFmvPlaybackProgress,CurrentFmvPlaybackProgress() -> int,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0xb004,ev_MovieClose,"close the playing movie (pauses the drive, waits for the movie CD callback)",high,poll 0x1587f0; port notes 2026-10-22; community name ?awaitFmv
+0xb005,ev_MovieSetFlag40,(on): sets or clears movie status flag 0x40,low,read from the code 2026-12-15 (finish 0x158c90)
+0xb006,ev_MovieSetParity,(v): 0x30a440 = v % 2,low,read from the code 2026-12-15 (finish 0x158cf0)
+0xb007,ev_MovieSetParams,"(a, b): 0x30a444 / 0x30a448",low,read from the code 2026-12-15 (finish 0x158d98)
+0xb008,ev_MovieLoadFromVar,"(var, n): asserts host (PC) read mode; loads a movie named by a variable",low,"read from the code 2026-12-15 (start 0x158df8, poll 0x158e68, finish 0x1590b0)"
+0xb009,ev_PlayLoadedFmv,?playLoadedFmv(),low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0xb00a,ev_PictureLoad,"(file, n): loads a still picture into the movie buffers (""ipicture_flg"")",medium,read from the code 2026-12-15 (finish 0x159c10)
+0xb00b,ev_WaitMovieEnd,wait until no movie plays or the playing movie reaches its last frame (flag 0x1000),high,poll 0x159fa8: movie state +0x505c0 & 0x1000
+0xb00c,ev_MovieGet50708,"() -> movie player word +0x50708, 0xffff without a movie",low,read from the code 2026-12-15 (finish 0x1586f0)
+0xb00d,ev_MovieClearFlag10000,(): clears status flag 0x10000,low,read from the code 2026-12-15 (finish 0x158760)
+0xb00e,ev_MovieAudioSet,(): 0x11a538 then 0x2b0240(bit 0),low,read from the code 2026-12-15 (finish 0x158780)
+0xb00f,ev_MovieFrameRaw,() -> 0x30a45c (frame count; B003 converts it to 30 fps),medium,read from the code 2026-12-15 (finish 0x158690)
+0xc000,ev_DbgSaveRamWrite,(): debug unit: writes 0x21ec bytes of save RAM to host file atelsaveram000520.dat,high,read from the code 2026-12-15 (finish 0x136580)
+0xc001,ev_DbgSaveRamRead,(): debug unit: reads save RAM back from atelsaveram000520.dat,high,read from the code 2026-12-15 (finish 0x1365f8)
+0xc002,ev_SetConfTextVariant,(on): conf bit 3 (text variant),medium,read from the code 2026-12-15 (finish 0x136670)
+0xc003,ev_SetMapAndLoad,set the field map and load it,medium,finish 0x136698 -> 0x1395f0
+0xc004,ev_DbgPadPlay,"(a, b): debug unit: 0x11f990 (pad record/playback state 0x305060)",low,read from the code 2026-12-15 (finish 0x136710)
+0xc005,ev_DbgPadPlay1,(a): debug unit: 0x11fa30,low,read from the code 2026-12-15 (finish 0x136778)
+0xc006,ev_DbgPadStop,(): debug unit: 0x305060 = 0,low,read from the code 2026-12-15 (finish 0x1367b8)
+0xc007,ev_Set564c50,"(a, b): 0x564c50 / 0x564c54",low,read from the code 2026-12-15 (finish 0x1367e8)
+0xc008,ev_DbgVarAddr1,"(var): looks up the variable, returns 1",high,read from the code 2026-12-15 (finish 0x136548)
+0xc009,ev_Set57373c,(v): 0x57373c,low,read from the code 2026-12-15 (finish 0x136848)
+0xc00b,ev_DbgLoadBattleParticle,(n): debug unit: prints and loads battle field particle n (0x1742e0),high,read from the code 2026-12-15 (finish 0x1368d0)
+0xc00c,ev_DbgLoadFieldParticle,(n): debug unit: prints and loads field particle n (0x174280),high,read from the code 2026-12-15 (finish 0x136880)
+0xc00d,ev_SetConfBit5,(on): conf bit 5,medium,read from the code 2026-12-15 (finish 0x136920)
+0xc00e,ev_SndReq29,"(a, b, c, d): sound command 0x29 directly (sound effect play)",medium,read from the code 2026-12-15 (finish 0x136958)
+0xc00f,ev_DbgVarAddr0,"(var): looks up the variable, returns 0",high,read from the code 2026-12-15 (finish 0x1369f0)
+0xc010,ev_DbgVoicePlay,(voice): VoicePlay,medium,read from the code 2026-12-15 (finish 0x136a28)
+0xc011,ev_DbgVoiceStart,(): sound command 0x35 (btlVoiceStart),medium,read from the code 2026-12-15 (finish 0x136a50)
+0xc012,ev_DbgVoiceBusy,() -> voice busy,high,read from the code 2026-12-15 (finish 0x136a70)
+0xc013,ev_IsTextVariant1,() -> ConfTextVariant == 1,high,read from the code 2026-12-15 (finish 0x136a90)
+0xc014,ev_GetConfBit5,() -> conf bit 5,high,read from the code 2026-12-15 (finish 0x136ab8)
+0xc015,ev_DbgLoadSaveFile,(var name): debug unit: reads a host file and loads it as the save (0x1246a8/0x124dd8),low,read from the code 2026-12-15 (finish 0x136ad8)
+0xc016,ev_DbgSePlay,(sfx): SePlay,high,read from the code 2026-12-15 (finish 0x136ba0)
+0xc017,ev_DbgSeStop,(sfx): sound command 0x25,medium,read from the code 2026-12-15 (finish 0x136bc8)
+0xc018,ev_DbgSoundRpcString,(var): debug unit: sends the string to the sound driver (RPC 2),low,read from the code 2026-12-15 (finish 0x136bf0)
+0xc019,ev_DbgLoadMap,"(map): SaveRam_SetMap + LoadFieldMap(map, 1, 0)",medium,read from the code 2026-12-15 (finish 0x1366e8)
+0xc01a,ev_DbgSoundMask1,"(a, b, c): 0x2d3f20(1, ...): sound channel mask op 1",low,read from the code 2026-12-15 (finish 0x136c48)
+0xc01b,ev_DbgSoundMask0,"(a, b, c): 0x2d3f20(0, ...)",low,read from the code 2026-12-15 (finish 0x136cc8)
+0xc01c,ev_DbgSoundMask5,"(a, b): 0x2d3f20(5, ...)",low,read from the code 2026-12-15 (finish 0x136d48)
+0xc01d,ev_DbgSoundMask2,"(a, b, c): 0x2d3f20(2, ...)",low,read from the code 2026-12-15 (finish 0x136db0)
+0xc01e,ev_DbgSoundMask3,"(a, b, c): 0x2d3f20(3, ...)",low,read from the code 2026-12-15 (finish 0x136e30)
+0xc01f,ev_DbgSoundMask4,"(a, b, c): 0x2d3f20(4, ...)",low,read from the code 2026-12-15 (finish 0x136eb0)
+0xc020,ev_Nop_c020,(i): pops,high,read from the code 2026-12-15 (finish 0x136fa0)
+0xc021,ev_Nop_c021,(i): pops,high,read from the code 2026-12-15 (finish 0x136fc0)
+0xc022,ev_DbgSetFlag56462b,(on): debug unit: 0x56462b (returns old),low,read from the code 2026-12-15 (finish 0x136fe0)
+0xc023,ev_DbgActorInfo,"(worker, 4 vars): debug: actor values into variables",low,read from the code 2026-12-15 (finish 0x137028)
+0xc024,ev_LaunchBattleAlwaysWin,"launchBattleAlwaysWin?(battle,transition:battleTransition)",low,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0xc025,ev_SetCharName0,(string): copies a string into character name 0 if shorter than 0x14,medium,read from the code 2026-12-15 (finish 0x1371b8)
+0xc026,ev_BgmUploadVar,"(var, n): SndBgmUpload of BGM data held in a variable",medium,read from the code 2026-12-15 (finish 0x137240)
+0xc027,ev_RemoveAllKeyItemsAndPrimersRequireDebug,RemoveAllKeyItemsAndPrimersRequireDebug(); Never called,medium,"FFXDataParser (Karifean, MIT) ScriptCallTargetLib"
+0xc028,ev_DbgGiveAllPrimers,(): debug unit: gives key items 0xa004-0xa01d (all Al Bhed Primers),high,read from the code 2026-12-15 (finish 0x137308)
+0xc029,ev_TurnPick,"(flags, a, b) -> a or b by flags bit 1 (computes the turn angle, unused)",low,read from the code 2026-12-15 (finish 0x137358)
+0xc02a,ev_DbgSet564c65,(on): debug unit: 0x564c65 and a dev-unit call,low,read from the code 2026-12-15 (finish 0x137410)
+0xc02b,ev_Nop_c02b,(): returns 0,high,read from the code 2026-12-15 (finish 0x137470)
+0xc02c,ev_Nop_c02c,(i): pops,high,read from the code 2026-12-15 (finish 0x137478)
+0xc02d,ev_DbgSoundMask6,"(a): 0x2d3f20(6, a)",low,read from the code 2026-12-15 (finish 0x136f30)
+0xc02e,ev_DbgSoundMask7,"(a): 0x2d3f20(7, a)",low,read from the code 2026-12-15 (finish 0x136f68)
+0xc02f,ev_SetEventFlag16_c02f,same as 0212,low,read from the code 2026-12-15 (finish 0x137498)
+0xc030,ev_GetContext1F4,() -> event context +0x1f4,low,read from the code 2026-12-15 (finish 0x137520)
+0xc031,ev_DbgLoadMap2,"(map): SaveRam_SetMap + LoadFieldMap(map, 0, 1)",medium,read from the code 2026-12-15 (finish 0x1366c0)
+0xc032,ev_DbgThreadSlot,(): looks up the current thread slot,high,read from the code 2026-12-15 (finish 0x137550)
+0xc033,ev_GetFlag562808,() -> 0x562808,low,read from the code 2026-12-15 (finish 0x137570)
+0xc034,ev_DbgSetFlag562808,(i): debug unit: 0x562808 = 1,low,read from the code 2026-12-15 (finish 0x137590)
+0xc035,ev_GetWorkerActor_c035,(worker) -> its actor (0x13afb0),medium,read from the code 2026-12-15 (finish 0x1375c8)
+0xc036,ev_SetGfxEnabled_c036,same as 0226,medium,read from the code 2026-12-15 (finish 0x1375f0)
+0xc037,ev_GetText320fd8,(i) -> text entry i of the table at 0x320fd8 (text variant aware),low,read from the code 2026-12-15 (finish 0x137628)
+0xc038,ev_DbgFileRead,"(group, index, var): FileIface read into a variable",medium,read from the code 2026-12-15 (finish 0x137680)
+0xc039,ev_DbgFileWait,(mode): FileIface wait,low,read from the code 2026-12-15 (finish 0x137730)
+0xc03a,ev_DbgSndCmd37,"(a, b, c): sound command 0x37",low,read from the code 2026-12-15 (finish 0x137788)
+0xc03b,ev_DbgItemsMax,(): sets every owned item (0x2000+) count to 99,high,read from the code 2026-12-15 (finish 0x137800)
+0xc03c,ev_DbgPlyDataLoad,(): PlyDataLoad,medium,read from the code 2026-12-15 (finish 0x137820)
+0xc03d,ev_SetMask2218Bit,"(bit, on): C version of 017A/017B",low,read from the code 2026-12-15 (finish 0x137840)
+0xc03e,ev_DbgSfxPreload,(sfx): 0x2d5718,low,read from the code 2026-12-15 (finish 0x1378b0)
+0xc03f,ev_SetSoundOutputMode,(0-2): sound command 0x3 (output mode; kept at 0x76f85e),medium,read from the code 2026-12-15 (finish 0x1378d8)
+0xc040,ev_GetSoundOutputMode,() -> 0x76f85e,medium,read from the code 2026-12-15 (finish 0x137910)
+0xc041,ev_Set76f85f,(0-1): 0x76f85f,low,read from the code 2026-12-15 (finish 0x137930)
+0xc042,ev_Get76f85f,() -> 0x76f85f,low,read from the code 2026-12-15 (finish 0x137968)
+0xc043,ev_DbgSoundCmd24fc40,(): 0x24fc40(-1),low,read from the code 2026-12-15 (finish 0x137988)
+0xc044,ev_Nop_c044,(i): calls an empty function,high,read from the code 2026-12-15 (finish 0x1379a8)
+0xc045,ev_GetTable76ee20,(i) -> 0x76ee20[i],low,read from the code 2026-12-15 (finish 0x1379d0)
+0xc046,ev_Nop_c046,(i): calls an empty function,high,read from the code 2026-12-15 (finish 0x1379f8)
+0xc047,ev_SaveRamGetF,(offset) -> float at save RAM + offset,high,read from the code 2026-12-15 (finishf 0x137a20)
+0xc048,ev_SaveRamSetF,"(offset, f): float at save RAM + offset",high,read from the code 2026-12-15 (finishf 0x137b00)
+0xc049,ev_SaveRamGet32,(offset) -> word at save RAM + offset,high,read from the code 2026-12-15 (finish 0x137a58)
+0xc04a,ev_SaveRamSet32,"(offset, v)",high,read from the code 2026-12-15 (finish 0x137b60)
+0xc04b,ev_SaveRamGet16,(offset) -> 16-bit at save RAM + offset,high,read from the code 2026-12-15 (finish 0x137a90)
+0xc04c,ev_SaveRamSet16,"(offset, v)",high,read from the code 2026-12-15 (finish 0x137bc8)
+0xc04d,ev_SaveRamGet8,(offset) -> byte at save RAM + offset,high,read from the code 2026-12-15 (finish 0x137ac8)
+0xc04e,ev_SaveRamSet8,"(offset, v)",high,read from the code 2026-12-15 (finish 0x137c30)
+0xc04f,ev_Nop_c04f,(): returns 1,high,read from the code 2026-12-15 (finish 0x137c98)
+0xc050,ev_MovieStopNow,(): stops the playing movie (0x158aa8),medium,read from the code 2026-12-15 (finish 0x137ca0)
+0xc051,ev_Set54bfb2,(on): 0x54bfb2,low,read from the code 2026-12-15 (finish 0x137cd0)
+0xc052,ev_Get54bfb2,() -> 0x54bfb2,low,read from the code 2026-12-15 (finish 0x137d08)
+0xc053,ev_Nop_c053,(4 ints): pops,high,read from the code 2026-12-15 (finish 0x137d28)
+0xc054,ev_DbgAlloc,(size): MemAlloc of size rounded to 2 KB (debug),medium,read from the code 2026-12-15 (finish 0x137d88)
+0xc055,ev_DbgTkFree,(p): TkFree,medium,read from the code 2026-12-15 (finish 0x137db0)
+0xc056,ev_DbgFileReadTo,"(group, index, address): prints ""Read: group..."" and reads the file there",high,read from the code 2026-12-15 (finish 0x137ef0)
+0xc057,ev_CopyToSaveRam,copy 0x64a0 bytes from a buffer (+0x40) into the save RAM,high,"finish 0x137dd8, debug text 'copy to saveram'"
+0xc058,ev_DbgVarAddr,(var): looks up the variable,high,read from the code 2026-12-15 (finish 0x137f88)
+0xc059,ev_SetCommandBit,"(command id 0x3xxx, on) -> old: sets or clears the command's bit in the command-availability bit array (0x1be508)",low,read from the code 2026-12-15 (finish 0x137fc0)
+0xc05a,ev_DbgSoundMaskFF,"(a, b): 0x2d3f20(0xff, a, 0, b)",low,read from the code 2026-12-15 (finish 0x138038)
+0xc05b,ev_DbgPrintWorker,"(n): sprintf ""DEBUG:%d/%d"" (worker, n) to the debug text (0x14d470)",high,read from the code 2026-12-15 (finish 0x1380a0)
+0xc05c,ev_DbgPrintWorkerHex,"(n): sprintf ""DEBUG:%d/0x%x"" (worker, n) to the debug text",high,read from the code 2026-12-15 (finish 0x1380f8)
+0xc05d,ev_SetModeFlag,(v): ModeFlag byte 0x54bfb0 (picks the data folder; see ConfAltData),medium,read from the code 2026-12-15 (finish 0x138150)
+0xd000,ev_AbilityMapNop,"(i): pops, returns 0",high,read from the code 2026-12-15 (finish 0x251720)
+0xd001,ev_TableTail_d001,"table entry past the end of group D: points into the LZ decoders (0x2530xx), not a native",medium,"read from the code 2026-12-15 (finishf 0x252008, finish 0x253100)"
